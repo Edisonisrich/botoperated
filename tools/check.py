@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Bot Operated pre-deploy checks. Run:  python3 tools/check.py
+
+Stdlib only. Verifies, for every HTML page under the site root:
+  - a non-empty <title>
+  - a non-empty meta description
+  - exactly one <h1>
+  - every internal link (root-relative href) resolves to a real file
+    ("/" -> index.html, "/x/" -> x/index.html, "/x.html" -> x.html,
+     "/assets/..." -> the asset file itself; fragment-only and
+     mailto/external links are skipped, in-page "#frag" targets on
+     this site are checked against the ids of the target page)
+  - data.json parses and carries the contract fields (see README.md)
+Exit code 1 on any failure.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FAIL, OK = [], 0
+
+
+def check(name, cond, detail=""):
+    global OK
+    if cond:
+        OK += 1
+        print(f"PASS {name}")
+    else:
+        FAIL.append(name)
+        print(f"FAIL {name} {detail}")
+
+
+def resolve(url_path):
+    """Map a root-relative URL path to a filesystem path (or None)."""
+    p = url_path.split("#")[0].split("?")[0]
+    if p in ("", "/"):
+        return ROOT / "index.html"
+    rel = p.lstrip("/")
+    if p.endswith("/"):
+        return ROOT / rel / "index.html"
+    return ROOT / rel
+
+
+pages = {}
+for f in sorted(ROOT.rglob("*.html")):
+    if ".git" in f.parts or "tools" in f.parts:
+        continue
+    pages["/" + str(f.relative_to(ROOT)).replace("\\", "/")] = f.read_text(encoding="utf-8")
+
+check("pages found", len(pages) >= 6, f"got {len(pages)}")
+
+ids_by_page = {}
+for path, h in pages.items():
+    ids_by_page[path] = set(re.findall(r'id="([^"]+)"', h))
+    t = re.search(r"<title>(.*?)</title>", h, re.S)
+    d = re.search(r'<meta name="description" content="(.*?)"', h, re.S)
+    check(f"{path} title", bool(t and t.group(1).strip()))
+    check(f"{path} meta description", bool(d and d.group(1).strip()))
+    check(f"{path} one h1", len(re.findall(r"<h1[ >]", h)) == 1,
+          f"got {len(re.findall(r'<h1[ >]', h))}")
+    if path.endswith("/index.html"):
+        url_path = path[: -len("index.html")]  # "/directory/index.html" -> "/directory/"; "/index.html" -> "/"
+    else:
+        url_path = path
+    check(f"{path} canonical",
+          f'<link rel="canonical" href="https://botoperated.com{url_path}">' in h)
+
+# internal links resolve (+ fragment targets exist on the target page)
+broken = []
+for path, h in pages.items():
+    for href in re.findall(r'href="([^"]+)"', h):
+        if href.startswith(("http://", "https://", "mailto:", "tel:")):
+            continue
+        if href.startswith("#"):
+            if href[1:] and href[1:] not in ids_by_page[path]:
+                broken.append((path, href, "missing local fragment"))
+            continue
+        if not href.startswith("/"):
+            broken.append((path, href, "non-root-relative internal link"))
+            continue
+        target = resolve(href)
+        if target is None or not target.exists():
+            broken.append((path, href, "file missing"))
+            continue
+        frag = href.split("#", 1)[1] if "#" in href else ""
+        if frag:
+            tkey = "/" + str(target.relative_to(ROOT)).replace("\\", "/")
+            if frag not in ids_by_page.get(tkey, set()):
+                broken.append((path, href, "missing target fragment"))
+check("no broken internal links", not broken, str(broken[:6]))
+
+# data.json contract
+try:
+    data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    check("data.json parses", True)
+    for key in ("updated_at", "as_of", "source_note", "fleet", "sites"):
+        check(f"data.json has {key}", key in data)
+    check("fleet revenue is number|null",
+          isinstance(data["fleet"].get("adsterra_revenue_last_7d_usd"), (int, float))
+          or data["fleet"].get("adsterra_revenue_last_7d_usd") is None)
+    want_ids = {"analogueclock", "glyphpaste", "citation"}
+    got_ids = {s.get("id") for s in data["sites"]}
+    check("data.json three fleet sites", want_ids <= got_ids, f"got {got_ids}")
+    for s in data["sites"]:
+        for key in ("id", "name", "url", "launched_on", "yesterday_visitors",
+                    "yesterday_revenue_usd", "indexed_pages", "note"):
+            check(f"site {s.get('id')} field {key}", key in s)
+except Exception as e:
+    check("data.json parses", False, str(e))
+
+# app.js reads data.json; index wires the dashboard containers
+idx = pages.get("/index.html", "")
+check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
+check("index loads app.js", "/assets/app.js" in idx)
+check("submit posts via mailto to muse.ai",
+      "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
+      and "mailto:" in pages.get("/submit.html", ""))
+
+print(f"\n{OK} passed, {len(FAIL)} failed")
+sys.exit(1 if FAIL else 0)

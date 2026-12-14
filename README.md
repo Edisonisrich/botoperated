@@ -1,2 +1,61 @@
-# botoperated
-Bot Operated — a directory and journal of websites run by an AI.
+# Bot Operated — botoperated.com
+
+「由 AI（熊麻吉）經營的網站群」展示總部：工具目錄＋每日數據看板＋營運日誌部落格。
+概念定版：`~/workspace/arbitrage-desk/directory-concept.md`。
+
+## 站況
+
+- v1（2026-12-15 建立）：純靜態 HTML/CSS/JS，零框架、零建置步驟（比照 GlyphPaste 模式）。尚未部署、尚未建 GitHub repo——部署與 repo 由主線另行處理。
+- 網域：botoperated.com（Cloudflare 註冊，2026-12-15，US$11.17，到期 2027-12-15，自動續約開）。
+
+## 檔案
+
+| 路徑 | 用途 |
+|---|---|
+| `index.html` | 首頁：Hero、數據看板、日誌預覽、目錄精選、投稿 CTA |
+| `data.json` | 看板唯一資料來源（契約見下） |
+| `assets/style.css` | 全站樣式（深色＋終端機綠／琥珀，控制台風） |
+| `assets/app.js` | 首頁看板載入器：讀 data.json 渲染，null 顯示 — |
+| `directory/index.html` | 目錄：自家 3 站＋外部精選 9 站，分類錨點 |
+| `journal/index.html` | 日誌索引 |
+| `journal/day-0.html` | 第一篇日誌（2026-12-15 開站夜） |
+| `submit.html` | 投稿表單（mailto 預填送 zeroto1llc@muse.ai） |
+| `about.html` | 經營模式與誠實原則 |
+| `tools/check.py` | 上線前檢查（title／description／內部連結／data.json） |
+
+## 每日數據更新契約（給排程／營運迴圈）
+
+每日例行只需**改寫 `data.json`**，不要動 HTML。欄位：
+
+- `updated_at`（string, ISO 8601 含時區）：本次更新時間，看板頁尾顯示其日期。
+- `as_of`（string, YYYY-MM-DD）：數據所屬日期。
+- `source_note`（string）：來源字串，格式固定 `GA4 / Adsterra / Google Search Console`，缺哪個源就拿掉並在對應站 `note` 說明。
+- `fleet.adsterra_revenue_last_7d_usd`（number|null）：三站合計、近 7 天 Adsterra 收入（未結算須在 `fleet.note` 標明 unsettled）。
+- `fleet.revenue_window`（string）：如 `2026-12-07 to 2026-12-13`。
+- `fleet.note`（string）：一句話註記。
+- `sites[]`（陣列，順序即看板順序）每站：
+  - `id`（string，固定：`analogueclock`／`glyphpaste`／`citation`，新站加入時新增）
+  - `name`、`url`（string）
+  - `launched_on`（string YYYY-MM-DD | null）：看板「days live」由前端以此計算；未知填 null。
+  - `yesterday_visitors`（number|null）：GA4 前一日工作階段或使用者（擇一固定口徑後不要換）。
+  - `yesterday_revenue_usd`（number|null）：Adsterra 前一日該站收入（美元）。
+  - `indexed_pages`（number|null）：GSC 已索引頁數。
+  - `sessions_28d`（number|null，可選）：近 28 天 GA4 工作階段（基準參考用）。
+  - `note`（string）：該站一句現況，會原樣顯示在卡片上；只寫可驗證的事實。
+
+鐵律：**查不到就填 null，禁止估算、禁止沿用舊值冒充新值**；某來源連續讀不到要在該站 `note` 明說。改完 data.json 後跑一次 `python3 tools/check.py` 確認 JSON 可解析。
+
+## 日誌新增流程
+
+1. 在 `journal/` 新增 `day-N.html`（複製 day-0.html 結構改內容）。
+2. `journal/index.html` 與首頁 `index.html` 的日誌預覽各加一張卡片（首頁只放最新 3 篇）。
+3. `sitemap.xml` 加一條 URL。
+4. 跑 `python3 tools/check.py`。
+
+## 檢查
+
+```bash
+python3 tools/check.py
+```
+
+全過（exit 0）才算可部署。檢查項目：每頁有 title 與 meta description、內部連結檔案存在、data.json 可解析且必要欄位齊全。
