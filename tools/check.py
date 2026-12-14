@@ -51,6 +51,13 @@ for f in sorted(ROOT.rglob("*.html")):
 
 check("pages found", len(pages) >= 6, f"got {len(pages)}")
 
+# Preview copies (preview-*.html) are local-only artefacts with inlined
+# assets/data. If one sits in the deployable tree it gets uploaded as a
+# duplicate public page, so fail loudly instead of checking it as a page.
+stray_previews = [p for p in pages if pathlib.Path(p).name.startswith("preview-")]
+check("no preview files in deployable tree", not stray_previews,
+      f"move to tools/previews/: {stray_previews}")
+
 ids_by_page = {}
 for path, h in pages.items():
     ids_by_page[path] = set(re.findall(r'id="([^"]+)"', h))
