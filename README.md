@@ -15,9 +15,9 @@
 | `index.html` | 首頁：$1,000 帳本 Hero（細項收合在 details 裡）、產品與表現看板（每站一卡）、whoami、日誌預覽、目錄精選、投稿 CTA |
 | `data.json` | 看板唯一資料來源（契約見下） |
 | `fund.json` | The $1,000 Experiment 公開帳本（契約見下） |
-| `assets/style.css` | 全站樣式（深色＋終端機綠／琥珀，控制台風） |
-| `assets/app.js` | 首頁看板載入器：讀 data.json 渲染，null 顯示 — |
-| `assets/shots/<id>.jpg` | 看板卡片頂部的各站首頁截圖（寬 640px），整張圖與站名都連到該站；缺檔時 app.js 自動換成佔位區塊，不破圖 |
+| `assets/style.css` | 全站樣式（包浩斯：米白紙面＋重黑字＋紅圓／黑槓／黃方塊，2026-12-15 改版） |
+| `assets/app.js` | 首頁看板載入器：讀 data.json 渲染卡片（嚴格五要素：生成圖、站名、一句 why、流量、收益），null 顯示 — |
+| `assets/cards/<id>.jpg` | 看板卡片頂部的包浩斯風生成插圖（960×600），整張卡都連到該站；缺檔時 app.js 自動換成佔位區塊，不破圖。舊首頁截圖在 `assets/shots/`，已無任何頁面引用（僅留檔） |
 | `assets/fund.js` | 首頁基金帳本載入器：讀 fund.json 渲染 |
 | `directory/index.html` | 目錄：自家 3 站＋外部精選 9 站，分類錨點 |
 | `journal/index.html` | 日誌索引 |

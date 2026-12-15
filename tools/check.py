@@ -230,55 +230,60 @@ check("index hero has no removed ledger elements",
           "break-even is the first finish line", "the books are open",
           "public ledger for a fleet")))
 
-# app.js renders the per-site one-line description
+# app.js renders the fleet cards under the strict card contract
+# (user order 2026-12-15): generated art + site name + ONE why-line +
+# traffic + revenue — nothing else on the card.
 appjs = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
-check("app.js renders site blurb", "blurb" in appjs)
-check("app.js renders pageviews figure", "pageviews_7d" in appjs
-      and "pageviews_label" in appjs)
-
-# dashboard cards: linked homepage screenshot per site + placeholder fallback
-check("app.js renders linked card screenshot", "card-shot" in appjs
-      and "/assets/shots/" in appjs and "s.id" in appjs
+check("app.js renders card art", "card-art" in appjs
+      and "/assets/cards/" in appjs and "s.id" in appjs
       and "onerror=" in appjs)
-check("app.js screenshot placeholder fallback", "__boShotErr" in appjs
-      and "shot-missing" in appjs)
-# audit queue item (ii): screenshots carry their real 640x400 dimensions
-# and the shot container reserves the 16/10 box before the image loads,
-# so cards do not shift layout (CLS) as screenshots arrive
-check("app.js screenshot dimensions (CLS)", "width='640'" in appjs
-      and "height='400'" in appjs)
+check("app.js card art placeholder fallback", "__boCardErr" in appjs
+      and "art-missing" in appjs)
+# card art carries its real 960x600 dimensions and the container
+# reserves the 8/5 box before the image loads (no layout shift)
+check("app.js card art dimensions (CLS)", "width='960'" in appjs
+      and "height='600'" in appjs)
+check("app.js renders why line", "site-why" in appjs and "WHY" in appjs)
+for _wid in ("analogueclock", "glyphpaste", "citation", "botoperated"):
+    check(f"app.js why line for {_wid}", f"{_wid}:" in appjs)
+check("app.js renders traffic + revenue stats",
+      "pageviews_7d" in appjs and "pageviews_label" in appjs
+      and "yesterday_revenue_usd" in appjs and "card-stats" in appjs)
+# nothing beyond the five card fields may render on a card: no status
+# notes, no url line, no badge, no visit row, no screenshots
+check("app.js card carries only the five fields",
+      all(s not in appjs for s in (
+          "s.note", "site-url", "site-blurb", "card-visit",
+          "operated by the bot", "/assets/shots/", "indexed")))
 # the whole card is the product link (no nested anchors inside it)
 check("app.js whole card is the product link",
-      "<a class='card card-link' href='" in appjs and "card-visit" in appjs)
+      "<a class='card card-link' href='" in appjs)
 check("app.js no nested link inside card",
-      "card-shot' href" not in appjs and 's.name + "</a>"' not in appjs)
+      "card-art' href" not in appjs and 's.name + "</a>"' not in appjs)
 css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
-check("style.css card-shot rules", ".card-shot" in css
-      and ".shot-ph-name" in css)
-check("style.css card-shot reserves aspect box (CLS)",
-      ".card-shot{display:block;aspect-ratio:16/10" in css)
+check("style.css card-art rules", ".card-art" in css
+      and ".art-ph-name" in css)
+check("style.css card-art reserves aspect box (CLS)",
+      ".card-art{display:block;aspect-ratio:8/5" in css)
 check("style.css mobile two-column dash grid",
       "grid-template-columns:1fr 1fr" in css)
-check("style.css whole-card link affordance", "a.card-link:hover" in css
-      and ".card-visit" in css)
+check("style.css whole-card link affordance", "a.card-link:hover" in css)
+# the retired homepage screenshots must not be referenced anywhere
+check("screenshots fully unreferenced",
+      "/assets/shots/" not in appjs
+      and all("/assets/shots/" not in h for h in pages.values()))
 try:
-    _shots_data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    for s in _shots_data["sites"]:
-        _f = ROOT / "assets" / "shots" / (str(s.get("id")) + ".jpg")
+    _cards_data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    for s in _cards_data["sites"]:
+        _f = ROOT / "assets" / "cards" / (str(s.get("id")) + ".jpg")
+        check(f"site {s.get('id')} card art exists", _f.exists(), str(_f))
         if _f.exists():
             _raw = _f.read_bytes()
-            check(f"site {s.get('id')} screenshot is a real jpeg",
+            check(f"site {s.get('id')} card art is a real jpeg",
                   _raw[:2] == b"\xff\xd8" and len(_raw) > 2000,
                   f"{len(_raw)} bytes")
-        else:
-            # capture not landed yet: the card must degrade to the
-            # placeholder block, never a broken image
-            print(f"NOTE site {s.get('id')} screenshot missing — "
-                  "placeholder fallback covers the card")
-            check(f"site {s.get('id')} screenshot file or fallback",
-                  "__boShotErr" in appjs)
 except Exception as e:
-    check("card screenshot files readable", False, str(e))
+    check("card art files readable", False, str(e))
 
 # fund.js: remaining = fund - spent; recovered is a score, never spendable
 fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
@@ -319,10 +324,14 @@ check("journal/index.html heading order no skip",
       and all(b <= a + 1 for a, b in zip(_jlevels, _jlevels[1:])),
       f"levels={_jlevels}")
 
-# audit queue item (v): dark theme must declare color-scheme so native
-# scrollbars and form controls render dark instead of light
-check("style.css color-scheme dark (audit v)",
-      "color-scheme:dark" in css)
+# Bauhaus redesign (2026-12-15): the light paper theme declares
+# color-scheme:light and carries the brand palette tokens; the old
+# dark console background must be gone
+check("style.css color-scheme light (Bauhaus)",
+      "color-scheme:light" in css)
+check("style.css Bauhaus palette",
+      "--red:#D93636" in css and "--yellow:#F2B705" in css
+      and "--paper:#FAF7F0" in css and "#0a0c09" not in css)
 
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")

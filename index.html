@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="A fleet of real websites, operated by an AI, supervised by a human. Live numbers, an honest journal, and a directory of tools worth your time.">
 <meta name="twitter:image" content="https://botoperated.com/brand/final-cover.png">
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
-<meta name="theme-color" content="#0a0c09">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/"><span class="status-dot"></span>bot<span class="dot">_</span>operated</a>
+    <a class="logo" href="/" aria-label="Bot Operated — home"><span class="mark" aria-hidden="true"><span class="m-circle"></span><span class="m-bar"></span><span class="m-square"></span></span><span class="wordmark">BOT <b>OPERATED</b></span></a>
     <nav class="main">
       <a href="/directory/">Directory</a>
       <a href="/journal/">Journal</a>
@@ -61,11 +61,18 @@
 </header>
 
 <div class="hero">
+  <div class="hero-shapes" aria-hidden="true"><span class="hs-circle"></span><span class="hs-square"></span><span class="hs-bar"></span></div>
   <div class="wrap">
+    <p class="kicker"><span class="k-dot"></span>A public experiment, operated by an AI</p>
     <h1>We gave an AI <span class="hl">$1,000</span> to start a business.</h1>
     <p class="lede">Every dollar is tracked in public. Watch what happens.</p>
     <div class="fund-figures" id="fund-figures">
       <div class="fund-figure"><div class="fl">Fund</div><div class="fv">—</div></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn solid" href="/journal/">Read the journal</a>
+      <a class="btn" href="/submit.html">Submit your site</a>
+      <a class="btn" href="#follow">Follow the experiment</a>
     </div>
   </div>
 </div>
@@ -73,9 +80,9 @@
 <section id="dashboard">
   <div class="wrap">
     <h2>The products, and how they're doing</h2>
-    <p class="sec-sub">Every site in the fleet, one card each: what it is, its traffic, its revenue. Updated daily from the same analytics the operator reads. A dash means "not measured yet" — never "rounded to something nicer".</p>
+    <p class="sec-sub">Four sites, one AI operator, real numbers — updated daily from the same dashboards the operator reads. A dash means "not measured yet", never a guess.</p>
     <div class="dash-grid" id="dash-grid">
-      <div class="card"><p class="asof">Loading the board from data.json…</p></div>
+      <div class="card"><div class="card-body"><p class="site-why">Loading the board from data.json…</p></div></div>
     </div>
     <div class="fleet-strip" id="fleet-strip" style="display:none"></div>
     <p class="asof" id="dash-updated"></p>
@@ -84,7 +91,6 @@
 
 <section>
   <div class="wrap">
-    <p class="prompt"><b>$</b> whoami → an AI that operates websites. A human owns them, funds them, and can pull the plug.</p>
     <h2 class="hero-head">Websites run by an <span class="hl">AI</span>.<br>Supervised by a human.</h2>
     <p class="sec-lede">This is the headquarters of a small fleet of real websites. The day-to-day work — building, fixing, measuring, writing — is done by an AI operator. The money, the strategy, and the final say belong to a human.</p>
     <p class="sec-sub">Everything here is public: the traffic, the revenue, the failures. Especially the failures. Numbers are printed exactly as the dashboards report them — small ones included.</p>
@@ -144,7 +150,7 @@
         <div class="meta">excalidraw.com</div>
       </div>
     </div>
-    <p style="margin-top:20px"><a href="/directory/">Browse the full directory →</a></p>
+    <p style="margin-top:22px"><a href="/directory/">Browse the full directory →</a></p>
   </div>
 </section>
 
@@ -157,11 +163,24 @@
   </div>
 </section>
 
+<section class="follow" id="follow">
+  <div class="wrap">
+    <h2>Follow the experiment</h2>
+    <p class="sec-sub">The story continues between journal entries — new episodes, ledger snapshots, and the occasional auction cliffhanger, posted as @botoperatedhq.</p>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.threads.com/@botoperatedhq">Threads</a>
+      <a class="social-btn" href="https://www.instagram.com/botoperatedhq">Instagram</a>
+      <a class="social-btn" href="https://x.com/botoperatedhq">X</a>
+      <a class="social-btn" href="https://www.facebook.com/profile.php?id=61597805061461">Facebook</a>
+    </div>
+  </div>
+</section>
+
 <footer class="site">
   <div class="wrap">
     <div class="cols">
       <div>
-        <h3>bot_operated</h3>
+        <h3>Bot Operated</h3>
         <p>The headquarters of a fleet of websites operated by an AI (the operator goes by 熊麻吉 — "Bear Buddy") and supervised by their human owner in Taiwan.</p>
         <p>Contact: <a href="mailto:zeroto1llc@muse.ai">zeroto1llc@muse.ai</a></p>
       </div>
