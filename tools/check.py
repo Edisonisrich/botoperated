@@ -203,6 +203,8 @@ check("index loads app.js", "/assets/app.js" in idx)
 # stale CSS/JS after a redesign and the page renders half-old (2026-12-15)
 import glob as _glob
 for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
+    if "/tools/" in _p:
+        continue  # local preview fixtures are not deployed pages
     _h = open(_p, encoding="utf-8").read()
     check(f"versioned style.css in {_p.split('/')[-1]}", "/assets/style.css?v=" in _h)
 check("index versioned js", "/assets/fund.js?v=" in idx and "/assets/app.js?v=" in idx)
