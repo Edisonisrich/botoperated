@@ -218,6 +218,43 @@ check("app.js renders site blurb", "blurb" in appjs)
 check("app.js renders pageviews figure", "pageviews_7d" in appjs
       and "pageviews_label" in appjs)
 
+# dashboard cards: linked homepage screenshot per site + placeholder fallback
+check("app.js renders linked card screenshot", "card-shot" in appjs
+      and "/assets/shots/" in appjs and "s.id" in appjs
+      and "onerror=" in appjs)
+check("app.js screenshot placeholder fallback", "__boShotErr" in appjs
+      and "shot-missing" in appjs)
+# the whole card is the product link (no nested anchors inside it)
+check("app.js whole card is the product link",
+      "<a class='card card-link' href='" in appjs and "card-visit" in appjs)
+check("app.js no nested link inside card",
+      "card-shot' href" not in appjs and 's.name + "</a>"' not in appjs)
+css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+check("style.css card-shot rules", ".card-shot" in css
+      and ".shot-ph-name" in css)
+check("style.css mobile two-column dash grid",
+      "grid-template-columns:1fr 1fr" in css)
+check("style.css whole-card link affordance", "a.card-link:hover" in css
+      and ".card-visit" in css)
+try:
+    _shots_data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    for s in _shots_data["sites"]:
+        _f = ROOT / "assets" / "shots" / (str(s.get("id")) + ".jpg")
+        if _f.exists():
+            _raw = _f.read_bytes()
+            check(f"site {s.get('id')} screenshot is a real jpeg",
+                  _raw[:2] == b"\xff\xd8" and len(_raw) > 2000,
+                  f"{len(_raw)} bytes")
+        else:
+            # capture not landed yet: the card must degrade to the
+            # placeholder block, never a broken image
+            print(f"NOTE site {s.get('id')} screenshot missing — "
+                  "placeholder fallback covers the card")
+            check(f"site {s.get('id')} screenshot file or fallback",
+                  "__boShotErr" in appjs)
+except Exception as e:
+    check("card screenshot files readable", False, str(e))
+
 # fund.js: remaining = fund - spent; recovered is a score, never spendable
 fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
 check("fund.js remaining excludes recovered",

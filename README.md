@@ -17,6 +17,7 @@
 | `fund.json` | The $1,000 Experiment 公開帳本（契約見下） |
 | `assets/style.css` | 全站樣式（深色＋終端機綠／琥珀，控制台風） |
 | `assets/app.js` | 首頁看板載入器：讀 data.json 渲染，null 顯示 — |
+| `assets/shots/<id>.jpg` | 看板卡片頂部的各站首頁截圖（寬 640px），整張圖與站名都連到該站；缺檔時 app.js 自動換成佔位區塊，不破圖 |
 | `assets/fund.js` | 首頁基金帳本載入器：讀 fund.json 渲染 |
 | `directory/index.html` | 目錄：自家 3 站＋外部精選 9 站，分類錨點 |
 | `journal/index.html` | 日誌索引 |

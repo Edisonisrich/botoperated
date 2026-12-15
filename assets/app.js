@@ -12,13 +12,15 @@
   function fmtMoney(n) {
     return n == null ? null : "$" + Number(n).toFixed(2);
   }
-  function daysLive(iso) {
-    if (!iso) return null;
-    var start = new Date(iso + "T00:00:00Z");
-    var now = new Date();
-    var days = Math.floor((now - start) / 86400000) + 1;
-    return days > 0 ? days : null;
-  }
+  /* Screenshot fallback: if a card's homepage capture is missing, swap
+     the image for a clean placeholder block instead of a broken icon. */
+  window.__boShotErr = function (img) {
+    var a = img.parentNode;
+    if (!a) return;
+    a.classList.add("shot-missing");
+    a.innerHTML = "<span class='shot-ph-name'>" +
+      (img.getAttribute("data-name") || "") + "</span>";
+  };
   function row(label, value) {
     var na = value == null;
     return (
@@ -36,10 +38,15 @@
           " · sources: " + (data.source_note || "GA4 / Adsterra / Search Console");
       }
       grid.innerHTML = data.sites.map(function (s) {
-        var dl = daysLive(s.launched_on);
-        var html = "<div class='card'>";
+        /* The whole card is the link: screenshot, name, stats — tapping
+           anywhere on the card goes to the product. No nested anchors. */
+        var html = "<a class='card card-link' href='" + s.url + "'>";
+        html += "<span class='card-shot'>" +
+          "<img src='/assets/shots/" + s.id + ".jpg' alt='" + s.name +
+          " — homepage screenshot' data-name='" + s.name +
+          "' loading='lazy' onerror='__boShotErr(this)'></span>";
         html += "<div class='site-name'><span class='status-dot'></span>" +
-          "<a href='" + s.url + "'>" + s.name + "</a>" +
+          s.name +
           "<span class='badge'>operated by the bot</span></div>";
         html += "<div class='site-url'>" + s.url.replace("https://", "") + "</div>";
         if (s.blurb) html += "<p class='site-blurb'>" + s.blurb + "</p>";
@@ -47,11 +54,11 @@
         html += row(s.pageviews_label || "Page views · last 7 days",
                     fmtNum(s.pageviews_7d));
         html += row("revenue yesterday", fmtMoney(s.yesterday_revenue_usd));
-        html += row("pages indexed", fmtNum(s.indexed_pages));
-        html += row("days live", dl == null ? null : String(dl));
         html += "</table>";
         if (s.note) html += "<p class='asof'>" + s.note + "</p>";
-        html += "</div>";
+        html += "<div class='card-visit'>Visit " +
+          s.url.replace("https://", "").replace(/\/$/, "") + " →</div>";
+        html += "</a>";
         return html;
       }).join("");
 
