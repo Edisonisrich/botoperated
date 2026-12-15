@@ -84,7 +84,7 @@
         html += "<div class='card-stats'>";
         html += stat(s.pageviews_label || "Page views · last 7 days",
                      fmtNum(s.pageviews_7d));
-        html += stat("Revenue yesterday", fmtMoney(s.yesterday_revenue_usd));
+        html += stat("Revenue · all time", fmtMoney(s.total_revenue_usd));
         html += "</div></div></a>";
         return html;
       }).join("");

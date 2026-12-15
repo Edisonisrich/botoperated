@@ -127,7 +127,7 @@ try:
           f"got {got_ids}")
     for s in data["sites"]:
         for key in ("id", "name", "url", "launched_on", "yesterday_visitors",
-                    "yesterday_revenue_usd", "indexed_pages", "note", "blurb",
+                    "yesterday_revenue_usd", "total_revenue_usd", "indexed_pages", "note", "blurb",
                     "pageviews_7d", "pageviews_label", "pageviews_window",
                     "pageviews_source", "pageviews_as_of"):
             check(f"site {s.get('id')} field {key}", key in s)
@@ -248,7 +248,7 @@ for _wid in ("analogueclock", "glyphpaste", "citation", "botoperated"):
     check(f"app.js why line for {_wid}", f"{_wid}:" in appjs)
 check("app.js renders traffic + revenue stats",
       "pageviews_7d" in appjs and "pageviews_label" in appjs
-      and "yesterday_revenue_usd" in appjs and "card-stats" in appjs)
+      and "total_revenue_usd" in appjs and "card-stats" in appjs)
 # nothing beyond the five card fields may render on a card: no status
 # notes, no url line, no badge, no visit row, no screenshots
 check("app.js card carries only the five fields",
