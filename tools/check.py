@@ -208,6 +208,16 @@ for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
     _h = open(_p, encoding="utf-8").read()
     check(f"versioned style.css in {_p.split('/')[-1]}", "/assets/style.css?v=" in _h)
 check("index versioned js", "/assets/fund.js?v=" in idx and "/assets/app.js?v=" in idx)
+# cumulative consistency: base + daily series must land on the ledger's
+# booked Recovered figure (same Adsterra source, tolerance for rounding)
+try:
+    _d2 = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    _f2 = json.loads((ROOT / "fund.json").read_text(encoding="utf-8"))
+    _end = _d2["fleet"]["revenue_base_usd"] + sum(e["revenue_usd"] for e in _d2["fleet"]["daily_revenue"])
+    check("fleet cumulative ends at recovered", abs(_end - _f2["recovered_usd"]) < 0.51,
+          f"chart ends {_end:.2f}, ledger {_f2['recovered_usd']}")
+except Exception as e:
+    check("fleet cumulative ends at recovered", False, str(e))
 check("index has revenue block", 'id="rev-block"' in idx and 'id="rev-total"' in idx and 'id="rev-chart"' in idx and 'id="fund-figures"' not in idx)
 check("index loads fund.js", "/assets/fund.js" in idx)
 

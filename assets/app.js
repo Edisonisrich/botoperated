@@ -75,7 +75,7 @@
            tapping anywhere on the card goes to the product. */
         var html = "<a class='card card-link' href='" + outboundUrl(s.url) + "'>";
         html += "<span class='card-art'>" +
-          "<img src='/assets/cards/" + s.id + ".jpg' alt='" + s.name +
+          "<img src='/assets/cards/" + s.id + ".jpg?v=20261215d' alt='" + s.name +
           " — Bauhaus-style illustration' data-name='" + s.name +
           "' width='960' height='600' loading='lazy' onerror='__boCardErr(this)'></span>";
         html += "<div class='card-body'>";

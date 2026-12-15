@@ -225,3 +225,13 @@ footer.site .fineprint{margin-top:28px;font-size:12.5px;color:#98917F}
 .rev-chart svg{display:block;width:100%;height:auto}
 .rev-note{font-size:12.5px;color:var(--muted);margin:9px 0 6px}
 .rev-note a{color:var(--ink);font-weight:700}
+
+.rev-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rev-legend .lg{display:inline-flex;align-items:center;gap:7px}
+.rev-legend .sw{display:inline-block;width:22px;height:5px;background:var(--red)}
+.rev-legend .sw.cum{background:var(--ink)}
+.rev-legend .hint{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+.rev-chart{position:relative}
+.rev-tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#FAF7F0;font-size:12.5px;font-weight:700;line-height:1.5;padding:7px 11px;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(20,20,20,.35);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.rev-tip.on{opacity:1}
+.rev-tip .tt-date{color:var(--yellow)}
