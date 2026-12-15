@@ -78,6 +78,9 @@ h3{font-size:17px;font-weight:900;margin:0 0 8px}
    system the highlight colour is brand red */
 .fund-figure .fv.green{color:var(--red)}
 
+/* metrics figures align on tabular numerals (audit leftover) */
+.fund-figure .fv,.stat-v,.rev-v,.rev-tip,table.plain{font-variant-numeric:tabular-nums}
+
 /* dashboard — fleet product cards (assets/app.js)
    Card contract (user order 2026-12-15): generated art, site name,
    one why-line, traffic, revenue. Nothing else. */
@@ -138,7 +141,7 @@ input[type=text],input[type=url],input[type=email],select,textarea{
   width:100%;background:#fff;border:2px solid var(--ink);border-radius:3px;color:var(--ink);
   padding:11px 13px;font-size:15.5px;font-family:var(--sans)}
 textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--ink)}
 button[type=submit]{margin-top:24px;background:var(--red);color:#fff;border:2.5px solid var(--ink);font-weight:900;font-size:15.5px;padding:12px 26px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:var(--sans)}
 button[type=submit]:hover{background:var(--ink)}
 .rules{background:var(--card);border:2.5px solid var(--ink);border-top:11px solid var(--yellow);padding:21px 25px;margin:28px 0;box-shadow:5px 5px 0 rgba(20,20,20,.9)}
@@ -235,3 +238,11 @@ footer.site .fineprint{margin-top:28px;font-size:12.5px;color:#98917F}
 .rev-tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#FAF7F0;font-size:12.5px;font-weight:700;line-height:1.5;padding:7px 11px;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(20,20,20,.35);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
 .rev-tip.on{opacity:1}
 .rev-tip .tt-date{color:var(--yellow)}
+
+/* reduced motion: kill smooth scroll, transitions and hover lift
+   for users who ask for it (audit leftover) */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  a.card-link:hover,.btn:hover{transform:none}
+}

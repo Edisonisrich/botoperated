@@ -369,5 +369,17 @@ check("submit form controls carry name + autocomplete (audit)",
           'name="description"', 'name="contact_email"',
           'autocomplete="url"', 'autocomplete="email"')))
 
+# audit leftovers (CSS pass): form controls key off :focus-visible (not
+# :focus), metric figures use tabular numerals, and a reduced-motion
+# guard neutralises transitions / smooth scroll / hover lift
+check("style.css form controls use :focus-visible (audit)",
+      "input:focus-visible,select:focus-visible,textarea:focus-visible" in css
+      and "input:focus,select:focus" not in css)
+check("style.css tabular-nums on metrics (audit)",
+      "font-variant-numeric:tabular-nums" in css)
+check("style.css prefers-reduced-motion guard (audit)",
+      "@media (prefers-reduced-motion:reduce)" in css
+      and "scroll-behavior:auto" in css)
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
