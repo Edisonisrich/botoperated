@@ -214,11 +214,11 @@ check("index order hero < dashboard < whoami < journal < directory",
       -1 < pos["hero"] < pos["dashboard"] < pos["whoami"]
       < pos["journal"] < pos["directory"], str(pos))
 
-# fixed homepage structure: title -> money strip -> product cards,
+# fixed homepage structure: title -> revenue block -> product cards,
 # nothing in between (the hero opens with the h1 itself)
-_hseg = idx[idx.find('<div class="hero">'):idx.find('id="fund-figures"')]
-check("index structure title < money strip < cards",
-      -1 < idx.find("<h1") < idx.find('id="fund-figures"')
+_hseg = idx[idx.find('<div class="hero">'):idx.find('id="rev-block"')]
+check("index structure title < revenue block < cards",
+      -1 < idx.find("<h1") < idx.find('id="rev-block"')
       < idx.find('id="dashboard"'))
 check("index hero opens with the title (no prompt line above it)",
       "<h1" in _hseg and 'class="prompt"' not in _hseg)
@@ -287,11 +287,12 @@ try:
 except Exception as e:
     check("card art files readable", False, str(e))
 
-# fund.js: remaining = fund - spent; recovered is a score, never spendable
+# fund.js (2026-12-15 user order): hero shows the revenue trend chart plus
+# the single Recovered figure; the five ledger figures no longer render
 fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
-check("fund.js remaining excludes recovered",
-      "fund_total_usd - f.spent_usd;" in fundjs
-      and "f.spent_usd + f.recovered_usd" not in fundjs)
+check("fund.js renders recovered total + trend chart",
+      "rev-total" in fundjs and "recovered_usd" in fundjs
+      and "daily_revenue" in fundjs and "fund-figures" not in fundjs)
 # structured data (audit queue item iii): JSON-LD must parse and carry the
 # expected types — Organization+WebSite on home, ItemList on /directory/,
 # Blog on /journal/, BlogPosting on journal entries
