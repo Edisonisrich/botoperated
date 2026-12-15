@@ -52,7 +52,7 @@
 US$1,000 創業基金的公開帳本（首頁 The $1,000 Experiment 區塊），範圍**只有網站艦隊**（AnalogueClock／GlyphPaste／Citation／BotOperated＋老網域拍賣）；課程事業獨立，收入與支出都不進此帳。
 
 - `fund_total_usd`：基金總額（1000）。
-- `started`：起始日 `2026-12-15`；回收只計此日之後艦隊自身的廣告＋聯盟收入。
+- `started`：起始日 `2026-12-15`；回收原則上只計此日之後艦隊自身的廣告＋聯盟收入。唯一例外：2026-12-15 使用者決定將既有 Adsterra 帳戶餘額 US$108.19 一次性入帳為期初回收（type `recovery`、label `Adsterra balance`）——**只入這一次，任何後續排程／迴圈不得重複入帳**；每日排程只在此之上疊加完整日的艦隊收入。
 - `spent_usd`／`committed_usd`／`recovered_usd`：必須分別等於 `entries` 中 spend／commitment／recovery 條目的金額總和（check.py 會驗算）。
 - `entries[]`：每筆 `{date, type, label, amount_usd}`；type 為 `spend`、`commitment`（拍賣出價上限，未得標不算支出）、`recovery`。
 - 營運艦隊的 AI 訂閱（如 Muse）按月以 spend 入帳——艦隊要付費給它的營運者。
