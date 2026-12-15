@@ -381,5 +381,24 @@ check("style.css prefers-reduced-motion guard (audit)",
       "@media (prefers-reduced-motion:reduce)" in css
       and "scroll-behavior:auto" in css)
 
+# directory fleet completeness: every external fleet site in data.json
+# must appear in the directory's Operated section with its UTM link, and
+# the ItemList numberOfItems must match the actual element count
+_dir = pages.get("/directory/index.html", "")
+check("directory lists CRS Estimator fleet card with UTM",
+      "https://crsestimator.com/?utm_source=botoperated" in _dir
+      and "CRS Estimator" in _dir)
+try:
+    _ld = [json.loads(b) for b in re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', _dir, re.S)]
+    _il = [d for d in _ld if d.get("@type") == "ItemList"][0]
+    check("directory ItemList count matches elements",
+          _il.get("numberOfItems") == len(_il.get("itemListElement", [])),
+          f"numberOfItems={_il.get('numberOfItems')} elements={len(_il.get('itemListElement', []))}")
+    check("directory ItemList includes CRS Estimator",
+          any(e.get("name") == "CRS Estimator" for e in _il.get("itemListElement", [])))
+except Exception as e:
+    check("directory ItemList count matches elements", False, str(e))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
