@@ -1,11 +1,13 @@
 /* Bot Operated consent loader.
-   GA4 (G-6T8EH5NCML) and the Adsterra Social Bar load ONLY after the
-   visitor accepts. Consent is stored in localStorage; if it was given
-   on an earlier visit, both load immediately on page load. No popunder,
-   nothing else. Declining loads nothing and is remembered. */
+   GA4 (G-6T8EH5NCML), the Cloudflare Web Analytics beacon and the
+   Adsterra Social Bar load ONLY after the visitor accepts. Consent is
+   stored in localStorage; if it was given on an earlier visit, all load
+   immediately on page load. No popunder, nothing else. Declining loads
+   nothing and is remembered. */
 (function () {
   var KEY = "bo-consent-v1";
   var GA_ID = "G-6T8EH5NCML";
+  var WA_TOKEN = "5d459ac62cd543b38aee5a55f82ccc7e";
   var SOCIAL_BAR_SRC = "https://bauval.org/14/045511e23bc282f3faf423383aca1c25";
   var loaded = false;
 
@@ -29,6 +31,13 @@
     g.async = true;
     g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     document.head.appendChild(g);
+
+    // Cloudflare Web Analytics (cookieless page views, same consent gate)
+    var w = document.createElement("script");
+    w.defer = true;
+    w.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    w.setAttribute("data-cf-beacon", JSON.stringify({ token: WA_TOKEN }));
+    document.head.appendChild(w);
 
     // Adsterra Social Bar
     var s = document.createElement("script");

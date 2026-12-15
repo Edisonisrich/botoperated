@@ -132,7 +132,8 @@ try:
         # records the days actually covered (may be < 7 for young sites or
         # sites that only recently routed through the edge).
         check(f"site {s.get('id')} pageviews_source internal value",
-              s.get("pageviews_source") in ("cloudflare", None),
+              s.get("pageviews_source") in ("cloudflare", "web_analytics",
+                                             "web_analytics_pending", None),
               f"got {s.get('pageviews_source')!r}")
         check(f"site {s.get('id')} pageviews window matches value",
               (s.get("pageviews_7d") is None

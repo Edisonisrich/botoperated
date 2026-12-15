@@ -45,9 +45,9 @@
   - `pageviews_7d`（number|null）：流量數字本體＝涵蓋窗口內的 page views 合計，由數據管線自動填入；未填入前 null（卡片顯示 —）。
   - `pageviews_label`（string）：卡片上流量數字的標籤，只寫指標＋期間（如 `Page views · last 7 days`；涵蓋不足 7 天時寫實際窗口，如 `Page views · Dec 12–14`）。**禁止在標籤或卡片文案中點名或強調流量來源**（不寫 Cloudflare／GA4 等字樣）——2026-12-15 使用者定調。
   - `pageviews_window`（string|null）：內部欄位（不上卡片）——`pageviews_7d` 實際涵蓋的日期窗口，如 `2026-12-12 to 2026-12-14`；`pageviews_7d` 為 null 時此欄位也須為 null。
-  - `pageviews_source`（string|null）：內部欄位（不上卡片、不進 `source_note`）——流量來源，目前固定 `cloudflare`。
+  - `pageviews_source`（string|null）：內部欄位（不上卡片、不進 `source_note`）——流量來源：`web_analytics`＝Cloudflare Web Analytics 口徑（現行目標口徑）；`web_analytics_pending`＝已切換 WA、數據尚未涵蓋可比窗口（年輕站維持 null、AnalogueClock 暫留 edge 數字作 stopgap）；`cloudflare`＝舊 edge pageViews 口徑（歷史值）。
   - `pageviews_as_of`（string|null）：內部欄位——流量窗口的最後一天（YYYY-MM-DD）。
-  - 流量管線（2026-12-15 起）：Cloudflare 連接器 GraphQL `httpRequests1dGroups` 的 `sum.pageViews`，逐站 zone 取最近 7 個完整日（Asia/Taipei）的日桶；只加總「實際涵蓋日」——站點進 Cloudflare 或上線較晚時窗口會短於 7 天（如 analogueclock 自 2026-12-12 起才完整經過 Cloudflare；新站自上線日起），標籤與 `pageviews_window` 一律寫實際窗口，不假裝滿 7 天。zone 讀不到時該站流量欄位維持原值（或 null）並在該站 `note` 註明，禁止估算。
+  - 流量管線（2026-12-15 改版）：流量口徑改為 **Cloudflare Web Analytics**（WA beacon 只在訪客 consent 後載入，只計真實瀏覽器，天然濾除爬蟲／機器流量；edge `httpRequests1dGroups` 的原始 pageViews 實測含大量機器流量，自此停用）。每日管線改查 Cloudflare WA 數據（連接器 GraphQL rum 資料集，逐站 site token 對應），取最近 7 個完整日（Asia/Taipei）的 page views 合計，寫入規則同前：只加總實際涵蓋日、標籤與 `pageviews_window` 寫實際窗口、來源只記 `pageviews_source`＝`web_analytics`。**WA 尚未涵蓋的站一律維持 null**（`pageviews_source`＝`web_analytics_pending`），不拿 edge 數字墊檔；唯一例外：AnalogueClock 在 WA 涵蓋可比窗口前，暫留 edge 數字 42,843（2026-12-12~14）作 stopgap，其 `pageviews_source` 同樣標 `web_analytics_pending` 表示待切換，WA 窗口可比後即換成 WA 數字並改標 `web_analytics`。WA 讀不到時維持原值（或 null）並在該站 `note` 註明，禁止估算。
   - `yesterday_revenue_usd`（number|null）：Adsterra 前一日該站收入（美元）。
   - `indexed_pages`（number|null）：GSC 已索引頁數。
   - `sessions_28d`（number|null，可選）：近 28 天 GA4 工作階段（基準參考用）。
