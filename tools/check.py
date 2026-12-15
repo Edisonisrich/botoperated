@@ -107,6 +107,11 @@ try:
     check("fleet revenue is number|null",
           isinstance(data["fleet"].get("adsterra_revenue_last_7d_usd"), (int, float))
           or data["fleet"].get("adsterra_revenue_last_7d_usd") is None)
+    # source_note is rendered on the page; the traffic source is never named
+    # there (user rule, 2026-12-15) — it lives in pageviews_source only.
+    check("data.json source_note names no traffic source",
+          "cloudflare" not in str(data.get("source_note") or "").lower(),
+          f"got {data.get('source_note')!r}")
     want_ids = {"analogueclock", "glyphpaste", "citation"}
     got_ids = {s.get("id") for s in data["sites"]}
     check("data.json three fleet sites", want_ids <= got_ids, f"got {got_ids}")
@@ -115,13 +120,28 @@ try:
     for s in data["sites"]:
         for key in ("id", "name", "url", "launched_on", "yesterday_visitors",
                     "yesterday_revenue_usd", "indexed_pages", "note", "blurb",
-                    "pageviews_7d", "pageviews_label"):
+                    "pageviews_7d", "pageviews_label", "pageviews_window",
+                    "pageviews_source", "pageviews_as_of"):
             check(f"site {s.get('id')} field {key}", key in s)
         check(f"site {s.get('id')} blurb non-empty",
               bool(str(s.get("blurb") or "").strip()))
         check(f"site {s.get('id')} pageviews_7d is number|null",
               isinstance(s.get("pageviews_7d"), (int, float))
               or s.get("pageviews_7d") is None)
+        # internal traffic metadata: source stays off the page; the window
+        # records the days actually covered (may be < 7 for young sites or
+        # sites that only recently routed through the edge).
+        check(f"site {s.get('id')} pageviews_source internal value",
+              s.get("pageviews_source") in ("cloudflare", None),
+              f"got {s.get('pageviews_source')!r}")
+        check(f"site {s.get('id')} pageviews window matches value",
+              (s.get("pageviews_7d") is None
+               and s.get("pageviews_window") is None)
+              or (s.get("pageviews_7d") is not None
+                  and isinstance(s.get("pageviews_window"), str)
+                  and bool(s.get("pageviews_window").strip())
+                  and isinstance(s.get("pageviews_as_of"), str)
+                  and bool(s.get("pageviews_as_of").strip())))
         _lbl = str(s.get("pageviews_label") or "")
         check(f"site {s.get('id')} pageviews label source-neutral",
               bool(_lbl.strip()) and "cloudflare" not in _lbl.lower()

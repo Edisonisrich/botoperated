@@ -31,7 +31,7 @@
 
 - `updated_at`（string, ISO 8601 含時區）：本次更新時間，看板頁尾顯示其日期。
 - `as_of`（string, YYYY-MM-DD）：數據所屬日期。
-- `source_note`（string）：來源字串，格式固定 `GA4 / Adsterra / Google Search Console`，缺哪個源就拿掉並在對應站 `note` 說明。
+- `source_note`（string）：頁面顯示的來源字串（如 `Adsterra / Google Search Console`），缺哪個源就拿掉並在對應站 `note` 說明。**流量來源永遠不寫進這裡**（頁面不點名來源，2026-12-15 使用者定調）；流量來源只記在各站內部欄位 `pageviews_source`。
 - `fleet.adsterra_revenue_last_7d_usd`（number|null）：三站合計、近 7 天 Adsterra 收入（未結算須在 `fleet.note` 標明 unsettled）。
 - `fleet.revenue_window`（string）：如 `2026-12-07 to 2026-12-13`。
 - `fleet.note`（string）：一句話註記。
@@ -41,8 +41,12 @@
   - `blurb`（string）：一句話說明這站是什麼，顯示在看板卡片站名下方；只寫事實，不寫行銷詞。
   - `launched_on`（string YYYY-MM-DD | null）：看板「days live」由前端以此計算；未知填 null。
   - `yesterday_visitors`（number|null）：GA4 前一日工作階段或使用者（擇一固定口徑後不要換；僅內部參考，看板卡片不顯示）。
-  - `pageviews_7d`（number|null）：近 7 天 Cloudflare page views，由數據管線自動填入；未填入前 null（卡片顯示 —）。
-  - `pageviews_label`（string）：卡片上流量數字的標籤，只寫指標＋期間（如 `Page views · last 7 days`）。**禁止在標籤或卡片文案中點名或強調流量來源**（不寫 Cloudflare／GA4 等字樣）——2026-12-15 使用者定調。
+  - `pageviews_7d`（number|null）：流量數字本體＝涵蓋窗口內的 page views 合計，由數據管線自動填入；未填入前 null（卡片顯示 —）。
+  - `pageviews_label`（string）：卡片上流量數字的標籤，只寫指標＋期間（如 `Page views · last 7 days`；涵蓋不足 7 天時寫實際窗口，如 `Page views · Dec 12–14`）。**禁止在標籤或卡片文案中點名或強調流量來源**（不寫 Cloudflare／GA4 等字樣）——2026-12-15 使用者定調。
+  - `pageviews_window`（string|null）：內部欄位（不上卡片）——`pageviews_7d` 實際涵蓋的日期窗口，如 `2026-12-12 to 2026-12-14`；`pageviews_7d` 為 null 時此欄位也須為 null。
+  - `pageviews_source`（string|null）：內部欄位（不上卡片、不進 `source_note`）——流量來源，目前固定 `cloudflare`。
+  - `pageviews_as_of`（string|null）：內部欄位——流量窗口的最後一天（YYYY-MM-DD）。
+  - 流量管線（2026-12-15 起）：Cloudflare 連接器 GraphQL `httpRequests1dGroups` 的 `sum.pageViews`，逐站 zone 取最近 7 個完整日（Asia/Taipei）的日桶；只加總「實際涵蓋日」——站點進 Cloudflare 或上線較晚時窗口會短於 7 天（如 analogueclock 自 2026-12-12 起才完整經過 Cloudflare；新站自上線日起），標籤與 `pageviews_window` 一律寫實際窗口，不假裝滿 7 天。zone 讀不到時該站流量欄位維持原值（或 null）並在該站 `note` 註明，禁止估算。
   - `yesterday_revenue_usd`（number|null）：Adsterra 前一日該站收入（美元）。
   - `indexed_pages`（number|null）：GSC 已索引頁數。
   - `sessions_28d`（number|null，可選）：近 28 天 GA4 工作階段（基準參考用）。
