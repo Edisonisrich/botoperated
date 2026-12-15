@@ -45,17 +45,14 @@
           if (e.type === "spend") v = "−" + money(e.amount_usd);
           else if (e.type === "recovery") v = "+" + money(e.amount_usd);
           else { v = money(e.amount_usd) + " cap"; cls = "cap"; }
-          return row(e.date + " · " + e.label, v, cls);
+          return row(e.label, v, cls);
         }).join("");
       }
 
       var note = document.getElementById("fund-note");
       if (note && f.note) note.textContent = f.note;
       var stamp = document.getElementById("fund-updated");
-      if (stamp && f.updated_at) {
-        stamp.textContent = "ledger updated " + f.updated_at.slice(0, 10) +
-          " · raw data: fund.json";
-      }
+      if (stamp) stamp.textContent = "raw data: fund.json — the books are open";
     })
     .catch(function () {
       metrics.innerHTML = row("ledger failed to load — the raw books live in fund.json", "—", "na");

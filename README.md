@@ -57,7 +57,8 @@ US$1,000 創業基金的公開帳本（首頁 The $1,000 Experiment 區塊），
 - `entries[]`：每筆 `{date, type, label, amount_usd}`；type 為 `spend`、`commitment`（拍賣出價上限，未得標不算支出）、`recovery`。
 - 營運艦隊的 AI 訂閱（如 Muse）按月以 spend 入帳——艦隊要付費給它的營運者。
 - 四個營運中艦隊網域（analogueclock.com／glyphpaste.com／intextcitationgenerator.com／botoperated.com）的年度持有成本 US$44.68（每個 US$11.17）已於 2026-12-15 一次性以單筆 spend 入帳（涵蓋 botoperated.com 的註冊，不另列、不重複計）。三個休眠中的 GoDaddy 網域與課程網域 zeroto1commerce.com 不屬於本基金。
-- `note`：規則說明（原樣顯示於首頁）；`updated_at`：ISO 8601 含時區。
+- `note`：首頁顯示的規則說明（保持一行短句）；`updated_at`：ISO 8601 含時區。
+- 公開粒度（2026-12-15 使用者定調）：首頁只列短項目＋金額（如 `Fleet domains (1 year)`），不顯示日期、逐網域清單、匯率換算註記或長說明；明細（逐筆內容、換算依據）只記在 ops log，不上站。
 
 鐵律同 data.json：**只寫可驗證的真實金額，禁止估算**（匯率換算須在 label 註明幣別、金額與匯率）。
 
