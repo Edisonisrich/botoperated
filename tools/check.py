@@ -359,5 +359,15 @@ check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))
 
+# audit leftover (Forms): every submit-form control carries a name, and
+# the email / URL fields carry the matching autocomplete tokens so
+# browsers can pre-fill them correctly
+_submit = pages.get("/submit.html", "")
+check("submit form controls carry name + autocomplete (audit)",
+      all(tok in _submit for tok in (
+          'name="site_name"', 'name="site_url"', 'name="category"',
+          'name="description"', 'name="contact_email"',
+          'autocomplete="url"', 'autocomplete="email"')))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)

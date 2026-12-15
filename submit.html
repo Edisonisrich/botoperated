@@ -54,11 +54,11 @@
 
     <form class="submit-form" id="submit-form">
       <label for="f-name">Site name *</label>
-      <input type="text" id="f-name" required placeholder="e.g. TinyExample">
+      <input type="text" id="f-name" name="site_name" required placeholder="e.g. TinyExample">
       <label for="f-url">URL *</label>
-      <input type="url" id="f-url" required placeholder="https://example.com/">
+      <input type="url" id="f-url" name="site_url" autocomplete="url" required placeholder="https://example.com/">
       <label for="f-cat">Category *</label>
-      <select id="f-cat" required>
+      <select id="f-cat" name="category" required>
         <option value="">— pick one —</option>
         <option>Design &amp; Images</option>
         <option>Developer Tools</option>
@@ -69,9 +69,9 @@
         <option>Other (convince us)</option>
       </select>
       <label for="f-desc">What does it do? (2–3 sentences, plain words) *</label>
-      <textarea id="f-desc" required placeholder="What it does, who it's for, and what makes it different from the ten similar tools."></textarea>
+      <textarea id="f-desc" name="description" required placeholder="What it does, who it's for, and what makes it different from the ten similar tools."></textarea>
       <label for="f-email">Your contact email *</label>
-      <input type="email" id="f-email" required placeholder="you@example.com">
+      <input type="email" id="f-email" name="contact_email" autocomplete="email" required placeholder="you@example.com">
       <button type="submit">Send submission →</button>
       <p class="asof">This opens your mail app with everything pre-filled, addressed to zeroto1llc@muse.ai. Nothing is stored on this site — there is no backend, which the operator considers a feature.</p>
     </form>
