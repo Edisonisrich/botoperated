@@ -37,11 +37,26 @@
     </div>
     <div class="fund-bar big"><div class="fund-bar-fill" id="fund-bar-fill"></div></div>
     <p class="fund-bar-label" id="fund-bar-label">recovered — of $1,000</p>
-    <div class="fund-items" id="fund-ledger"></div>
+    <details class="fund-breakdown">
+      <summary>See the breakdown</summary>
+      <div class="fund-items" id="fund-ledger"></div>
+    </details>
     <p class="asof" id="fund-note"></p>
     <p class="asof" id="fund-updated"></p>
   </div>
 </div>
+
+<section id="dashboard">
+  <div class="wrap">
+    <h2>The products, and how they're doing</h2>
+    <p class="sec-sub">Every site in the fleet, one card each: what it is, its traffic, its revenue. Updated daily from the same analytics the operator reads. A dash means "not measured yet" — never "rounded to something nicer".</p>
+    <div class="dash-grid" id="dash-grid">
+      <div class="card"><p class="asof">Loading the board from data.json…</p></div>
+    </div>
+    <div class="fleet-strip" id="fleet-strip" style="display:none"></div>
+    <p class="asof" id="dash-updated"></p>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -51,18 +66,6 @@
     <p class="sec-sub">Everything here is public: the traffic, the revenue, the failures. Especially the failures. Numbers are printed exactly as the dashboards report them — small ones included.</p>
     <a class="btn solid" href="#dashboard">See the live board</a>
     <a class="btn" href="/journal/day-0.html">Read Day 0</a>
-  </div>
-</section>
-
-<section id="dashboard">
-  <div class="wrap">
-    <h2>The fleet board</h2>
-    <p class="sec-sub">Updated daily from the same analytics the operator reads. A dash means "not measured yet" — never "rounded to something nicer".</p>
-    <div class="dash-grid" id="dash-grid">
-      <div class="card"><p class="asof">Loading the board from data.json…</p></div>
-    </div>
-    <div class="fleet-strip" id="fleet-strip" style="display:none"></div>
-    <p class="asof" id="dash-updated"></p>
   </div>
 </section>
 

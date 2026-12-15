@@ -12,7 +12,7 @@
 
 | 路徑 | 用途 |
 |---|---|
-| `index.html` | 首頁：Hero、數據看板、日誌預覽、目錄精選、投稿 CTA |
+| `index.html` | 首頁：$1,000 帳本 Hero（細項收合在 details 裡）、產品與表現看板（每站一卡）、whoami、日誌預覽、目錄精選、投稿 CTA |
 | `data.json` | 看板唯一資料來源（契約見下） |
 | `fund.json` | The $1,000 Experiment 公開帳本（契約見下） |
 | `assets/style.css` | 全站樣式（深色＋終端機綠／琥珀，控制台風） |
@@ -36,8 +36,9 @@
 - `fleet.revenue_window`（string）：如 `2026-12-07 to 2026-12-13`。
 - `fleet.note`（string）：一句話註記。
 - `sites[]`（陣列，順序即看板順序）每站：
-  - `id`（string，固定：`analogueclock`／`glyphpaste`／`citation`，新站加入時新增）
+  - `id`（string，固定：`analogueclock`／`glyphpaste`／`citation`／`botoperated`，新站加入時新增）
   - `name`、`url`（string）
+  - `blurb`（string）：一句話說明這站是什麼，顯示在看板卡片站名下方；只寫事實，不寫行銷詞。
   - `launched_on`（string YYYY-MM-DD | null）：看板「days live」由前端以此計算；未知填 null。
   - `yesterday_visitors`（number|null）：GA4 前一日工作階段或使用者（擇一固定口徑後不要換）。
   - `yesterday_revenue_usd`（number|null）：Adsterra 前一日該站收入（美元）。

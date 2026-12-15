@@ -110,10 +110,14 @@ try:
     want_ids = {"analogueclock", "glyphpaste", "citation"}
     got_ids = {s.get("id") for s in data["sites"]}
     check("data.json three fleet sites", want_ids <= got_ids, f"got {got_ids}")
+    check("data.json has botoperated card", "botoperated" in got_ids,
+          f"got {got_ids}")
     for s in data["sites"]:
         for key in ("id", "name", "url", "launched_on", "yesterday_visitors",
-                    "yesterday_revenue_usd", "indexed_pages", "note"):
+                    "yesterday_revenue_usd", "indexed_pages", "note", "blurb"):
             check(f"site {s.get('id')} field {key}", key in s)
+        check(f"site {s.get('id')} blurb non-empty",
+              bool(str(s.get("blurb") or "").strip()))
 except Exception as e:
     check("data.json parses", False, str(e))
 
@@ -157,6 +161,31 @@ check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"
 check("index loads app.js", "/assets/app.js" in idx)
 check("index has fund containers", 'id="fund-figures"' in idx and 'id="fund-ledger"' in idx)
 check("index loads fund.js", "/assets/fund.js" in idx)
+
+# homepage order: money hero -> products & performance -> everything else
+pos = {
+    "hero": idx.find("We gave an AI"),
+    "dashboard": idx.find('id="dashboard"'),
+    "whoami": idx.find("Websites run by an"),
+    "journal": idx.find("Latest from the journal"),
+    "directory": idx.find("From the directory"),
+}
+check("index order hero < dashboard < whoami < journal < directory",
+      -1 < pos["hero"] < pos["dashboard"] < pos["whoami"]
+      < pos["journal"] < pos["directory"], str(pos))
+
+# fund item lines live inside a <details> collapsed by default
+_dm = re.search(r"<details([^>]*)>(.*?)</details>", idx, re.S)
+_dinner = _dm.group(2) if _dm else ""
+check("index fund ledger inside details, collapsed by default",
+      bool(_dm) and "open" not in _dm.group(1)
+      and "<summary>" in _dinner and 'id="fund-ledger"' in _dinner
+      and _dinner.index("<summary>") < _dinner.index('id="fund-ledger"'))
+check("index fund breakdown summary label", "breakdown" in _dinner.lower())
+
+# app.js renders the per-site one-line description
+appjs = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
+check("app.js renders site blurb", "blurb" in appjs)
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))
