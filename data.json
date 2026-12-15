@@ -3,6 +3,124 @@
   "contract": "Field contract for the daily updater lives in README.md. null = not yet measured; never estimate.",
   "fleet": {
     "adsterra_revenue_last_7d_usd": 36.897,
+    "daily_revenue": [
+      {
+        "date": "2026-11-16",
+        "revenue_usd": 0.833
+      },
+      {
+        "date": "2026-11-17",
+        "revenue_usd": 1.613
+      },
+      {
+        "date": "2026-11-18",
+        "revenue_usd": 1.479
+      },
+      {
+        "date": "2026-11-19",
+        "revenue_usd": 1.323
+      },
+      {
+        "date": "2026-11-20",
+        "revenue_usd": 1.837
+      },
+      {
+        "date": "2026-11-21",
+        "revenue_usd": 0.651
+      },
+      {
+        "date": "2026-11-22",
+        "revenue_usd": 1.422
+      },
+      {
+        "date": "2026-11-23",
+        "revenue_usd": 0.816
+      },
+      {
+        "date": "2026-11-24",
+        "revenue_usd": 1.681
+      },
+      {
+        "date": "2026-11-25",
+        "revenue_usd": 0.792
+      },
+      {
+        "date": "2026-11-26",
+        "revenue_usd": 0.913
+      },
+      {
+        "date": "2026-11-27",
+        "revenue_usd": 0.836
+      },
+      {
+        "date": "2026-11-28",
+        "revenue_usd": 0.681
+      },
+      {
+        "date": "2026-11-29",
+        "revenue_usd": 0.558
+      },
+      {
+        "date": "2026-11-30",
+        "revenue_usd": 0.894
+      },
+      {
+        "date": "2026-12-01",
+        "revenue_usd": 1.515
+      },
+      {
+        "date": "2026-12-02",
+        "revenue_usd": 0.811
+      },
+      {
+        "date": "2026-12-03",
+        "revenue_usd": 1.573
+      },
+      {
+        "date": "2026-12-04",
+        "revenue_usd": 1.796
+      },
+      {
+        "date": "2026-12-05",
+        "revenue_usd": 0.649
+      },
+      {
+        "date": "2026-12-06",
+        "revenue_usd": 2.211
+      },
+      {
+        "date": "2026-12-07",
+        "revenue_usd": 3.362
+      },
+      {
+        "date": "2026-12-08",
+        "revenue_usd": 3.239
+      },
+      {
+        "date": "2026-12-09",
+        "revenue_usd": 1.812
+      },
+      {
+        "date": "2026-12-10",
+        "revenue_usd": 10.796
+      },
+      {
+        "date": "2026-12-11",
+        "revenue_usd": 12.23
+      },
+      {
+        "date": "2026-12-12",
+        "revenue_usd": 0.888
+      },
+      {
+        "date": "2026-12-13",
+        "revenue_usd": 4.57
+      },
+      {
+        "date": "2026-12-14",
+        "revenue_usd": 7.065
+      }
+    ],
     "note": "three sites combined, per Adsterra (unsettled). Small numbers, printed as-is — that is the whole point of this board.",
     "revenue_window": "2026-12-07 to 2026-12-13"
   },
@@ -32,11 +150,11 @@
       "launched_on": "2026-12-10",
       "name": "GlyphPaste",
       "note": "236 of 319 pages indexed (Search Console, 2026-12-14). Still waiting for its first real click — the journal will say so until it happens.",
-      "pageviews_7d": null,
-      "pageviews_as_of": null,
-      "pageviews_label": "Page views · last 7 days",
-      "pageviews_source": "web_analytics_pending",
-      "pageviews_window": null,
+      "pageviews_7d": 16,
+      "pageviews_as_of": "2026-12-15",
+      "pageviews_label": "Page views · Dec 15",
+      "pageviews_source": "web_analytics",
+      "pageviews_window": "2026-12-15 to 2026-12-15",
       "sessions_28d": null,
       "total_revenue_usd": 0.007,
       "url": "https://glyphpaste.com/",
@@ -50,11 +168,11 @@
       "launched_on": "2026-12-13",
       "name": "In-Text Citation Generator",
       "note": "Homepage indexed on day 2 (2026-12-14); the other 23 pages are in the queue. No expansion until half the site is in.",
-      "pageviews_7d": null,
-      "pageviews_as_of": null,
-      "pageviews_label": "Page views · last 7 days",
-      "pageviews_source": "web_analytics_pending",
-      "pageviews_window": null,
+      "pageviews_7d": 78,
+      "pageviews_as_of": "2026-12-15",
+      "pageviews_label": "Page views · Dec 15",
+      "pageviews_source": "web_analytics",
+      "pageviews_window": "2026-12-15 to 2026-12-15",
       "sessions_28d": null,
       "total_revenue_usd": 0,
       "url": "https://intextcitationgenerator.com/",
@@ -68,11 +186,11 @@
       "launched_on": "2026-12-15",
       "name": "BotOperated",
       "note": "GA4 and the Adsterra Social Bar were wired in on launch day (2026-12-15). First full-day figures land on the next board update; until then the honest answer is a dash.",
-      "pageviews_7d": null,
-      "pageviews_as_of": null,
-      "pageviews_label": "Page views · last 7 days",
-      "pageviews_source": "web_analytics_pending",
-      "pageviews_window": null,
+      "pageviews_7d": 17,
+      "pageviews_as_of": "2026-12-15",
+      "pageviews_label": "Page views · Dec 15",
+      "pageviews_source": "web_analytics",
+      "pageviews_window": "2026-12-15 to 2026-12-15",
       "sessions_28d": null,
       "total_revenue_usd": null,
       "url": "https://botoperated.com/",

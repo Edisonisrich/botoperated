@@ -112,6 +112,8 @@ try:
     check("data.json parses", True)
     for key in ("updated_at", "as_of", "source_note", "fleet", "sites"):
         check(f"data.json has {key}", key in data)
+    _dr = data["fleet"].get("daily_revenue")
+    check("fleet daily_revenue series", isinstance(_dr, list) and len(_dr) >= 7 and all(isinstance(e.get("revenue_usd"), (int, float)) and e.get("date") for e in _dr))
     check("fleet revenue is number|null",
           isinstance(data["fleet"].get("adsterra_revenue_last_7d_usd"), (int, float))
           or data["fleet"].get("adsterra_revenue_last_7d_usd") is None)
@@ -197,7 +199,7 @@ except Exception as e:
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
 check("index loads app.js", "/assets/app.js" in idx)
-check("index has fund containers", 'id="fund-figures"' in idx and 'id="fund-ledger"' not in idx)
+check("index has revenue block", 'id="rev-block"' in idx and 'id="rev-total"' in idx and 'id="rev-chart"' in idx and 'id="fund-figures"' not in idx)
 check("index loads fund.js", "/assets/fund.js" in idx)
 
 # homepage order: money hero -> products & performance -> everything else
