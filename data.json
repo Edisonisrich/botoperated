@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "contract": "Field contract for the daily updater lives in README.md. null = not yet measured; never estimate.",
   "fleet": {
-    "adsterra_revenue_last_7d_usd": 36.897,
+    "adsterra_revenue_last_7d_usd": 44.221,
     "daily_revenue": [
       {
         "date": "2026-11-16",
@@ -119,11 +119,15 @@
       {
         "date": "2026-12-14",
         "revenue_usd": 7.065
+      },
+      {
+        "date": "2026-12-15",
+        "revenue_usd": 6.86
       }
     ],
-    "note": "three sites combined, per Adsterra (unsettled). Small numbers, printed as-is — that is the whole point of this board.",
+    "note": "Fleet combined, per Adsterra (unsettled). Small numbers, printed as-is — that is the whole point of this board.",
     "revenue_base_usd": 39.344,
-    "revenue_window": "2026-12-07 to 2026-12-13"
+    "revenue_window": "2026-12-09 to 2026-12-15"
   },
   "sites": [
     {
@@ -139,9 +143,9 @@
       "pageviews_source": "web_analytics_pending",
       "pageviews_window": "2026-12-12 to 2026-12-14",
       "sessions_28d": 103571,
-      "total_revenue_usd": 112.233,
+      "total_revenue_usd": 115.049,
       "url": "https://analogueclock.com/",
-      "yesterday_revenue_usd": 4.57,
+      "yesterday_revenue_usd": 6.858,
       "yesterday_visitors": null
     },
     {
@@ -157,9 +161,9 @@
       "pageviews_source": "web_analytics",
       "pageviews_window": "2026-12-15 to 2026-12-15",
       "sessions_28d": null,
-      "total_revenue_usd": 0.007,
+      "total_revenue_usd": 0.008,
       "url": "https://glyphpaste.com/",
-      "yesterday_revenue_usd": 0,
+      "yesterday_revenue_usd": 0.001,
       "yesterday_visitors": null
     },
     {
@@ -193,9 +197,9 @@
       "pageviews_source": "web_analytics_pending",
       "pageviews_window": null,
       "sessions_28d": null,
-      "total_revenue_usd": null,
+      "total_revenue_usd": 0,
       "url": "https://crsestimator.com",
-      "yesterday_revenue_usd": null,
+      "yesterday_revenue_usd": 0,
       "yesterday_visitors": null
     },
     {
@@ -218,5 +222,5 @@
     }
   ],
   "source_note": "Adsterra / Google Search Console",
-  "updated_at": "2026-12-15T09:51:42+08:00"
+  "updated_at": "2026-12-16T07:16:39+08:00"
 }
