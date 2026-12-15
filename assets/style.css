@@ -1,5 +1,6 @@
 /* Bot Operated — dark ops-console theme. Single stylesheet, no framework. */
 :root{
+  color-scheme:dark;
   --bg:#0a0c09;
   --bg2:#10130d;
   --panel:#12160f;
