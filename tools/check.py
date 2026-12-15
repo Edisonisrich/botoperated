@@ -285,6 +285,32 @@ fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
 check("fund.js remaining excludes recovered",
       "fund_total_usd - f.spent_usd;" in fundjs
       and "f.spent_usd + f.recovered_usd" not in fundjs)
+# structured data (audit queue item iii): JSON-LD must parse and carry the
+# expected types — Organization+WebSite on home, ItemList on /directory/,
+# Blog on /journal/, BlogPosting on journal entries
+def _ld_types(html):
+    types, ok = set(), True
+    for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try:
+            doc = json.loads(block)
+        except Exception:
+            ok = False
+            continue
+        nodes = doc.get("@graph", [doc]) if isinstance(doc, dict) else []
+        for n in nodes:
+            if isinstance(n, dict) and n.get("@type"):
+                types.add(n["@type"])
+    return types, ok
+
+for _path, _want in (("/index.html", {"Organization", "WebSite"}),
+                     ("/directory/index.html", {"ItemList"}),
+                     ("/journal/index.html", {"Blog"}),
+                     ("/journal/day-0.html", {"BlogPosting"})):
+    _types, _ok = _ld_types(pages.get(_path, ""))
+    check(f"{_path} JSON-LD valid + types {sorted(_want)}",
+          _ok and _want <= _types, f"got {sorted(_types)} parse_ok={_ok}")
+
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))
