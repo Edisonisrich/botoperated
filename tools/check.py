@@ -311,6 +311,14 @@ for _path, _want in (("/index.html", {"Organization", "WebSite"}),
     check(f"{_path} JSON-LD valid + types {sorted(_want)}",
           _ok and _want <= _types, f"got {sorted(_types)} parse_ok={_ok}")
 
+# audit queue item (iv): journal index heading order must not skip a level
+# (h1 -> entry titles as h2 -> footer h3); scan levels in document order
+_jlevels = [int(n) for n in re.findall(r"<h([1-6])[ >]", pages.get("/journal/index.html", ""))]
+check("journal/index.html heading order no skip",
+      bool(_jlevels) and _jlevels[0] == 1
+      and all(b <= a + 1 for a, b in zip(_jlevels, _jlevels[1:])),
+      f"levels={_jlevels}")
+
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))
