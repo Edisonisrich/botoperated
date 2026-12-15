@@ -197,7 +197,7 @@ except Exception as e:
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
 check("index loads app.js", "/assets/app.js" in idx)
-check("index has fund containers", 'id="fund-figures"' in idx and 'id="fund-ledger"' in idx)
+check("index has fund containers", 'id="fund-figures"' in idx and 'id="fund-ledger"' not in idx)
 check("index loads fund.js", "/assets/fund.js" in idx)
 
 # homepage order: money hero -> products & performance -> everything else
@@ -221,14 +221,14 @@ check("index structure title < money strip < cards",
 check("index hero opens with the title (no prompt line above it)",
       "<h1" in _hseg and 'class="prompt"' not in _hseg)
 
-# fund item lines live inside a <details> collapsed by default
-_dm = re.search(r"<details([^>]*)>(.*?)</details>", idx, re.S)
-_dinner = _dm.group(2) if _dm else ""
-check("index fund ledger inside details, collapsed by default",
-      bool(_dm) and "open" not in _dm.group(1)
-      and "<summary>" in _dinner and 'id="fund-ledger"' in _dinner
-      and _dinner.index("<summary>") < _dinner.index('id="fund-ledger"'))
-check("index fund breakdown summary label", "breakdown" in _dinner.lower())
+# hero ledger block (user order 2026-12-15): below the five stat cards
+# there is no recovery bar, no breakdown <details>, no ledger note lines
+check("index hero has no removed ledger elements",
+      all(s not in idx for s in (
+          'id="fund-bar-fill"', 'id="fund-bar-label"', "See the breakdown",
+          'id="fund-note"', 'id="fund-updated"',
+          "break-even is the first finish line", "the books are open",
+          "public ledger for a fleet")))
 
 # app.js renders the per-site one-line description
 appjs = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
@@ -318,6 +318,11 @@ check("journal/index.html heading order no skip",
       bool(_jlevels) and _jlevels[0] == 1
       and all(b <= a + 1 for a, b in zip(_jlevels, _jlevels[1:])),
       f"levels={_jlevels}")
+
+# audit queue item (v): dark theme must declare color-scheme so native
+# scrollbars and form controls render dark instead of light
+check("style.css color-scheme dark (audit v)",
+      "color-scheme:dark" in css)
 
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
