@@ -73,6 +73,14 @@ for path, h in pages.items():
         url_path = path
     check(f"{path} canonical",
           f'<link rel="canonical" href="https://botoperated.com{url_path}">' in h)
+    # social preview tags: every shareable page (one carrying og:url)
+    # must point og:image / twitter:image at the Bauhaus cover asset
+    # and declare a large-image Twitter Card (audit queue item i)
+    if '<meta property="og:url"' in h:
+        check(f"{path} og:image + twitter card",
+              '<meta property="og:image" content="https://botoperated.com/brand/final-cover.png">' in h
+              and '<meta name="twitter:card" content="summary_large_image">' in h
+              and '<meta name="twitter:image" content="https://botoperated.com/brand/final-cover.png">' in h)
 
 # internal links resolve (+ fragment targets exist on the target page)
 broken = []
