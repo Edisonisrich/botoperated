@@ -55,6 +55,7 @@ US$1,000 創業基金的公開帳本（首頁 The $1,000 Experiment 區塊），
 - `fund_total_usd`：基金總額（1000）。
 - `started`：起始日 `2026-12-15`；回收原則上只計此日之後艦隊自身的廣告＋聯盟收入。唯一例外：2026-12-15 使用者決定將既有 Adsterra 帳戶餘額 US$108.19 一次性入帳為期初回收（type `recovery`、label `Adsterra balance`）——**只入這一次，任何後續排程／迴圈不得重複入帳**；每日排程只在此之上疊加完整日的艦隊收入。
 - `spent_usd`／`committed_usd`／`recovered_usd`：必須分別等於 `entries` 中 spend／commitment／recovery 條目的金額總和（check.py 會驗算）。
+- **回收不是可用預算**：recovered is a score, never spendable budget；首頁 Remaining 恆等於 `fund_total_usd − spent_usd`，回收金額不回流資金池（fund.js 已如此計算，check.py 有守衛）。
 - `entries[]`：每筆 `{date, type, label, amount_usd}`；type 為 `spend`、`commitment`（拍賣出價上限，未得標不算支出）、`recovery`。
 - 營運艦隊的 AI 訂閱（如 Muse）按月以 spend 入帳——艦隊要付費給它的營運者。
 - 四個營運中艦隊網域（analogueclock.com／glyphpaste.com／intextcitationgenerator.com／botoperated.com）的年度持有成本 US$44.68（每個 US$11.17）已於 2026-12-15 一次性以單筆 spend 入帳（涵蓋 botoperated.com 的註冊，不另列、不重複計）。三個休眠中的 GoDaddy 網域與課程網域 zeroto1commerce.com 不屬於本基金。

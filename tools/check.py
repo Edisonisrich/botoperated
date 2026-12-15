@@ -186,6 +186,12 @@ check("index fund breakdown summary label", "breakdown" in _dinner.lower())
 # app.js renders the per-site one-line description
 appjs = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
 check("app.js renders site blurb", "blurb" in appjs)
+
+# fund.js: remaining = fund - spent; recovered is a score, never spendable
+fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
+check("fund.js remaining excludes recovered",
+      "fund_total_usd - f.spent_usd;" in fundjs
+      and "f.spent_usd + f.recovered_usd" not in fundjs)
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))

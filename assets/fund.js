@@ -23,7 +23,10 @@
   fetch("fund.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (f) {
-      var remaining = f.fund_total_usd - f.spent_usd + f.recovered_usd;
+      /* Recovered is a score, never spendable budget: what is left of the
+         fund is fund minus spent, full stop. Recovered money does not flow
+         back into the pool. */
+      var remaining = f.fund_total_usd - f.spent_usd;
       fig.innerHTML =
         figure("Fund", f.fund_total_usd) +
         figure("Spent", f.spent_usd) +
