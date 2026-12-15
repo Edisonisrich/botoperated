@@ -22,7 +22,7 @@
   var SOCIAL_BAR_SRC = "https://bauval.org/14/045511e23bc282f3faf423383aca1c25";
   var OPTOUT = ["US", "CA", "JP", "SG", "HK", "AU", "NZ"];
   var EU = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB"];
-  var LEGAL = ["/privacy.html"];
+  var LEGAL = ["/privacy.html", "/privacy"];
   var loadedGA = false, loadedWA = false, loadedAd = false, anythingLoaded = false;
 
   function stored() {
