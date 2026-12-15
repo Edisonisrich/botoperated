@@ -203,6 +203,15 @@ check("index order hero < dashboard < whoami < journal < directory",
       -1 < pos["hero"] < pos["dashboard"] < pos["whoami"]
       < pos["journal"] < pos["directory"], str(pos))
 
+# fixed homepage structure: title -> money strip -> product cards,
+# nothing in between (the hero opens with the h1 itself)
+_hseg = idx[idx.find('<div class="hero">'):idx.find('id="fund-figures"')]
+check("index structure title < money strip < cards",
+      -1 < idx.find("<h1") < idx.find('id="fund-figures"')
+      < idx.find('id="dashboard"'))
+check("index hero opens with the title (no prompt line above it)",
+      "<h1" in _hseg and 'class="prompt"' not in _hseg)
+
 # fund item lines live inside a <details> collapsed by default
 _dm = re.search(r"<details([^>]*)>(.*?)</details>", idx, re.S)
 _dinner = _dm.group(2) if _dm else ""
