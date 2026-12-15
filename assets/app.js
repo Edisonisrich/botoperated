@@ -6,6 +6,22 @@
   var grid = document.getElementById("dash-grid");
   if (!grid) return;
 
+  /* Outbound fleet links carry UTM tags so each product's GA4 can
+     attribute sessions referred from headquarters. Only the three
+     external fleet products are tagged; this site's own card stays
+     clean (internal), and the raw data.json URLs stay canonical —
+     the tags are appended here, at render time, so the daily
+     data.json rewrite can never wash them away. */
+  var UTM = "utm_source=botoperated&utm_medium=referral&utm_campaign=fleet_directory";
+  var FLEET_HOSTS = ["analogueclock.com", "glyphpaste.com",
+                     "intextcitationgenerator.com"];
+  function outboundUrl(url) {
+    var host = String(url).replace(/^https?:\/\//, "").split("/")[0]
+      .replace(/^www\./, "");
+    if (FLEET_HOSTS.indexOf(host) === -1) return url;
+    if (url.indexOf("utm_source=") !== -1) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + UTM;
+  }
   function fmtNum(n) {
     return n == null ? null : Number(n).toLocaleString("en-US");
   }
@@ -40,7 +56,7 @@
       grid.innerHTML = data.sites.map(function (s) {
         /* The whole card is the link: screenshot, name, stats — tapping
            anywhere on the card goes to the product. No nested anchors. */
-        var html = "<a class='card card-link' href='" + s.url + "'>";
+        var html = "<a class='card card-link' href='" + outboundUrl(s.url) + "'>";
         html += "<span class='card-shot'>" +
           "<img src='/assets/shots/" + s.id + ".jpg' alt='" + s.name +
           " — homepage screenshot' data-name='" + s.name +
