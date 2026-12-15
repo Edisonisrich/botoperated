@@ -1,18 +1,22 @@
 /* Bot Operated — The $1,000 Experiment ledger loader.
    Reads /fund.json (maintained by the operator; see README.md) and fills
-   the fund section on the homepage. Every figure is printed exactly as
-   booked — this is a public ledger, not a pitch. */
+   the hero ledger on the homepage: the big figures, the recovery bar and
+   the item lines. Every figure is printed exactly as booked — this is a
+   public ledger, not a pitch. */
 (function () {
-  var metrics = document.getElementById("fund-metrics");
-  if (!metrics) return;
+  var fig = document.getElementById("fund-figures");
+  if (!fig) return;
 
   function money(n) {
-    return "$" + Number(n).toFixed(2);
+    return "$" + Number(n).toLocaleString("en-US", {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
   }
-  function row(label, value, cls) {
+  function figure(label, val, cls) {
     return (
-      "<tr><td class='k'>" + label + "</td><td class='v" +
-      (cls ? " " + cls : "") + "'>" + value + "</td></tr>"
+      "<div class='fund-figure'><div class='fl'>" + label +
+      "</div><div class='fv" + (cls ? " " + cls : "") + "'>" +
+      money(val) + "</div></div>"
     );
   }
 
@@ -20,13 +24,12 @@
     .then(function (r) { return r.json(); })
     .then(function (f) {
       var remaining = f.fund_total_usd - f.spent_usd + f.recovered_usd;
-      var html = "";
-      html += row("fund", money(f.fund_total_usd));
-      html += row("spent", money(f.spent_usd));
-      html += row("committed (bid caps, not spent)", money(f.committed_usd), "cap");
-      html += row("recovered", money(f.recovered_usd));
-      html += row("remaining in the fund", money(remaining));
-      metrics.innerHTML = html;
+      fig.innerHTML =
+        figure("Fund", f.fund_total_usd) +
+        figure("Spent", f.spent_usd) +
+        figure("Committed", f.committed_usd, "amber") +
+        figure("Recovered", f.recovered_usd, "green") +
+        figure("Remaining", remaining);
 
       var pct = Math.min(100, (f.recovered_usd / f.fund_total_usd) * 100);
       var fill = document.getElementById("fund-bar-fill");
@@ -41,11 +44,14 @@
       var ledger = document.getElementById("fund-ledger");
       if (ledger) {
         ledger.innerHTML = f.entries.slice().reverse().map(function (e) {
-          var v, cls = "";
-          if (e.type === "spend") v = "−" + money(e.amount_usd);
-          else if (e.type === "recovery") v = "+" + money(e.amount_usd);
-          else { v = money(e.amount_usd) + " cap"; cls = "cap"; }
-          return row(e.label, v, cls);
+          var amt, cls = "";
+          if (e.type === "spend") amt = "−" + money(e.amount_usd);
+          else if (e.type === "recovery") amt = "+" + money(e.amount_usd);
+          else { amt = money(e.amount_usd); cls = " cap"; }
+          return (
+            "<div class='fund-item'><span>" + e.label +
+            "</span><span class='amt" + cls + "'>" + amt + "</span></div>"
+          );
         }).join("");
       }
 
@@ -55,6 +61,8 @@
       if (stamp) stamp.textContent = "raw data: fund.json — the books are open";
     })
     .catch(function () {
-      metrics.innerHTML = row("ledger failed to load — the raw books live in fund.json", "—", "na");
+      fig.innerHTML =
+        "<div class='fund-figure'><div class='fl'>Ledger failed to load — " +
+        "the raw books live in fund.json</div><div class='fv'>—</div></div>";
     });
 })();

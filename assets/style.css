@@ -125,10 +125,25 @@ footer.site p{margin:0 0 10px}
 footer.site .fineprint{margin-top:26px;font-family:var(--mono);font-size:12px;color:#5c6a4e}
 @media (max-width:640px){nav.main{margin-left:0}.hero{padding:44px 0 30px}}
 
-/* $1,000 Experiment (assets/fund.js) */
-table.metrics td.v.cap{color:var(--amber)}
+/* $1,000 Experiment hero (assets/fund.js) */
+.fund-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:30px 0 6px}
+.fund-figure{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.fund-figure .fl{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fund-figure .fv{font-family:var(--mono);font-size:clamp(24px,3.4vw,32px);font-weight:800;color:var(--ink);margin-top:4px}
+.fund-figure .fv.amber{color:var(--amber)}
+.fund-figure .fv.green{color:var(--green)}
 .fund-bar{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;margin-top:16px;overflow:hidden}
+.fund-bar.big{height:16px;border-radius:8px;margin-top:22px}
 .fund-bar-fill{height:100%;background:var(--green);width:0;transition:width .6s ease}
+.fund-bar-label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:10px 0 0}
+.fund-items{margin-top:24px;border-top:1px dashed var(--line)}
+.fund-item{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:15px}
+.fund-item .amt{font-weight:700;white-space:nowrap}
+.fund-item .amt.cap{color:var(--amber)}
+h2.hero-head{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.5px}
+h2.hero-head::before{content:""}
+h2.hero-head .hl{color:var(--green)}
+.sec-lede{font-size:19px;max-width:720px;margin:0 0 10px}
 
 /* consent banner (assets/consent.js) */
 .consent-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;

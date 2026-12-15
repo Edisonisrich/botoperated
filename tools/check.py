@@ -155,7 +155,7 @@ except Exception as e:
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
 check("index loads app.js", "/assets/app.js" in idx)
-check("index has fund containers", 'id="fund-metrics"' in idx and 'id="fund-ledger"' in idx)
+check("index has fund containers", 'id="fund-figures"' in idx and 'id="fund-ledger"' in idx)
 check("index loads fund.js", "/assets/fund.js" in idx)
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
