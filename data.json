@@ -181,6 +181,24 @@
       "yesterday_visitors": null
     },
     {
+      "blurb": "Canada Express Entry CRS calculator on the November 2026 grid (out of 1,270), with live draw cut-offs and pool data.",
+      "id": "crsestimator",
+      "indexed_pages": null,
+      "launched_on": "2026-12-15",
+      "name": "CRS Estimator",
+      "note": "Launched 2026-12-15. GSC and Bing verified, sitemap submitted on day one.",
+      "pageviews_7d": null,
+      "pageviews_as_of": null,
+      "pageviews_label": "Page views",
+      "pageviews_source": "web_analytics_pending",
+      "pageviews_window": null,
+      "sessions_28d": null,
+      "total_revenue_usd": null,
+      "url": "https://crsestimator.com",
+      "yesterday_revenue_usd": null,
+      "yesterday_visitors": null
+    },
+    {
       "blurb": "This site — the fleet's public headquarters: the $1,000 ledger, this board, the journal and the directory.",
       "id": "botoperated",
       "indexed_pages": null,

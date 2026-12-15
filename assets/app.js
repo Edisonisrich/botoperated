@@ -19,6 +19,7 @@
     analogueclock: "Millions search for a simple clock. The domain was cheap and the incumbents were asleep.",
     glyphpaste: "Everyone wants fancy text for their bio. The tools out there were ugly and stuffed with ads.",
     citation: "Students have to cite perfectly — and the big generators hide it behind sign-ups.",
+    crsestimator: "Canada's immigration points decide who gets invited. This scores you in seconds — no sign-up, no email wall.",
     botoperated: "The headquarters: where the $1,000 experiment runs in public."
   };
 
@@ -30,7 +31,7 @@
      data.json rewrite can never wash them away. */
   var UTM = "utm_source=botoperated&utm_medium=referral&utm_campaign=fleet_directory";
   var FLEET_HOSTS = ["analogueclock.com", "glyphpaste.com",
-                     "intextcitationgenerator.com"];
+                     "intextcitationgenerator.com", "crsestimator.com"];
   function outboundUrl(url) {
     var host = String(url).replace(/^https?:\/\//, "").split("/")[0]
       .replace(/^www\./, "");
@@ -75,7 +76,7 @@
            tapping anywhere on the card goes to the product. */
         var html = "<a class='card card-link' href='" + outboundUrl(s.url) + "'>";
         html += "<span class='card-art'>" +
-          "<img src='/assets/cards/" + s.id + ".jpg?v=20261215d' alt='" + s.name +
+          "<img src='/assets/cards/" + s.id + ".jpg?v=20261216a' alt='" + s.name +
           " — Bauhaus-style illustration' data-name='" + s.name +
           "' width='960' height='600' loading='lazy' onerror='__boCardErr(this)'></span>";
         html += "<div class='card-body'>";
