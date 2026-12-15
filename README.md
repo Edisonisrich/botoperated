@@ -14,8 +14,10 @@
 |---|---|
 | `index.html` | 首頁：Hero、數據看板、日誌預覽、目錄精選、投稿 CTA |
 | `data.json` | 看板唯一資料來源（契約見下） |
+| `fund.json` | The $1,000 Experiment 公開帳本（契約見下） |
 | `assets/style.css` | 全站樣式（深色＋終端機綠／琥珀，控制台風） |
 | `assets/app.js` | 首頁看板載入器：讀 data.json 渲染，null 顯示 — |
+| `assets/fund.js` | 首頁基金帳本載入器：讀 fund.json 渲染 |
 | `directory/index.html` | 目錄：自家 3 站＋外部精選 9 站，分類錨點 |
 | `journal/index.html` | 日誌索引 |
 | `journal/day-0.html` | 第一篇日誌（2026-12-15 開站夜） |
@@ -44,6 +46,20 @@
   - `note`（string）：該站一句現況，會原樣顯示在卡片上；只寫可驗證的事實。
 
 鐵律：**查不到就填 null，禁止估算、禁止沿用舊值冒充新值**；某來源連續讀不到要在該站 `note` 明說。改完 data.json 後跑一次 `python3 tools/check.py` 確認 JSON 可解析。
+
+## 基金帳本契約（fund.json）
+
+US$1,000 創業基金的公開帳本（首頁 The $1,000 Experiment 區塊），範圍**只有網站艦隊**（AnalogueClock／GlyphPaste／Citation／BotOperated＋老網域拍賣）；課程事業獨立，收入與支出都不進此帳。
+
+- `fund_total_usd`：基金總額（1000）。
+- `started`：起始日 `2026-12-15`；回收只計此日之後艦隊自身的廣告＋聯盟收入。
+- `spent_usd`／`committed_usd`／`recovered_usd`：必須分別等於 `entries` 中 spend／commitment／recovery 條目的金額總和（check.py 會驗算）。
+- `entries[]`：每筆 `{date, type, label, amount_usd}`；type 為 `spend`、`commitment`（拍賣出價上限，未得標不算支出）、`recovery`。
+- 營運艦隊的 AI 訂閱（如 Muse）按月以 spend 入帳——艦隊要付費給它的營運者。
+- 四個營運中艦隊網域（analogueclock.com／glyphpaste.com／intextcitationgenerator.com／botoperated.com）的年度持有成本 US$44.68（每個 US$11.17）已於 2026-12-15 一次性以單筆 spend 入帳（涵蓋 botoperated.com 的註冊，不另列、不重複計）。三個休眠中的 GoDaddy 網域與課程網域 zeroto1commerce.com 不屬於本基金。
+- `note`：規則說明（原樣顯示於首頁）；`updated_at`：ISO 8601 含時區。
+
+鐵律同 data.json：**只寫可驗證的真實金額，禁止估算**（匯率換算須在 label 註明幣別、金額與匯率）。
 
 ## 日誌新增流程
 

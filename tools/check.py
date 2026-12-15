@@ -117,10 +117,46 @@ try:
 except Exception as e:
     check("data.json parses", False, str(e))
 
+# fund.json contract (The $1,000 Experiment ledger)
+try:
+    fund = json.loads((ROOT / "fund.json").read_text(encoding="utf-8"))
+    check("fund.json parses", True)
+    for key in ("fund_total_usd", "started", "spent_usd", "committed_usd",
+                "recovered_usd", "entries", "note", "updated_at"):
+        check(f"fund.json has {key}", key in fund)
+    for key in ("fund_total_usd", "spent_usd", "committed_usd", "recovered_usd"):
+        check(f"fund.json {key} is a number",
+              isinstance(fund.get(key), (int, float)))
+    entries = fund.get("entries", [])
+    check("fund.json entries is a list", isinstance(entries, list))
+    sums = {"spend": 0.0, "commitment": 0.0, "recovery": 0.0}
+    entries_ok = True
+    for e in entries:
+        if not all(k in e for k in ("date", "type", "label", "amount_usd")):
+            entries_ok = False
+        elif e["type"] not in sums or not isinstance(e["amount_usd"], (int, float)):
+            entries_ok = False
+        else:
+            sums[e["type"]] += e["amount_usd"]
+    check("fund.json entries well-formed", entries_ok)
+    check("fund.json spent == sum of spend entries",
+          abs(fund.get("spent_usd", -1) - round(sums["spend"], 2)) < 0.005,
+          f"spent_usd={fund.get('spent_usd')} sum={round(sums['spend'], 2)}")
+    check("fund.json committed == sum of commitment entries",
+          abs(fund.get("committed_usd", -1) - round(sums["commitment"], 2)) < 0.005,
+          f"committed_usd={fund.get('committed_usd')} sum={round(sums['commitment'], 2)}")
+    check("fund.json recovered == sum of recovery entries",
+          abs(fund.get("recovered_usd", -1) - round(sums["recovery"], 2)) < 0.005,
+          f"recovered_usd={fund.get('recovered_usd')} sum={round(sums['recovery'], 2)}")
+except Exception as e:
+    check("fund.json parses", False, str(e))
+
 # app.js reads data.json; index wires the dashboard containers
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
 check("index loads app.js", "/assets/app.js" in idx)
+check("index has fund containers", 'id="fund-metrics"' in idx and 'id="fund-ledger"' in idx)
+check("index loads fund.js", "/assets/fund.js" in idx)
 check("submit posts via mailto to muse.ai",
       "zeroto1llc@muse.ai" in pages.get("/submit.html", "")
       and "mailto:" in pages.get("/submit.html", ""))
