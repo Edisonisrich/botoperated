@@ -40,7 +40,9 @@
   - `name`、`url`（string）
   - `blurb`（string）：一句話說明這站是什麼，顯示在看板卡片站名下方；只寫事實，不寫行銷詞。
   - `launched_on`（string YYYY-MM-DD | null）：看板「days live」由前端以此計算；未知填 null。
-  - `yesterday_visitors`（number|null）：GA4 前一日工作階段或使用者（擇一固定口徑後不要換）。
+  - `yesterday_visitors`（number|null）：GA4 前一日工作階段或使用者（擇一固定口徑後不要換；僅內部參考，看板卡片不顯示）。
+  - `pageviews_7d`（number|null）：近 7 天 Cloudflare page views，由數據管線自動填入；未填入前 null（卡片顯示 —）。
+  - `pageviews_label`（string）：卡片上流量數字的標籤，只寫指標＋期間（如 `Page views · last 7 days`）。**禁止在標籤或卡片文案中點名或強調流量來源**（不寫 Cloudflare／GA4 等字樣）——2026-12-15 使用者定調。
   - `yesterday_revenue_usd`（number|null）：Adsterra 前一日該站收入（美元）。
   - `indexed_pages`（number|null）：GSC 已索引頁數。
   - `sessions_28d`（number|null，可選）：近 28 天 GA4 工作階段（基準參考用）。

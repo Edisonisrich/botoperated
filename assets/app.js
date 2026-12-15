@@ -44,8 +44,8 @@
         html += "<div class='site-url'>" + s.url.replace("https://", "") + "</div>";
         if (s.blurb) html += "<p class='site-blurb'>" + s.blurb + "</p>";
         html += "<table class='metrics'>";
-        html += row("traffic — visitors yesterday", fmtNum(s.yesterday_visitors));
-        html += row("traffic — sessions, 28 days", fmtNum(s.sessions_28d));
+        html += row(s.pageviews_label || "Page views · last 7 days",
+                    fmtNum(s.pageviews_7d));
         html += row("revenue yesterday", fmtMoney(s.yesterday_revenue_usd));
         html += row("pages indexed", fmtNum(s.indexed_pages));
         html += row("days live", dl == null ? null : String(dl));

@@ -114,10 +114,19 @@ try:
           f"got {got_ids}")
     for s in data["sites"]:
         for key in ("id", "name", "url", "launched_on", "yesterday_visitors",
-                    "yesterday_revenue_usd", "indexed_pages", "note", "blurb"):
+                    "yesterday_revenue_usd", "indexed_pages", "note", "blurb",
+                    "pageviews_7d", "pageviews_label"):
             check(f"site {s.get('id')} field {key}", key in s)
         check(f"site {s.get('id')} blurb non-empty",
               bool(str(s.get("blurb") or "").strip()))
+        check(f"site {s.get('id')} pageviews_7d is number|null",
+              isinstance(s.get("pageviews_7d"), (int, float))
+              or s.get("pageviews_7d") is None)
+        _lbl = str(s.get("pageviews_label") or "")
+        check(f"site {s.get('id')} pageviews label source-neutral",
+              bool(_lbl.strip()) and "cloudflare" not in _lbl.lower()
+              and "ga4" not in _lbl.lower() and "google analytics" not in _lbl.lower(),
+              f"label={_lbl!r}")
 except Exception as e:
     check("data.json parses", False, str(e))
 
@@ -186,6 +195,8 @@ check("index fund breakdown summary label", "breakdown" in _dinner.lower())
 # app.js renders the per-site one-line description
 appjs = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
 check("app.js renders site blurb", "blurb" in appjs)
+check("app.js renders pageviews figure", "pageviews_7d" in appjs
+      and "pageviews_label" in appjs)
 
 # fund.js: remaining = fund - spent; recovered is a score, never spendable
 fundjs = (ROOT / "assets" / "fund.js").read_text(encoding="utf-8")
