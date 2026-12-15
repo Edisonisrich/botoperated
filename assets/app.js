@@ -60,7 +60,7 @@
         html += "<span class='card-shot'>" +
           "<img src='/assets/shots/" + s.id + ".jpg' alt='" + s.name +
           " — homepage screenshot' data-name='" + s.name +
-          "' loading='lazy' onerror='__boShotErr(this)'></span>";
+          "' width='640' height='400' loading='lazy' onerror='__boShotErr(this)'></span>";
         html += "<div class='site-name'><span class='status-dot'></span>" +
           s.name +
           "<span class='badge'>operated by the bot</span></div>";

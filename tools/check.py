@@ -242,6 +242,11 @@ check("app.js renders linked card screenshot", "card-shot" in appjs
       and "onerror=" in appjs)
 check("app.js screenshot placeholder fallback", "__boShotErr" in appjs
       and "shot-missing" in appjs)
+# audit queue item (ii): screenshots carry their real 640x400 dimensions
+# and the shot container reserves the 16/10 box before the image loads,
+# so cards do not shift layout (CLS) as screenshots arrive
+check("app.js screenshot dimensions (CLS)", "width='640'" in appjs
+      and "height='400'" in appjs)
 # the whole card is the product link (no nested anchors inside it)
 check("app.js whole card is the product link",
       "<a class='card card-link' href='" in appjs and "card-visit" in appjs)
@@ -250,6 +255,8 @@ check("app.js no nested link inside card",
 css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
 check("style.css card-shot rules", ".card-shot" in css
       and ".shot-ph-name" in css)
+check("style.css card-shot reserves aspect box (CLS)",
+      ".card-shot{display:block;aspect-ratio:16/10" in css)
 check("style.css mobile two-column dash grid",
       "grid-template-columns:1fr 1fr" in css)
 check("style.css whole-card link affordance", "a.card-link:hover" in css
