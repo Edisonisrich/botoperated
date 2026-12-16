@@ -423,5 +423,22 @@ check("subscribe Pages Function stores to SUBSCRIBERS KV (vi)",
 _nljs = (ROOT / "assets" / "newsletter.js").read_text(encoding="utf-8")
 check("newsletter.js posts to /api/subscribe (vi)", "/api/subscribe" in _nljs)
 check("style.css newsletter form rules (vi)", ".newsletter-form" in css)
+
+# conversion queue item (vii): outbound fleet click counting — outbound.js
+# beacons fleet-link clicks to /api/click, which increments the CLICKS KV
+# counters (total:<id> and day:<YYYY-MM-DD>:<id>); hrefs stay UTM-tagged
+_click_fn = ROOT / "functions" / "api" / "click.js"
+_click_src = _click_fn.read_text(encoding="utf-8") if _click_fn.exists() else ""
+check("click Pages Function counts to CLICKS KV (vii)",
+      _click_fn.exists() and "env.CLICKS" in _click_src
+      and "total:" in _click_src and "day:" in _click_src
+      and "crsestimator" in _click_src)
+_objs = (ROOT / "assets" / "outbound.js").read_text(encoding="utf-8")
+check("outbound.js beacons fleet clicks to /api/click (vii)",
+      "/api/click" in _objs and "sendBeacon" in _objs
+      and "intextcitationgenerator.com" in _objs)
+for _path in ("/index.html", "/directory/index.html"):
+    check(f"{_path} loads outbound.js (vii)",
+          "/assets/outbound.js?v=" in pages.get(_path, ""))
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
