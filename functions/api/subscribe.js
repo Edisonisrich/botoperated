@@ -54,6 +54,7 @@ export async function onRequestPost(context) {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(mail),
+      signal: AbortSignal.timeout(8000),
     });
   } catch (e) {
     return json({ ok: false, error: "delivery_unreachable" }, 502);
