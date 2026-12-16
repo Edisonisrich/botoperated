@@ -400,5 +400,26 @@ try:
 except Exception as e:
     check("directory ItemList count matches elements", False, str(e))
 
+
+# conversion queue item (vi): newsletter subscribe form on home + journal,
+# posting to the site's own /api/subscribe Pages Function, which forwards
+# to the operator inbox; privacy page explains use + reply-to-unsubscribe
+for _path in ("/index.html", "/journal/index.html"):
+    _h = pages.get(_path, "")
+    check(f"{_path} newsletter form wired (vi)",
+          'id="newsletter-form"' in _h and 'name="email"' in _h
+          and 'autocomplete="email"' in _h
+          and "/assets/newsletter.js?v=" in _h)
+check("privacy explains newsletter use + unsubscribe (vi)",
+      "The newsletter" in pages.get("/privacy.html", "")
+      and "reply to any dispatch" in pages.get("/privacy.html", ""))
+_sub_fn = ROOT / "functions" / "api" / "subscribe.js"
+check("subscribe Pages Function forwards to operator inbox (vi)",
+      _sub_fn.exists()
+      and "zeroto1llc@muse.ai" in _sub_fn.read_text(encoding="utf-8")
+      and "api.mailchannels.net" in _sub_fn.read_text(encoding="utf-8"))
+_nljs = (ROOT / "assets" / "newsletter.js").read_text(encoding="utf-8")
+check("newsletter.js posts to /api/subscribe (vi)", "/api/subscribe" in _nljs)
+check("style.css newsletter form rules (vi)", ".newsletter-form" in css)
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)

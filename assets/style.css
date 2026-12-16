@@ -164,6 +164,13 @@ h2.hero-head .hl{color:var(--red)}
 .social-row{display:flex;gap:13px;flex-wrap:wrap}
 .social-btn{display:inline-block;background:#fff;border:2.5px solid var(--ink);color:var(--ink);font-weight:900;font-size:15px;padding:10px 20px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
 .social-btn:hover{background:var(--red);color:#fff;text-decoration:none}
+.newsletter-form{display:flex;gap:13px;flex-wrap:wrap;align-items:flex-start;margin-top:20px;max-width:640px}
+.newsletter-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.newsletter-form input[type=email]{flex:1 1 260px;background:#fff}
+.newsletter-form button[type=submit]{margin-top:0}
+.newsletter-status{font-size:14px;font-weight:700;color:#4A3D05;margin-top:12px;min-height:20px}
+.newsletter-note{font-size:13px;color:#4A3D05;margin-top:6px}
+section:not(.follow) .newsletter-status,section:not(.follow) .newsletter-note{color:var(--muted)}
 
 /* footer */
 footer.site{border-top:3px solid var(--ink);background:var(--ink);padding:42px 0 46px;color:#EDE8DC;font-size:14.5px}
