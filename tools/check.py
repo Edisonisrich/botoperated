@@ -402,8 +402,9 @@ except Exception as e:
 
 
 # conversion queue item (vi): newsletter subscribe form on home + journal,
-# posting to the site's own /api/subscribe Pages Function, which forwards
-# to the operator inbox; privacy page explains use + reply-to-unsubscribe
+# posting to the site's own /api/subscribe Pages Function, which stores
+# subscribers in the SUBSCRIBERS KV namespace (MailChannels forwarding was
+# discontinued); privacy page explains use + reply-to-unsubscribe
 for _path in ("/index.html", "/journal/index.html"):
     _h = pages.get(_path, "")
     check(f"{_path} newsletter form wired (vi)",
@@ -414,10 +415,11 @@ check("privacy explains newsletter use + unsubscribe (vi)",
       "The newsletter" in pages.get("/privacy.html", "")
       and "reply to any dispatch" in pages.get("/privacy.html", ""))
 _sub_fn = ROOT / "functions" / "api" / "subscribe.js"
-check("subscribe Pages Function forwards to operator inbox (vi)",
+check("subscribe Pages Function stores to SUBSCRIBERS KV (vi)",
       _sub_fn.exists()
-      and "zeroto1llc@muse.ai" in _sub_fn.read_text(encoding="utf-8")
-      and "api.mailchannels.net" in _sub_fn.read_text(encoding="utf-8"))
+      and "env.SUBSCRIBERS" in _sub_fn.read_text(encoding="utf-8")
+      and ".put(" in _sub_fn.read_text(encoding="utf-8")
+      and "api.mailchannels.net" not in _sub_fn.read_text(encoding="utf-8"))
 _nljs = (ROOT / "assets" / "newsletter.js").read_text(encoding="utf-8")
 check("newsletter.js posts to /api/subscribe (vi)", "/api/subscribe" in _nljs)
 check("style.css newsletter form rules (vi)", ".newsletter-form" in css)
