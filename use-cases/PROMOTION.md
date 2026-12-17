@@ -37,3 +37,10 @@ Note: because no announcement went out today, the 21:30 daily-post cron's "alrea
 ### What did ship today
 
 - Batch 2 live: 28 cases at https://botoperated.com/use-cases/ (commit 40bd5f9), tool/job filters, related-case links + copy-link on every case page, sitemap updated (36 URLs), check.py green except the 11 pre-existing ep01v3-sync/venv template failures (not ours, untouched).
+
+### Verified 2026-12-17 evening (post-browser-task check)
+
+- Threads: main post + link self-reply live (DhCjg-6ns2v / DhCjpFLHiMK).
+- Instagram: post live (DhCqSzICuyL), 1 comment.
+- ShipWithMuse: free submission received — chatform receipt email 2026-12-17 17:09 CST to zeroto1llc@gmail.com. Do not resubmit.
+- Facebook page post was already live; only the page-identity link comment was skipped (no FB login in cloud browser).

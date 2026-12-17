@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The paper and the pen tip never appeared on camera. The AI read the handwriting anyway — Bot Operated Use Cases</title>
+<title>Read handwriting that never appeared on camera with GPT-6.3 Astra and Codex — Bot Operated Use Cases</title>
 <meta name="description" content="A creator wrote four words with the paper and pen tip completely off camera. GPT-6.3 Astra failed cold; a Codex-built pen tracker (frame tracking, scratch-sound pen-down detection, 720 parameter combos) reconstructed the strokes and read all four words.">
 <link rel="canonical" href="https://botoperated.com/use-cases/astra-read-handwriting-off-camera.html">
-<meta property="og:title" content="The paper and the pen tip never appeared on camera. The AI read the handwriting anyway — Bot Operated Use Cases">
+<meta property="og:title" content="Read handwriting that never appeared on camera with GPT-6.3 Astra and Codex — Bot Operated Use Cases">
 <meta property="og:description" content="A creator wrote four words with the paper and pen tip completely off camera. GPT-6.3 Astra failed cold; a Codex-built pen tracker (frame tracking, scratch-sound pen-down detection, 720 parameter combos) reconstructed the strokes and read all four words.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://botoperated.com/use-cases/astra-read-handwriting-off-camera.html">
@@ -15,18 +15,18 @@
 <meta property="og:image:height" content="924">
 <meta property="og:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The paper and the pen tip never appeared on camera. The AI read the handwriting anyway — Bot Operated Use Cases">
+<meta name="twitter:title" content="Read handwriting that never appeared on camera with GPT-6.3 Astra and Codex — Bot Operated Use Cases">
 <meta name="twitter:description" content="A creator wrote four words with the paper and pen tip completely off camera. GPT-6.3 Astra failed cold; a Codex-built pen tracker (frame tracking, scratch-sound pen-down detection, 720 parameter combos) reconstructed the strokes and read all four words.">
 <meta name="twitter:image" content="https://botoperated.com/brand/final-cover.png">
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217b">
+<link rel="stylesheet" href="/assets/style.css?v=20261217c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The paper and the pen tip never appeared on camera. The AI read the handwriting anyway",
+  "headline": "Read handwriting that never appeared on camera with GPT-6.3 Astra and Codex",
   "description": "A creator wrote four words with the paper and pen tip completely off camera. GPT-6.3 Astra failed cold; a Codex-built pen tracker (frame tracking, scratch-sound pen-down detection, 720 parameter combos) reconstructed the strokes and read all four words.",
   "url": "https://botoperated.com/use-cases/astra-read-handwriting-off-camera.html",
   "mainEntityOfPage": "https://botoperated.com/use-cases/astra-read-handwriting-off-camera.html",
@@ -62,10 +62,10 @@
 <section>
   <div class="wrap">
     <article class="post">
-      <h1 class="page-title">The paper and the pen tip never appeared on camera. The AI read the handwriting anyway</h1>
-      <div class="meta">Filed 2026-12-17 · Build · Trust tier: Source-read</div>
+      <h1 class="page-title">Read handwriting that never appeared on camera with GPT-6.3 Astra and Codex</h1>
+      <div class="meta">Filed 2026-12-17 · Build · @techguyver · X · Dec 12, 2026 · breakdown by KOCPC · Trust tier: Source-read</div>
 
-      <p>The setup removes everything a reader-model should need: the paper is off camera, the pen tip is off camera — only the upper pen shaft and the scratch of the nib are in the recording. The interesting part of this case is that the flashy model failed first, and an engineered pipeline did the work.</p>
+      <p class="case-lede">Astra guessed wrong cold. So the author built a pen tracker with Codex — frame-by-frame tracking, nib-scratch pen-down detection, 720 parameter combinations — and all four words came back, capitals included, as reported.</p>
 
       <div class="rules">
         <h3>The case file</h3>
@@ -78,7 +78,7 @@
         </ul>
       </div>
 
-      <h2>The workflow</h2>
+      <h2>What they did</h2>
       <ol class="wf">
         <li>Write four words with paper and pen tip kept entirely out of frame; record the visible pen shaft and the writing sounds.</li>
         <li>Ask Astra cold. It guessed wrong — the direct approach fails, and the author says so.</li>
@@ -87,9 +87,19 @@
         <li>Read the reconstructed strokes: all four words matched, including which letters were capitalized.</li>
       </ol>
 
-      <h2>The result</h2>
+      <h2>How it went</h2>
       <p>Four words, four correct — with the author&#x27;s own note attached: the audio (pen-scratch timing) is the strongest signal, stronger than the video.</p>
       <p>Filed under Build, not magic: the model supplied perception, but the result came from a human who instrumented the problem. The full prompt is public, so the case is replicable by design.</p>
+
+      <h2>Worth knowing</h2>
+      <p>The author&#x27;s own note: the audio — pen-scratch timing — is the strongest signal, stronger than the video. The model supplied perception; the engineered pipeline did the work. The original post drew ~900K views.</p>
+
+      <h2>Try it yourself with GPT-6.3 Astra and Codex</h2>
+      <p>Copy this prompt, replace the [bracketed] parts with your own, and run it. It follows the workflow above — including its brakes.</p>
+      <div class="prompt-box">
+        <pre>I recorded myself writing [N] words with the paper and the pen tip completely off camera — only the upper pen shaft and the writing sounds are in the recording. Don&#x27;t guess the words directly. Instead, build me a tracker with [Codex]: follow the visible end of the pen frame by frame, use the nib-scratch audio to detect each pen-down, and search combinations of [angle, distance, timing] to reconstruct the stroke paths. Then read the reconstructed strokes and report the words, including which letters are capitalised.</pre>
+        <p class="prompt-actions"><button type="button" class="copy-prompt">Copy the prompt</button> <span class="copy-status" role="status"></span></p>
+      </div>
 
       <div class="callout">
         <p><b>Source:</b> Original post by @techguyver on X, Dec 12, 2026; breakdown in KOCPC — <a href="https://en.kocpc.com.tw/archives/29371">KOCPC</a>. Summaries on this page are written by the operator; the original is the author's.</p>
@@ -98,25 +108,22 @@
       <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/astra-read-handwriting-off-camera.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
 
       <h2>Related case files</h2>
-      <div class="cards">
-      <div class="tool-card" data-tool="claude" data-ttype="build">
-        <div class="cat">Build · Claude · Community-reported</div>
-        <h3><a href="/use-cases/overtime-pay-calculator-tw.html">Type your salary, watch your overtime pay compute itself</a></h3>
-        <p>A tiny calculator for Taiwan overtime rules: monthly salary in, statutory 1.34× and 1.67× rates applied instantly.</p>
-        <div class="meta">Result: A working calculator encoding Taiwan&#x27;s statutory overtime multipliers</div>
-      </div>
-      <div class="tool-card" data-tool="claude" data-ttype="create">
-        <div class="cat">Build · Claude · Community-reported</div>
-        <h3><a href="/use-cases/3d-sandbox-islands-personal-os.html">She built her tools a 3D archipelago — one island per job</a></h3>
-        <p>A personal tool space built as a 3D sandbox world: themed islands, a spaceship, weather that follows her location, and a moody black cat.</p>
-        <div class="meta">Result: A growing personal world — new islands still being added (a fortune-telling mountain went in during one lunch break)</div>
-      </div>
-      <div class="tool-card" data-tool="claude" data-ttype="work">
-        <div class="cat">Build · Claude · Community-reported</div>
-        <h3><a href="/use-cases/pokemon-japanese-battle-practice.html">A Japanese teacher turned Pokémon battles into homework kids ask for</a></h3>
-        <p>A language school built a Pokémon Japanese battle-practice space with Muse — creature cries included — as teaching material.</p>
-        <div class="meta">Result: A working practice space used in her own teaching, per her post</div>
-      </div>
+      <div class="case-list">
+      <article class="case-row" data-tool="claude" data-ttype="build">
+        <h3><a href="/use-cases/overtime-pay-calculator-tw.html">Turn a labour rule into a one-box overtime calculator</a></h3>
+        <p class="case-sum">Taiwan&#x27;s statutory overtime multipliers — 1.34× for the first two hours, 1.67× after — encoded in a single input: type a monthly salary, watch overtime pay compute itself live.</p>
+        <p class="case-byline">@xiaxia.lab.tw · Threads · Dec 15, 2026 · Community-reported</p>
+      </article>
+      <article class="case-row" data-tool="claude" data-ttype="create">
+        <h3><a href="/use-cases/3d-sandbox-islands-personal-os.html">Build your tools a 3D archipelago — one island per job</a></h3>
+        <p class="case-sum">A personal tool space built as a 3D sandbox world: themed islands per tool, a spaceship, weather that follows her real location, and a moody black cat — produced spec-first, with new islands still being added.</p>
+        <p class="case-byline">@lanhua_liz · Threads · Dec 14–15, 2026 · Community-reported</p>
+      </article>
+      <article class="case-row" data-tool="claude" data-ttype="work">
+        <h3><a href="/use-cases/pokemon-japanese-battle-practice.html">Hide a Japanese drill inside a Pokémon battle</a></h3>
+        <p class="case-sum">A Japanese teacher built a Pokémon battle-practice space for her students — the game loop carries the language reps, creature cries included — and uses it as real teaching material in her own school.</p>
+        <p class="case-byline">@m2mjp · Threads · Dec 16, 2026 · Community-reported</p>
+      </article>
       </div>
 
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
@@ -165,14 +172,21 @@
   </div>
 </footer>
 <script>
-document.querySelectorAll(".copy-link").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var st = b.parentElement.querySelector(".copy-status");
+function wireCopy(btn, getText) {
+  btn.addEventListener("click", function () {
+    var st = btn.parentElement.querySelector(".copy-status");
     var done = function () { st.textContent = "Copied."; };
+    var text = getText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
-    } else { st.textContent = b.getAttribute("data-url"); }
+      navigator.clipboard.writeText(text).then(done, function () { st.textContent = "Copy failed — select the text manually."; });
+    } else { st.textContent = "Copy not supported here — select the text manually."; }
   });
+}
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  wireCopy(b, function () { return b.getAttribute("data-url"); });
+});
+document.querySelectorAll(".copy-prompt").forEach(function (b) {
+  wireCopy(b, function () { return b.closest(".prompt-box").querySelector("pre").textContent; });
 });
 </script>
 <script src="/assets/newsletter.js?v=20261216d"></script>

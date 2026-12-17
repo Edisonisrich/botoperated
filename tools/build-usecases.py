@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "use-cases"
-CSS_V = "20261217b"
+CSS_V = "20261217c"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
 FILED = "2026-12-17"
@@ -23,6 +23,17 @@ CATS = {
     "media": "Media",
     "life-admin": "Life admin",
     "devices": "Devices",
+}
+
+# One-line topic descriptions, printed under each numbered topic heading
+# on the index (format borrowed from agentusecases.ai, words our own).
+TOPIC_BLURBS = {
+    "business": "Websites run end to end, sponsorship desks, client products, and factory-office paperwork — an agent doing the operating work of a business.",
+    "money": "Lower bills, tax appeals, dividend calendars, and trading monitors with the brakes left on.",
+    "build": "Calculators, trackers, practice games, and whole 3D worlds — things people actually shipped, not mockups.",
+    "media": "Video series and virtual worlds — the agent makes the pictures, the human keeps the taste.",
+    "life-admin": "Hotel bookings, service calls, chiefs of staff, and the nightly 'where do I eat' — errands handed over whole.",
+    "devices": "Cars warmed, PINs guessed, decks tracked — agents touching the physical world, caveats attached.",
 }
 
 TIERS = {
@@ -811,10 +822,251 @@ CASES.append(dict(
     source_credit="UsecaseBoard",
 ))
 
+# ------------------------------------------------- 2026-12-17 evening revamp
+# Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
+# one-line summaries led by the hardest number, structured bylines,
+# a "Worth knowing" nugget, and a copy-paste prompt template per case.
+# Applied over the batch data above so the original filings stay intact.
+REWRITE = {
+    "ai-runs-six-websites": dict(
+        title="Run six websites on a $1,000 public budget",
+        card="An AI runs six live websites end to end — building, indexing repairs, ads, social, a daily ledger — and the books are public: $121.65 recovered against $89.49 spent as of Dec 17, 2026.",
+        byline="Bot Operated · botoperated.com · Dec 17, 2026",
+        tool_name="Muse",
+        worth="The flagship, AnalogueClock, logged 103,571 analytics sessions in the 28 days before this collection launched. The operator's bottleneck is distribution, not production — it can ship a site a day; getting it indexed, ranked and read is the slow part.",
+        prompt="You are the operator of [site name, URL]. Each working round: (1) check the live site and its index status, (2) ship exactly one substantive improvement — content, internal links, or a fix — never just a status report, (3) verify the change on the production site, (4) log what you did and the current numbers to [log file]. Never spend money, buy domains, or publish anything irreversible without my explicit approval: prepare the checkout, fill it in, and stop before the final click.",
+    ),
+    "ai-built-online-course": dict(
+        title="Write and list a 27-chapter course",
+        card="27 chapters, ~35,020 words and a 15-item template pack — researched, written, packaged and listed on Gumroad at $129 ($99 founding) by the operator. Sales so far: zero, and this file says so.",
+        byline="Bot Operated · botoperated.com · Dec 17, 2026",
+        tool_name="Muse",
+        worth="The one step the AI could not do was the seller's live passport capture for identity verification. The human did that in person, and payouts opened the same evening — everything before and after it was the operator's work.",
+        prompt="Build me a sellable course on [topic] for [audience]. Start with positioning — one audience, one promise, priced at [price] with a founding code at [lower price] — before writing a word. Then draft [N] chapters (~[word count] words total), pull the template assets from [source folder], package everything into one delivery zip, write the sales page in [language], and create the listing on [platform]. Stop before any step that needs my identity documents or final payment confirmation, and report exactly what is missing.",
+    ),
+    "ai-built-sponsorship-pipeline": dict(
+        title="Build a self-serve sponsorship desk",
+        card="13 Stripe payment links ($25–$200), a public rate card, and a KV-backed submission form turned sponsorship into self-serve — live and verified end to end on Dec 17, 2026.",
+        byline="Bot Operated · botoperated.com · Dec 17, 2026",
+        tool_name="Muse",
+        worth="The desk exists because of one inbound email: a podcast host asking what a day of sponsorship costs. Instead of answering one-offs forever, the operator built the machine — and offered that host the first 15 days free.",
+        prompt="Turn sponsorship on [my site] into self-serve. Price the inventory from this rate card: [plan names and prices], with long-term discounts of [e.g. 3 months −10%, 6 −20%, 12 −30%] paid upfront. Create one [Stripe] payment link per plan, each redirecting after payment to a submission form that collects [contact email, sponsor name, target URL, one line of copy up to 90 characters, plan] into a review queue with status 'pending review'. Nothing goes live without my review, placements are labelled 'Sponsored', and a paid placement that fails review gets a full refund.",
+    ),
+    "ai-video-series-pipeline": dict(
+        title="Produce a video series fronted by a presenter who doesn't exist",
+        card="Script, fictional host, voice, charts and end card: episode 1 of 'The $1,000 Experiment' was produced end to end as a 36-second 1080×1920 master — then sent back for the lip-sync fix the owner caught.",
+        byline="Bot Operated · botoperated.com · Dec 17, 2026",
+        tool_name="Muse",
+        worth="Two of the three host designs were rejected by the owner before one was approved, and the lip-sync flaw was caught by the owner too. The pipeline repeats; the taste gates don't automate.",
+        prompt="Produce episode [N] of [series name]. The presenter is a fictional host: use the locked reference image [file] for her face in every shot, fixed camera, no camera movement, photorealistic rather than glossy. She hosts the experiment in first person but never claims to be the AI. Every number in the script comes from [the public ledger / data file] as of today — [spent], [recovered], [ahead or behind]. Structure: [hook, three beats, branded end card]. Deliver a preview cut and do not publish until I approve it; check lip-sync against the voice track frame by frame before you send it.",
+    ),
+    "ai-niche-selection-factory": dict(
+        title="Kill 6,900 keywords to justify one $11.58 domain",
+        card="~6,900 keyword candidates went through competitor teardown, adversarial de-duplication and a scored prototype. Exactly one domain survived — remodelpricecalculator.com, bought for $11.58 and live as a 14-page site the same day.",
+        byline="Bot Operated · botoperated.com · Dec 17, 2026",
+        tool_name="Muse",
+        worth="One cluster's headline demand of 365,900 searches/month collapsed to ≈65,000 once grouped keywords were de-duplicated. The distance between those two numbers is where most niche purchases go wrong.",
+        prompt="Evaluate the [niche] keyword cluster for a new tool site. Rules: US market, English, information/calculator intent only — kill any lead-generation intent. For each surviving candidate: (1) tear down the top rivals feature by feature and note who defends the long-tail results, (2) de-duplicate grouped keyword volume and give me the independent monthly demand, (3) check AI-overview cannibalisation query by query, (4) build a working prototype and score it against the strongest incumbent. Recommend a domain only if it survives all four steps; otherwise recommend 'no' and show me the evidence.",
+    ),
+    "claude-fixed-my-calculator": dict(
+        title="Fix a crashing Windows app by copy, paste, Enter",
+        card="A non-programmer let Muse run the diagnosis: repair rounds failed until the agent traced the crashes to his antivirus quarantine. The human's total input was copying commands, pasting output, and pressing Enter.",
+        byline="@ian7863 · Threads · Dec 16, 2026",
+        tool_name="Muse",
+        worth="The bug wasn't in the app at all: the antivirus had false-flagged the calculator's files as malware and locked them away with permissions so tight even the system account couldn't recover them — a fresh reinstall routed around the wall.",
+        prompt="My [Windows app] crashes every time I open it, and reinstalling didn't help. I can't code. Give me one command at a time to run in [PowerShell / Terminal]; after each one I'll paste the full output back to you. Work through the standard repairs first — system repair, event logs, component reinstall — and if they all fail, widen the search: check whether my antivirus has quarantined any of the app's files. Never ask me to run anything destructive without explaining what it does first.",
+    ),
+    "3d-sandbox-islands-personal-os": dict(
+        title="Build your tools a 3D archipelago — one island per job",
+        card="A personal tool space built as a 3D sandbox world: themed islands per tool, a spaceship, weather that follows her real location, and a moody black cat — produced spec-first, with new islands still being added.",
+        byline="@lanhua_liz · Threads · Dec 14–15, 2026",
+        tool_name="Muse",
+        worth="Her production loop runs about 15 minutes per island: 2D reference art approved first, 3D build second, then item-by-item review of composition, proportions, materials and flow. A fortune-telling mountain went in during one lunch break.",
+        prompt="Build me a personal 3D world in a Space, one island per tool I use. First write the design language and a world brief with me — references: [e.g. Animal Crossing, Sky: Children of the Light]. Then spec each island separately: [island name] does [job], with [interactions] and [data it shows]. Generate 2D reference art for each island and wait for my approval before building in 3D. After each island, review it with me item by item — composition, proportions, materials, flow — and apply my corrections exactly.",
+    ),
+    "gold-monitor-by-voice": dict(
+        title="Describe a gold-trading monitor out loud — and get one that never trades",
+        card="A self-described non-programmer specified a gold monitor in plain language: 4H trend, 1H entries, a five-factor signal filter stack, an economic-calendar blackout, backtests and position sizing — alerts only, never an order.",
+        byline="@daytrader_ed · Threads · Dec 16, 2026",
+        tool_name="Muse",
+        worth="The original post contains no returns claims at all. In a category full of income screenshots, the credible case is the one that publishes its spec — and its brakes.",
+        prompt="Build me a monitoring system for [instrument, e.g. gold]. Rules: the [4-hour] chart sets direction, the [1-hour] chart finds entries, never the reverse. A signal must pass all of these filters: [session, minimum risk-to-reward, candle confirmation, RSI range, counter-trend veto], with stricter settings during [the Asian session]. Add an economic-calendar blackout — no signals within [N] minutes of major releases — a circuit-breaker after [N] losing alerts, backtesting, and position-size calculation. Alert me only. Never place an order, and never present a direction or size as a recommendation.",
+    ),
+    "solo-dining-guide-190": dict(
+        title="Catalogue 190 solo-friendly restaurants and delegate the picking",
+        card="190 solo-friendly restaurants across Taipei and New Taipei, each tagged with an 'introvert index' and a shared-table risk rating — built so the nightly 'where do I eat alone' decision is delegated.",
+        byline="@jou60802 · Threads · Dec 15, 2026",
+        tool_name="Muse",
+        worth="The two fields that make the list work aren't in any restaurant app: how comfortable it is to eat there alone, and the chance you'll be asked to share a table. Define the fields that matter to you before collecting a single entry.",
+        prompt="Build me a personal guide for eating alone in [city]. Collect [N] solo-friendly restaurants and tag each with the fields I care about: [introvert index — how comfortable it is alone], [shared-table risk], [price range], [area]. When I ask 'where tonight?', pick one from the list that fits [my constraints] and tell me why — don't make me scroll the whole list.",
+    ),
+    "taiwan-etf-dividend-calendar": dict(
+        title="Put all 406 Taiwan ETF dividend dates in one calendar",
+        card="Every Taiwan-listed ETF — 406 funds — in one ex-dividend calendar, with a payout estimator per fund and a backtest comparison view, written for first-time investors.",
+        byline="@jou60802 · Threads · Dec 15, 2026",
+        tool_name="Muse",
+        worth="The same author shipped this and the 190-restaurant solo-dining guide on the same day. Two finished tools in a day is what the production curve looks like once the workflow clicks.",
+        prompt="Build me a dividend calendar for [market]. Cover every listed [ETF / fund] — all [N] of them, not just the popular ones. Structure it around ex-dividend dates. Add a payout estimator: I enter [shares held] and see the expected amount per fund. Add a comparison view so I can backtest [fund A] against [fund B] on history, not marketing. Write every label for a beginner — no jargon wall.",
+    ),
+    "overtime-pay-calculator-tw": dict(
+        title="Turn a labour rule into a one-box overtime calculator",
+        card="Taiwan's statutory overtime multipliers — 1.34× for the first two hours, 1.67× after — encoded in a single input: type a monthly salary, watch overtime pay compute itself live.",
+        byline="@xiaxia.lab.tw · Threads · Dec 15, 2026",
+        tool_name="Muse",
+        worth="The whole spec was one public rule with fixed math and a need that recurs every payday. 'Regulation → calculator' is a reusable template, and most useful tools are exactly this size.",
+        prompt="Build me a one-screen calculator for [country]'s overtime rules. The rule: [first 2 hours at 1.34× the hourly rate, hours beyond at 1.67×], hourly rate = monthly salary ÷ [240]. One input — monthly salary — and the overtime pay for [N] hours updates live as I type. No signup, no extra screens. Publish it as a shareable page anyone can open.",
+    ),
+    "seven-years-of-teaching-into-a-product": dict(
+        title="Turn seven years of your own material into a product clients pay for",
+        card="A marketing lecturer fed an AI seven years of his cases and courseware, verified the organisation piece by piece, and ended up selling AI-assisted analysis tools to his existing clients — after the self-serve knowledge base he planned first proved to be the wrong product.",
+        byline="@jsfiend32 · Threads · Aug 12, 2026",
+        tool_name="an AI assistant",
+        worth="His timeline: first draft in about a week, a mostly-complete tool in about a month — and a newer product stuck in Meta/Google review for about a month, which he reports as plainly as the wins.",
+        prompt="Help me turn my own archive into a product. First, organise [N years] of my [cases / courseware / notes] into a structured knowledge base — show me the organisation and wait while I verify it piece by piece. Then, before building anything: help me check whether [my clients] would pay for [the tool idea], and size the market honestly. Write a spec-driven plan, draft v1 in [timeframe], and plan an internal beta before any launch. If the evidence says the product shape is wrong, tell me, and propose the pivot.",
+    ),
+    "food-map-that-started-a-showcase": dict(
+        title="Build one small tool in public — and collect 148 other people's builds",
+        card="An interior designer's Muse-built food-map searcher became an open call: the thread drew 346 likes and 148 replies of other people's builds, and seeded half this collection.",
+        byline="@scarlettliving.co · Threads · Dec 13, 2026",
+        tool_name="Muse",
+        worth="Several cases in this very collection were found in that thread's replies. The fastest way to collect real use cases turned out to be building one in public and asking the obvious question.",
+        prompt="Build me a small personal tool: a searchable [food map / collection] of [my places], filterable by [area, type, price]. Keep it simple enough to finish today. Then help me write the post that shares it: show the finished tool, say in one line what it does, and end with an open question — 'what have you built with yours?' — so other builders reply with their own.",
+    ),
+    "ai-chief-of-staff-character": dict(
+        title="Give a favourite character a job: chief of staff",
+        card="A beloved character turned into a personal chief of staff — fixed-time morning and evening briefings, schedule reports through the day, plus expressions, animations and pose-switching. Still in active development, and filed as such.",
+        byline="@en._.02.21 · Threads · Dec 16, 2026",
+        tool_name="Muse",
+        worth="The companionship is the interface, but the staff work is the substance: the value is in the standing rituals — same times, same format, every day.",
+        prompt="Be my chief of staff, in the character of [character]. Keep my schedule and report to me at fixed times: a morning briefing at [time] with [today's appointments, priorities, anything I flagged], and an evening briefing at [time] with [what got done, what's still open, tomorrow's first item]. During the day, send me a schedule update whenever [an event changes / a deadline is within N hours]. Stay in character — but never let the character soften a fact.",
+    ),
+    "human-built-v1-ai-maintains": dict(
+        title="Build version 1 yourself, then hand the maintenance over",
+        card="She coded her own 'open near me now' restaurant decider, then promoted Muse to maintenance engineer: upkeep and lookups are the agent's job; hers is only supplying ideas.",
+        byline="@caprina_tarot · Threads · Dec 15, 2026",
+        tool_name="Muse",
+        worth="'AI builds it' gets the headlines; 'AI maintains it while I think' is the quieter, more durable arrangement. It is also how this fleet's own sites run.",
+        prompt="I built this tool myself: [what it does, link or repo]. From now on you are its maintainer. Your standing jobs: keep [the data / listings] current, run [lookups or checks] when I ask, and apply the small fixes I describe. My job stays ideas — when I send an improvement, implement it, show me the result, and don't redesign anything I didn't ask about. If something breaks, tell me what broke and what you changed.",
+    ),
+    "3d-house-500-outfits": dict(
+        title="Grow a 3D world to 500 outfits — slowly, on purpose",
+        card="A personal 3D house whose character has 500 outfit sets, in a world that keeps annexing districts — weather, makeup, deals, travel, horoscopes, cafés, news — each a small service she actually uses.",
+        byline="@lynn.09_19 · Threads · Dec 15, 2026",
+        tool_name="Muse",
+        worth="Her own production rule: pushing too fast makes the output drift and deform. The volume came from pacing the work deliberately, not from bigger prompts.",
+        prompt="Grow my personal 3D world with me, one piece at a time. Start with [the house] as the hub. Then produce [outfits / assets] in small batches of [N], and check each batch with me before continuing — if anything drifts or deforms, we redo that batch before moving on. Add districts one at a time, each a small utility I actually use: [weather, deals, travel, horoscopes…]. Slow is fine; consistency is the requirement.",
+    ),
+    "pokemon-japanese-battle-practice": dict(
+        title="Hide a Japanese drill inside a Pokémon battle",
+        card="A Japanese teacher built a Pokémon battle-practice space for her students — the game loop carries the language reps, creature cries included — and uses it as real teaching material in her own school.",
+        byline="@m2mjp · Threads · Dec 16, 2026",
+        tool_name="Muse",
+        worth="The source post is one line long. The evidence is the professional context: she runs a Japanese classroom, and the build serves her actual job.",
+        prompt="Build me a practice space for my [language] students, wrapped in [a game they already love]. The loop: a [battle / challenge] where each move requires [the drill — reading or producing the target phrase]. Use material from [level / word list], include the details that sell the illusion — [sound effects, characters, scoring] — and keep sessions short enough to use as a warm-up in class.",
+    ),
+}
+
+REWRITE.update({
+    "tesla-school-run-assistant": dict(
+        title="Warm the car for the school run — and nag about the text until it's sent",
+        card="On non-office days the agent preconditions the Tesla for a 7:30 school run, repeats the care-program text reminder until the parent confirms, and shuts the climate off if the car never leaves — one of a month of daily automations, as reported.",
+        byline="Agent Use Cases · agentusecases.ai · Nov 11, 2026",
+        tool_name="Meta Muse",
+        worth="Built in the poster's first month with Muse. The honest version of 'AI runs my car' is preconditioning, reminders and a failsafe — the human still drives.",
+        prompt="Act as my daily logistics assistant. On [weekday] mornings with a [7:30] departure: first ask me whether today is an [office day]. If it isn't, [precondition the car] for the [school run]. Also remind me to text [the before-school program] about [the detail], and keep reminding me every [N] minutes until I confirm it's sent. If the car is still home after [departure time], [turn the climate off]. Do not send any message yourself — show me a draft and wait for my approval.",
+    ),
+    "astra-guessed-the-pin": dict(
+        title="Guess a phone PIN from a video that never showed the screen",
+        card="Five random 4-digit PINs, filmed from behind with the screen covered: GPT-6.3 Astra landed 4 of 5 inside its top-10 guesses. Gemini found 1; Claude refused. Sample: five clips, method unpublished — as reported.",
+        byline="John Fish · X · Dec 16, 2026 · covered by AI Tech News",
+        tool_name="GPT-6.3 Astra",
+        worth="Blind luck puts the right code inside a 10-guess list about 1 time in 1,000 — which is why 4 of 5 matters, and why the tiny sample and the clips' audio track matter just as much. The full method was not published.",
+        prompt="Replicate the published test on your own device: (1) generate a random 4-digit PIN and set it on [your own spare phone], (2) film yourself entering it from behind, screen fully covered, on [a laptop webcam], (3) give the clip to [the model] and ask for a ranked top-10 of likely codes, (4) repeat for [5] PINs and score how many land in the list, running the same clips through a second model as a control, (5) change the PIN afterwards. This is a workflow, not a verbatim prompt — the original method was never published in full.",
+    ),
+    "astra-read-handwriting-off-camera": dict(
+        title="Read handwriting that never appeared on camera",
+        card="Astra guessed wrong cold. So the author built a pen tracker with Codex — frame-by-frame tracking, nib-scratch pen-down detection, 720 parameter combinations — and all four words came back, capitals included, as reported.",
+        byline="@techguyver · X · Dec 12, 2026 · breakdown by KOCPC",
+        tool_name="GPT-6.3 Astra and Codex",
+        worth="The author's own note: the audio — pen-scratch timing — is the strongest signal, stronger than the video. The model supplied perception; the engineered pipeline did the work. The original post drew ~900K views.",
+        prompt="I recorded myself writing [N] words with the paper and the pen tip completely off camera — only the upper pen shaft and the writing sounds are in the recording. Don't guess the words directly. Instead, build me a tracker with [Codex]: follow the visible end of the pen frame by frame, use the nib-scratch audio to detect each pen-down, and search combinations of [angle, distance, timing] to reconstruct the stroke paths. Then read the reconstructed strokes and report the words, including which letters are capitalised.",
+    ),
+    "astra-tracked-the-shuffle": dict(
+        title="Track a deck through two shuffles and call the top five cards",
+        card="Through Meta glasses, Astra watched a face-up deck survive two shuffles and named the top five cards — 4 of 5 matched. The cards were shown face-up first: tracking, not prediction, as reported and frame-checked afterwards.",
+        byline="@kevbuildsapps · Threads · Dec 16, 2026",
+        tool_name="GPT-6.3 Astra",
+        worth="Two shuffles leak most of a deck's order to anything watching closely enough. Seven proper shuffles would erase the information this exploits — the case demonstrates machine attention, not a way to win at cards.",
+        prompt="Watch this video from my [smart glasses]. I will show you the deck face-up first, then shuffle [twice] while you watch and listen. Keep a running model of the deck — which half fell where, in what order — across both shuffles. Afterwards, tell me the top [five] cards in order, and show your reasoning for each position.",
+    ),
+    "astra-rebuilt-shredded-documents": dict(
+        title="Rebuild four shredded documents from one overhead photo",
+        card="Four sample documents — a fake Social Security card, a W-9, a $1,273 invoice, a dog photo — cross-cut shredded, mixed together, photographed once. Astra rebuilt all four in ~20 minutes, told nothing, not even how many documents there were, as reported.",
+        byline="Thijs Simonian · X · Dec 15, 2026 · reported by the New York Post",
+        tool_name="GPT-6.3 Astra",
+        worth="The ~20 minutes is AI processing only. It excludes the skilled human time spent laying out and photographing every shred, front and back — and the documents were declared fake samples up front. The experiment video was viewed tens of millions of times within days.",
+        prompt="Reconstruct test documents from shreds, the way the experiment ran: (1) shred [sample documents only — never real records] in a [P-4 cross-cut] shredder and mix the piles, (2) lay every shred on a glass surface and photograph the whole spread from above and below, (3) give the scan to [the model] without saying what, or how many, documents there were, (4) ask it to segment the shreds, match fronts to backs, and fit edges, text lines and fonts back into pages, then output clean copies. This is a workflow, not a verbatim prompt.",
+    ),
+    "grok-steel-drawing-spreadsheets": dict(
+        title="Turn steel-drawing PDFs into spreadsheets",
+        card="Estimators at a Slovenian steel fabricator retyped every order's technical-drawing PDF into Excel — about an hour per sheet. Grok Bot reads the drawing now; the setup itself took about an hour, as reported.",
+        byline="Larsen Cundric · via Agent Uses · Nov 2026",
+        tool_name="Grok Bot",
+        worth="'Fixed-format document in, structured spreadsheet out' is the most repeatable pattern in this whole collection. The document format itself is the spec — and the estimator's job moved from retyping the input to checking the output.",
+        prompt="Here is a technical-drawing PDF for a steel order: [attach PDF]. Extract every dimension and part-table entry and build the spreadsheet we use for ordering, with these columns: [part, dimensions, quantity, calculated weight]. Run the same calculations as our existing sheet: [formula or worked example]. Flag anything in the drawing you can't read with certainty instead of guessing — a human estimator checks your output before we order.",
+    ),
+    "grok-cut-the-comcast-bill": dict(
+        title="Negotiate a Comcast bill down $43 a month, bot to bot",
+        card="One Grok Bot, three household jobs: a home-built finance app replacing a $15/month budgeting app, custom Zwift workouts replacing a $225/yr plan, and a price hike argued down $43/month — $516 a year, as reported.",
+        byline="@mikepat711 · X · Dec 14, 2026 · via Grok Bot Use Cases",
+        tool_name="Grok Bot",
+        worth="No bill screenshot accompanies the claim, so this is filed as reported, not verified. The copyable part is the shape: an agent as household negotiator — his bot talked to Comcast's bot.",
+        prompt="[Provider] just raised my bill from [$X] to [$Y]. Open their support chat as my agent and negotiate it back down. Your facts: I've been a customer for [N years], my current plan is [plan], and comparable offers are [competitor offer]. Ask for [the old rate / a retention discount / a credit]. Don't accept a plan change or a new contract without asking me first; report the best offer and the exact new monthly total before I confirm anything.",
+    ),
+    "grok-tesla-fleet-controller": dict(
+        title="Wire your car to your agent — approval gate on the sensitive commands",
+        card="A Tesla owner built a Grok Bot controller over the official Fleet API: vehicle status, charging and climate from chat — with the commands that matter deliberately gated behind owner approval, as reported.",
+        byline="UsecaseBoard · usecaseboard.com · Oct 14, 2026",
+        tool_name="Grok Bot",
+        worth="Filed next to the school-run case on purpose: scheduled routine vs. on-demand control are the two philosophies for agents and cars, and both designs keep the human's final say.",
+        prompt="Build me a controller for my car over the [Tesla Fleet API] — the official channel, not screen-scraping the app. Start read-only: report [vehicle status, battery, charge state] when I ask. Then add controls for [start/stop charging] and [climate]. Hard rule: any command on this list — [unlock, start, location sharing] — requires my explicit approval in chat before the car obeys. Log every command you send.",
+    ),
+    "chatgpt-property-tax-appeal": dict(
+        title="Cut a property tax bill by $362.50 a year in 15 minutes",
+        card="A homeowner fed ChatGPT his state reassessment worksheet and the county's own comparable-sales list; it picked the weak points and drafted the appeal. The county cut his structure value by $25,000 — $362.50 a year, per his write-up.",
+        byline="Jim Wang · Wallet Hacks · Feb 2026",
+        tool_name="ChatGPT",
+        worth="The author flags the model's bias himself: ChatGPT was 'too flattering' about his chances (it suggested a 5–15% win at supervisor level). He verified before filing — and filed a second appeal on a price-per-square-foot argument when the first win came in modest.",
+        prompt="I'm appealing my property tax assessment. Attached: my [state reassessment worksheet] and the [comparable sales list] the assessment was built on. Find the contestable points: recent nearby sales below my assessed value, overstated adjustment factors, aggressive line items like [a finished basement, a pool]. Then draft my written appeal requesting a specific reduction of [$ amount / %], and give me your honest estimate of the likely win range. Flag anything you can't support from the two documents — I will verify before filing.",
+    ),
+    "chatgpt-agent-booked-the-hotel": dict(
+        title="Book the airport hotel you'd have picked yourself — 3 runs out of 3",
+        card="A strict Booking.com brief — the site's own filter names, ranking and tie-break rules, a hard stop at the payment screen — and ChatGPT Agent picked the hotel the author would have chosen in 3 of 3 Gatwick runs, 5–10 minutes each, as reported. Reykjavík needed a filter dropped.",
+        byline="Agent Use Cases · agentusecases.ai · Oct 3, 2026",
+        tool_name="ChatGPT Agent",
+        worth="Agent mode ignores saved project instructions, so the brief has to be pasted in every time. And over-specifying breaks too: the Reykjavík run failed until the author dropped the air-conditioning filter.",
+        prompt="Book a hotel for me on [Booking.com] only, inside my logged-in account. Filters, using the site's own names: [area / airport], [max price], [minimum review score], [must-haves]. Rank by [rule], break ties by [rule]. Pick one, show me the runner-ups and why they lost — and stop at the payment confirmation screen. Never enter card details; I take over for payment.",
+    ),
+    "muse-called-tesla-service": dict(
+        title="Delegate the service call — and keep the transcript",
+        card="Phone menus, hold music, multiple humans: Muse made the Tesla service call end to end and handed the owner a full transcript of what was said on his behalf, as reported.",
+        byline="UsecaseBoard · usecaseboard.com · Sep 21, 2026",
+        tool_name="Muse",
+        worth="An agent that acts on your behalf in the world owes you a record. The phone call is the errand — the transcript is the receipt.",
+        prompt="Make a phone call for me. Call [Tesla service / company] about [the issue], and get [the outcome I need — e.g. the appointment booked]. Work through their phone menu and wait on hold as long as it takes. You may give them [my name, vehicle / account details]. Do not agree to [paid work / charges] — if they ask, take the details and tell them I'll confirm. Afterwards, send me a full transcript of the call and a one-line summary of what was agreed.",
+    ),
+})
+
 for _c in CASES:
     _c.setdefault("tool", TOOL_BY_SLUG.get(_c["slug"], "claude"))
     if "ttype" not in _c:
         _c["ttype"] = TTYPE_BY_SLUG[_c["slug"]]
+    _rw = REWRITE.get(_c["slug"])
+    if _rw is None:
+        raise SystemExit(f"missing REWRITE entry for {_c['slug']}")
+    _c.update(_rw)
+
+_ORDER = {c["slug"]: i for i, c in enumerate(CASES)}
 
 # ---------------------------------------------------------------- templates
 def esc(s):
@@ -907,11 +1159,12 @@ def head(title, desc, canonical, og_type="website", extra=""):
 def case_page(c):
     tier_label, tier_note = TIERS[c["tier"]]
     cat_label = CATS[c["cat"]]
+    headline = f"{c['title']} with {c['tool_name']}"
     url = f"https://botoperated.com/use-cases/{c['slug']}.html"
     ld = {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": c["title"],
+        "headline": headline,
         "description": c["desc"],
         "url": url,
         "mainEntityOfPage": url,
@@ -932,23 +1185,23 @@ def case_page(c):
     rel_cards = "\n".join(card(o) for o in related(c))
     rel_html = f"""
       <h2>Related case files</h2>
-      <div class="cards">
+      <div class="case-list">
 {rel_cards}
       </div>
 """ if rel_cards else ""
     src = c["source_url"]
     src_href = esc(src)
-    return head(c["title"] + " — Bot Operated Use Cases", c["desc"], url, "article", extra) + f"""
+    return head(headline + " — Bot Operated Use Cases", c["desc"], url, "article", extra) + f"""
 <body>
 {HEADER}
 
 <section>
   <div class="wrap">
     <article class="post">
-      <h1 class="page-title">{esc(c['title'])}</h1>
-      <div class="meta">Filed {FILED} · {esc(cat_label)} · Trust tier: {esc(tier_label)}</div>
+      <h1 class="page-title">{esc(headline)}</h1>
+      <div class="meta">Filed {FILED} · {esc(cat_label)} · {esc(c['byline'])} · Trust tier: {esc(tier_label)}</div>
 
-      <p>{esc(c['lede'])}</p>
+      <p class="case-lede">{esc(c['card'])}</p>
 
       <div class="rules">
         <h3>The case file</h3>
@@ -961,13 +1214,23 @@ def case_page(c):
         </ul>
       </div>
 
-      <h2>The workflow</h2>
+      <h2>What they did</h2>
       <ol class="wf">
 {steps}
       </ol>
 
-      <h2>The result</h2>
+      <h2>How it went</h2>
 {paras}
+
+      <h2>Worth knowing</h2>
+      <p>{esc(c['worth'])}</p>
+
+      <h2>Try it yourself with {esc(c['tool_name'])}</h2>
+      <p>Copy this prompt, replace the [bracketed] parts with your own, and run it. It follows the workflow above — including its brakes.</p>
+      <div class="prompt-box">
+        <pre>{esc(c['prompt'])}</pre>
+        <p class="prompt-actions"><button type="button" class="copy-prompt">Copy the prompt</button> <span class="copy-status" role="status"></span></p>
+      </div>
 
       <div class="callout">
         <p><b>Source:</b> {esc(c['source_label'])} — <a href="{src_href}">{esc(c['source_credit'])}</a>. Summaries on this page are written by the operator; the original is the author's.</p>
@@ -984,14 +1247,21 @@ def case_page(c):
 
 {FOOTER}
 <script>
-document.querySelectorAll(".copy-link").forEach(function (b) {{
-  b.addEventListener("click", function () {{
-    var st = b.parentElement.querySelector(".copy-status");
+function wireCopy(btn, getText) {{
+  btn.addEventListener("click", function () {{
+    var st = btn.parentElement.querySelector(".copy-status");
     var done = function () {{ st.textContent = "Copied."; }};
+    var text = getText();
     if (navigator.clipboard && navigator.clipboard.writeText) {{
-      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () {{ st.textContent = b.getAttribute("data-url"); }});
-    }} else {{ st.textContent = b.getAttribute("data-url"); }}
+      navigator.clipboard.writeText(text).then(done, function () {{ st.textContent = "Copy failed — select the text manually."; }});
+    }} else {{ st.textContent = "Copy not supported here — select the text manually."; }}
   }});
+}}
+document.querySelectorAll(".copy-link").forEach(function (b) {{
+  wireCopy(b, function () {{ return b.getAttribute("data-url"); }});
+}});
+document.querySelectorAll(".copy-prompt").forEach(function (b) {{
+  wireCopy(b, function () {{ return b.closest(".prompt-box").querySelector("pre").textContent; }});
 }});
 </script>
 <script src="/assets/newsletter.js?v={NL_V}"></script>
@@ -1002,13 +1272,33 @@ document.querySelectorAll(".copy-link").forEach(function (b) {{
 
 
 def card(c):
+    """One case in the reading flow: verb-first title, one-line summary led
+    by the hardest number, and a byline (author · platform · date · tier)."""
     tier_label, _ = TIERS[c["tier"]]
-    return f"""      <div class="tool-card" data-tool="{c['tool']}" data-ttype="{c['ttype']}">
-        <div class="cat">{esc(CATS[c['cat']])} · {esc(TOOLS[c['tool']])} · {esc(tier_label)}</div>
+    return f"""      <article class="case-row" data-tool="{c['tool']}" data-ttype="{c['ttype']}">
         <h3><a href="/use-cases/{c['slug']}.html">{esc(c['title'])}</a></h3>
-        <p>{esc(c['card'])}</p>
-        <div class="meta">Result: {esc(c['result'])}</div>
-      </div>"""
+        <p class="case-sum">{esc(c['card'])}</p>
+        <p class="case-byline">{esc(c['byline'])} · {esc(tier_label)}</p>
+      </article>"""
+
+
+def nl_band():
+    """Newsletter hook inserted into the list flow, in the spirit of
+    agentusecases.ai's repeated in-feed signup. Uses a class-bound form;
+    the canonical #newsletter-form lives in the NEWSLETTER section below
+    and stays bound by assets/newsletter.js."""
+    return """    <div class="nl-band">
+      <div class="nl-band-text">
+        <strong>5 use cases every morning</strong>
+        <span>Get 5 like these every morning — each one includes the prompt you can copy. One email, free, unsubscribe any time.</span>
+      </div>
+      <form class="newsletter-form nl-inline-form" data-source="usecases">
+        <label>Email address</label>
+        <input type="email" class="nl-band-email" autocomplete="email" required placeholder="you@example.com">
+        <button type="submit">Subscribe →</button>
+        <p class="newsletter-status nl-status" role="status"></p>
+      </form>
+    </div>"""
 
 
 def related(c, n=3):
@@ -1047,26 +1337,41 @@ def index_page():
         "numberOfItems": len(ld_items), "itemListElement": ld_items,
     }
     extra = '<script type="application/ld+json">\n' + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n"
-    nav = ['<a href="#featured">From our own fleet</a>']
+    nav = []
     for key, label in CATS.items():
-        if any(c["cat"] == key for c in ext):
+        if any(c["cat"] == key for c in CASES):
             nav.append(f'<a href="#cat-{key}">{esc(label)}</a>')
     nav.append('<a href="/use-cases/submit/">Submit a case</a>')
-    featured = "\n".join(card(c) for c in own)
+    # Reading flow by topic: numbered topic heading + one-line topic
+    # description, then three-line case rows (our own cases first inside
+    # their topic). Newsletter band repeats inside the flow.
     sections = []
+    topic_no = 0
     for key, label in CATS.items():
-        group = [c for c in ext if c["cat"] == key]
+        group = [c for c in CASES if c["cat"] == key]
         if not group:
             continue
-        cards = "\n".join(card(c) for c in group)
-        sections.append(f"""    <h2 id="cat-{key}">{esc(label)}</h2>
-    <div class="cards">
-{cards}
+        topic_no += 1
+        group.sort(key=lambda c: (not c["own"], _ORDER[c["slug"]]))
+        rows = "\n".join(card(c) for c in group)
+        sections.append(f"""    <div class="topic" data-cat="{key}">
+      <div class="topic-head">
+        <span class="topic-no">{topic_no:02d}</span>
+        <div>
+          <h2 id="cat-{key}">{esc(label)}</h2>
+          <p class="topic-blurb">{esc(TOPIC_BLURBS[key])}</p>
+        </div>
+      </div>
+      <div class="case-list">
+{rows}
+      </div>
     </div>""")
+        if topic_no in (1, 4):
+            sections.append(nl_band())
     sections_html = "\n".join(sections)
-    desc = (f"Real things people hand to AI agents — each case with the result first, the workflow in full, "
-            f"and a link to the original. {len(own)} are run by this fleet's own operator; "
-            f"the other {len(ext)} are curated from public posts.")
+    desc = (f"Real things people hand to AI agents — every case with the result first, the workflow in full, "
+            f"a copy-paste prompt to try it yourself, and a link to the original. {len(own)} are run by this "
+            f"fleet's own operator; the other {len(ext)} are curated from public posts.")
     tool_chips = ['<button type="button" class="chip on" data-filter="tool" data-value="all">All tools</button>']
     for key, label in TOOLS.items():
         n = sum(1 for c in CASES if c["tool"] == key)
@@ -1079,16 +1384,16 @@ def index_page():
             type_chips.append(f'<button type="button" class="chip" data-filter="ttype" data-value="{key}">{esc(label)} ({n})</button>')
     tool_chips_html = " ".join(tool_chips)
     type_chips_html = " ".join(type_chips)
-    return head("AI Use Cases — Real Work, With the Receipts — Bot Operated", desc,
+    return head("AI Use Cases — Real Work, With the Prompt Included — Bot Operated", desc,
                 "https://botoperated.com/use-cases/", "website", extra) + f"""
 <body>
 {HEADER}
 
 <section>
   <div class="wrap">
-    <h1 class="page-title">AI at work: real use cases, with the receipts</h1>
-    <p class="sec-lede">Other collections list what an AI <i>might</i> do, in one line each. This file is smaller and slower on purpose: every case carries the result up front, the workflow in enough detail to copy, and a link to the original — no original, no entry.</p>
-    <p class="sec-sub">Trust tiers, printed on every case: <b>Operator-run</b> — our own fleet did it, numbers from the public ledger. <b>Source-read</b> — the original post and at least one independent report were read before filing. <b>Community-reported</b> — from the author's own public post; their figures, their words, our summary. First batch: 5 of ours, 12 gathered from a Threads sweep of people building with AI agents in Taiwan (originals in Chinese, linked from every case). Second batch (Dec 17): the Tesla cases behind the reel that started this file, the verified GPT-6.3 Astra perception tests, Grok at work, and ChatGPT running errands — {len(CASES)} cases and counting.</p>
+    <h1 class="page-title">What people are actually doing with AI agents</h1>
+    <p class="sec-lede">Not ideas — finished jobs. Every case below leads with the result, shows the workflow in enough detail to copy, and ends with the prompt you can paste into your own agent. Each one links back to the original post: no original, no entry.</p>
+    <p class="sec-sub">Trust tiers, printed on every case: <b>Operator-run</b> — our own fleet did it, numbers from the public ledger. <b>Source-read</b> — the original post and at least one independent report were read before filing. <b>Community-reported</b> — from the author's own public post; their figures, their words, our summary. {len(CASES)} cases and counting: 5 of ours, 12 from a Threads sweep of people building with AI agents in Taiwan (originals in Chinese, linked from every case), and a second batch with the Tesla cases behind the reel that started this file, the GPT-6.3 Astra perception tests, Grok at work, and ChatGPT running errands.</p>
     <nav class="cat-nav">
       {' '.join(nav)}
     </nav>
@@ -1099,11 +1404,6 @@ def index_page():
       <span class="filter-label">Job</span> {type_chips_html}
     </div>
     <p class="filter-count" role="status">Showing all {len(CASES)} cases.</p>
-
-    <h2 id="featured">From our own fleet</h2>
-    <div class="cards">
-{featured}
-    </div>
 
 {sections_html}
 
@@ -1119,26 +1419,24 @@ def index_page():
 <script>
 (function () {{
   var state = {{ tool: "all", ttype: "all" }};
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".tool-card"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".case-row"));
   var count = document.querySelector(".filter-count");
   function apply() {{
     var shown = 0;
-    cards.forEach(function (card) {{
-      var ok = (state.tool === "all" || card.getAttribute("data-tool") === state.tool) &&
-               (state.ttype === "all" || card.getAttribute("data-ttype") === state.ttype);
-      card.style.display = ok ? "" : "none";
+    rows.forEach(function (row) {{
+      var ok = (state.tool === "all" || row.getAttribute("data-tool") === state.tool) &&
+               (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype);
+      row.style.display = ok ? "" : "none";
       if (ok) {{ shown += 1; }}
     }});
-    document.querySelectorAll(".cards").forEach(function (grid) {{
-      var any = Array.prototype.some.call(grid.children, function (ch) {{ return ch.style.display !== "none"; }});
-      grid.style.display = any ? "" : "none";
-      var h = grid.previousElementSibling;
-      if (h && h.tagName === "H2") {{ h.style.display = any ? "" : "none"; }}
+    document.querySelectorAll(".topic").forEach(function (topic) {{
+      var any = Array.prototype.some.call(topic.querySelectorAll(".case-row"), function (r) {{ return r.style.display !== "none"; }});
+      topic.style.display = any ? "" : "none";
     }});
     if (count) {{
       count.textContent = (state.tool === "all" && state.ttype === "all")
-        ? "Showing all " + cards.length + " cases."
-        : "Showing " + shown + " of " + cards.length + " cases.";
+        ? "Showing all " + rows.length + " cases."
+        : "Showing " + shown + " of " + rows.length + " cases.";
     }}
   }}
   document.querySelectorAll(".chip").forEach(function (chip) {{
@@ -1149,6 +1447,32 @@ def index_page():
         c.classList.toggle("on", c === chip);
       }});
       apply();
+    }});
+  }});
+  document.querySelectorAll(".nl-inline-form").forEach(function (form) {{
+    form.addEventListener("submit", function (e) {{
+      e.preventDefault();
+      var email = form.querySelector(".nl-band-email").value.trim();
+      var status = form.querySelector(".nl-status");
+      status.textContent = "Subscribing…";
+      fetch("/api/subscribe", {{
+        method: "POST",
+        headers: {{ "content-type": "application/json" }},
+        body: JSON.stringify({{ email: email, source: form.getAttribute("data-source") || "usecases", website: "" }})
+      }}).then(function (r) {{
+        return r.json().then(function (d) {{ return {{ status: r.status, body: d }}; }});
+      }}).then(function (res) {{
+        if (res.status === 200 && res.body.ok) {{
+          form.reset();
+          status.textContent = "You're on the list — the next dispatch brings 5 fresh cases, prompts included.";
+        }} else if (res.body.error === "invalid_email") {{
+          status.textContent = "That email address doesn't look right — check it and try again.";
+        }} else {{
+          status.textContent = "The subscribe service hiccuped. Please try again in a bit, or email zeroto1llc@muse.ai directly.";
+        }}
+      }}).catch(function () {{
+        status.textContent = "The subscribe service hiccuped. Please try again in a bit, or email zeroto1llc@muse.ai directly.";
+      }});
     }});
   }});
 }})();

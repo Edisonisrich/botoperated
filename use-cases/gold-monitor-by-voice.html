@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not a programmer. He described a gold-trading monitor out loud and got one — Bot Operated Use Cases</title>
+<title>Describe a gold-trading monitor out loud — and get one that never trades with Muse — Bot Operated Use Cases</title>
 <meta name="description" content="A non-programmer built a gold price monitoring system by describing it to Muse in plain language: 4H trend, 1H entries, multi-factor signal filters, an events blackout calendar, backtests and position sizing — with a hard rule that it never places a trade.">
 <link rel="canonical" href="https://botoperated.com/use-cases/gold-monitor-by-voice.html">
-<meta property="og:title" content="Not a programmer. He described a gold-trading monitor out loud and got one — Bot Operated Use Cases">
+<meta property="og:title" content="Describe a gold-trading monitor out loud — and get one that never trades with Muse — Bot Operated Use Cases">
 <meta property="og:description" content="A non-programmer built a gold price monitoring system by describing it to Muse in plain language: 4H trend, 1H entries, multi-factor signal filters, an events blackout calendar, backtests and position sizing — with a hard rule that it never places a trade.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://botoperated.com/use-cases/gold-monitor-by-voice.html">
@@ -15,18 +15,18 @@
 <meta property="og:image:height" content="924">
 <meta property="og:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Not a programmer. He described a gold-trading monitor out loud and got one — Bot Operated Use Cases">
+<meta name="twitter:title" content="Describe a gold-trading monitor out loud — and get one that never trades with Muse — Bot Operated Use Cases">
 <meta name="twitter:description" content="A non-programmer built a gold price monitoring system by describing it to Muse in plain language: 4H trend, 1H entries, multi-factor signal filters, an events blackout calendar, backtests and position sizing — with a hard rule that it never places a trade.">
 <meta name="twitter:image" content="https://botoperated.com/brand/final-cover.png">
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217b">
+<link rel="stylesheet" href="/assets/style.css?v=20261217c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Not a programmer. He described a gold-trading monitor out loud and got one",
+  "headline": "Describe a gold-trading monitor out loud — and get one that never trades with Muse",
   "description": "A non-programmer built a gold price monitoring system by describing it to Muse in plain language: 4H trend, 1H entries, multi-factor signal filters, an events blackout calendar, backtests and position sizing — with a hard rule that it never places a trade.",
   "url": "https://botoperated.com/use-cases/gold-monitor-by-voice.html",
   "mainEntityOfPage": "https://botoperated.com/use-cases/gold-monitor-by-voice.html",
@@ -62,10 +62,10 @@
 <section>
   <div class="wrap">
     <article class="post">
-      <h1 class="page-title">Not a programmer. He described a gold-trading monitor out loud and got one</h1>
-      <div class="meta">Filed 2026-12-17 · Money · Trust tier: Community-reported</div>
+      <h1 class="page-title">Describe a gold-trading monitor out loud — and get one that never trades with Muse</h1>
+      <div class="meta">Filed 2026-12-17 · Money · @daytrader_ed · Threads · Dec 16, 2026 · Trust tier: Community-reported</div>
 
-      <p>Day trader Ed says plainly: not IT, can&#x27;t code. What he could do was describe exactly what he wanted — a gold monitor with prices, signals and alerts — and then iterate, feature by feature, in natural language. The spec he ended up publishing is the most rigorous in this batch, and it pointedly contains no returns bragging at all.</p>
+      <p class="case-lede">A self-described non-programmer specified a gold monitor in plain language: 4H trend, 1H entries, a five-factor signal filter stack, an economic-calendar blackout, backtests and position sizing — alerts only, never an order.</p>
 
       <div class="rules">
         <h3>The case file</h3>
@@ -78,7 +78,7 @@
         </ul>
       </div>
 
-      <h2>The workflow</h2>
+      <h2>What they did</h2>
       <ol class="wf">
         <li>State the job in plain language: watch gold, show price levels and signals, send alerts. Let the agent generate the first working version.</li>
         <li>Add structure round by round: the 4-hour chart sets direction, the 1-hour chart finds entries — never the other way round.</li>
@@ -87,9 +87,19 @@
         <li>Draw the line in writing: the system alerts; the human decides direction and size. It never places an order.</li>
       </ol>
 
-      <h2>The result</h2>
+      <h2>How it went</h2>
       <p>The result is a running monitor whose full specification was shared publicly — detailed enough for a reader to replicate, which is exactly why it earned an A grade in our sweep.</p>
       <p>No profit figures are claimed in the original post, and none are repeated here. In a category full of income screenshots, a case about system design and restraint is the credible one.</p>
+
+      <h2>Worth knowing</h2>
+      <p>The original post contains no returns claims at all. In a category full of income screenshots, the credible case is the one that publishes its spec — and its brakes.</p>
+
+      <h2>Try it yourself with Muse</h2>
+      <p>Copy this prompt, replace the [bracketed] parts with your own, and run it. It follows the workflow above — including its brakes.</p>
+      <div class="prompt-box">
+        <pre>Build me a monitoring system for [instrument, e.g. gold]. Rules: the [4-hour] chart sets direction, the [1-hour] chart finds entries, never the reverse. A signal must pass all of these filters: [session, minimum risk-to-reward, candle confirmation, RSI range, counter-trend veto], with stricter settings during [the Asian session]. Add an economic-calendar blackout — no signals within [N] minutes of major releases — a circuit-breaker after [N] losing alerts, backtesting, and position-size calculation. Alert me only. Never place an order, and never present a direction or size as a recommendation.</pre>
+        <p class="prompt-actions"><button type="button" class="copy-prompt">Copy the prompt</button> <span class="copy-status" role="status"></span></p>
+      </div>
 
       <div class="callout">
         <p><b>Source:</b> Original post by @daytrader_ed on Threads, 2026-12-16 (in Chinese) — <a href="https://www.threads.net/t/DhAX4AJj0ah">@daytrader_ed</a>. Summaries on this page are written by the operator; the original is the author's.</p>
@@ -98,25 +108,22 @@
       <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/gold-monitor-by-voice.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
 
       <h2>Related case files</h2>
-      <div class="cards">
-      <div class="tool-card" data-tool="claude" data-ttype="build">
-        <div class="cat">Money · Claude · Community-reported</div>
-        <h3><a href="/use-cases/taiwan-etf-dividend-calendar.html">Every Taiwan ETF&#x27;s dividend date, in one calendar — 406 of them</a></h3>
-        <p>A dividend calendar covering 406 Taiwan-listed ETFs, with payout estimates and a backtest face-off, written for beginners.</p>
-        <div class="meta">Result: 406 ETFs covered — ex-dates, payout estimates and backtests in one tool</div>
-      </div>
-      <div class="tool-card" data-tool="chatgpt" data-ttype="life">
-        <div class="cat">Money · ChatGPT · Source-read</div>
-        <h3><a href="/use-cases/chatgpt-property-tax-appeal.html">Fifteen minutes with ChatGPT cut his property tax bill by $362.50 a year</a></h3>
-        <p>Jim Wang fed ChatGPT his Maryland assessment worksheet and the county&#x27;s own comparable-sales list. It picked the weak points, drafted the appeal — and the county cut his structure value by $25,000.</p>
-        <div class="meta">Result: Structure value cut by $25,000; $362.50/year off the tax bill, per the author&#x27;s own write-up</div>
-      </div>
-      <div class="tool-card" data-tool="grok" data-ttype="life">
-        <div class="cat">Money · Grok · As reported</div>
-        <h3><a href="/use-cases/grok-cut-the-comcast-bill.html">His bot talked to Comcast&#x27;s bot — and his bill dropped $43 a month</a></h3>
-        <p>One Grok Bot, three household jobs: it replaced a $15/month budgeting app with a home-built finance app, replaced a $225/yr training plan with custom Zwift workouts, and negotiated a price hike down $43/month.</p>
-        <div class="meta">Result: $43/month off the Comcast bill ($516/yr), plus a $15/month app and a $225/yr subscription replaced, as reported by the author</div>
-      </div>
+      <div class="case-list">
+      <article class="case-row" data-tool="claude" data-ttype="build">
+        <h3><a href="/use-cases/taiwan-etf-dividend-calendar.html">Put all 406 Taiwan ETF dividend dates in one calendar</a></h3>
+        <p class="case-sum">Every Taiwan-listed ETF — 406 funds — in one ex-dividend calendar, with a payout estimator per fund and a backtest comparison view, written for first-time investors.</p>
+        <p class="case-byline">@jou60802 · Threads · Dec 15, 2026 · Community-reported</p>
+      </article>
+      <article class="case-row" data-tool="chatgpt" data-ttype="life">
+        <h3><a href="/use-cases/chatgpt-property-tax-appeal.html">Cut a property tax bill by $362.50 a year in 15 minutes</a></h3>
+        <p class="case-sum">A homeowner fed ChatGPT his state reassessment worksheet and the county&#x27;s own comparable-sales list; it picked the weak points and drafted the appeal. The county cut his structure value by $25,000 — $362.50 a year, per his write-up.</p>
+        <p class="case-byline">Jim Wang · Wallet Hacks · Feb 2026 · Source-read</p>
+      </article>
+      <article class="case-row" data-tool="grok" data-ttype="life">
+        <h3><a href="/use-cases/grok-cut-the-comcast-bill.html">Negotiate a Comcast bill down $43 a month, bot to bot</a></h3>
+        <p class="case-sum">One Grok Bot, three household jobs: a home-built finance app replacing a $15/month budgeting app, custom Zwift workouts replacing a $225/yr plan, and a price hike argued down $43/month — $516 a year, as reported.</p>
+        <p class="case-byline">@mikepat711 · X · Dec 14, 2026 · via Grok Bot Use Cases · As reported</p>
+      </article>
       </div>
 
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
@@ -165,14 +172,21 @@
   </div>
 </footer>
 <script>
-document.querySelectorAll(".copy-link").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var st = b.parentElement.querySelector(".copy-status");
+function wireCopy(btn, getText) {
+  btn.addEventListener("click", function () {
+    var st = btn.parentElement.querySelector(".copy-status");
     var done = function () { st.textContent = "Copied."; };
+    var text = getText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
-    } else { st.textContent = b.getAttribute("data-url"); }
+      navigator.clipboard.writeText(text).then(done, function () { st.textContent = "Copy failed — select the text manually."; });
+    } else { st.textContent = "Copy not supported here — select the text manually."; }
   });
+}
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  wireCopy(b, function () { return b.getAttribute("data-url"); });
+});
+document.querySelectorAll(".copy-prompt").forEach(function (b) {
+  wireCopy(b, function () { return b.closest(".prompt-box").querySelector("pre").textContent; });
 });
 </script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
