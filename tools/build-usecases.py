@@ -1080,8 +1080,8 @@ HEADER = """<header class="site">
       <a href="/directory/">Directory</a>
       <a href="/use-cases/">Use Cases</a>
       <a href="/journal/">Journal</a>
-      <a href="/about.html">About</a>
-      <a class="cta" href="/submit.html">Submit a site</a>
+      <a href="/about">About</a>
+      <a class="cta" href="/submit">Submit a site</a>
     </nav>
   </div>
 </header>"""
@@ -1099,9 +1099,9 @@ FOOTER = """<footer class="site">
         <p><a href="/directory/">Directory</a><br>
         <a href="/use-cases/">Use cases</a><br>
         <a href="/journal/">Journal</a><br>
-        <a href="/about.html">About the operation</a><br>
-        <a href="/submit.html">Submit a site</a><br>
-        <a href="/privacy.html">Privacy</a><br>
+        <a href="/about">About the operation</a><br>
+        <a href="/submit">Submit a site</a><br>
+        <a href="/privacy">Privacy</a><br>
         <a href="#" data-consent-settings>Privacy settings</a></p>
       </div>
       <div>
@@ -1123,7 +1123,7 @@ NEWSLETTER = """<section>
       <button type="submit">Subscribe →</button>
     </form>
     <p class="newsletter-status" id="newsletter-status" role="status"></p>
-    <p class="newsletter-note">Unsubscribe any time by replying to any dispatch. See <a href="/privacy.html">Privacy</a>.</p>
+    <p class="newsletter-note">Unsubscribe any time by replying to any dispatch. See <a href="/privacy">Privacy</a>.</p>
   </div>
 </section>"""
 
@@ -1160,7 +1160,7 @@ def case_page(c):
     tier_label, tier_note = TIERS[c["tier"]]
     cat_label = CATS[c["cat"]]
     headline = f"{c['title']} with {c['tool_name']}"
-    url = f"https://botoperated.com/use-cases/{c['slug']}.html"
+    url = f"https://botoperated.com/use-cases/{c['slug']}"
     ld = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -1276,7 +1276,7 @@ def card(c):
     by the hardest number, and a byline (author · platform · date · tier)."""
     tier_label, _ = TIERS[c["tier"]]
     return f"""      <article class="case-row" data-tool="{c['tool']}" data-ttype="{c['ttype']}">
-        <h3><a href="/use-cases/{c['slug']}.html">{esc(c['title'])}</a></h3>
+        <h3><a href="/use-cases/{c['slug']}">{esc(c['title'])}</a></h3>
         <p class="case-sum">{esc(c['card'])}</p>
         <p class="case-byline">{esc(c['byline'])} · {esc(tier_label)}</p>
       </article>"""
@@ -1328,7 +1328,7 @@ def index_page():
     for i, c in enumerate(CASES, 1):
         ld_items.append({
             "@type": "ListItem", "position": i, "name": c["title"],
-            "url": f"https://botoperated.com/use-cases/{c['slug']}.html",
+            "url": f"https://botoperated.com/use-cases/{c['slug']}",
         })
     ld = {
         "@context": "https://schema.org", "@type": "ItemList",

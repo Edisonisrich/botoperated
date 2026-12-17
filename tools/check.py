@@ -40,6 +40,14 @@ def resolve(url_path):
     rel = p.lstrip("/")
     if p.endswith("/"):
         return ROOT / rel / "index.html"
+    # Canonical URL form is extensionless ("/about" serves about.html);
+    # resolve it to the underlying file the way the host does.
+    if (ROOT / rel).exists():
+        return ROOT / rel
+    if (ROOT / (rel + ".html")).exists():
+        return ROOT / (rel + ".html")
+    if (ROOT / rel / "index.html").exists():
+        return ROOT / rel / "index.html"
     return ROOT / rel
 
 
@@ -70,7 +78,7 @@ for path, h in pages.items():
     if path.endswith("/index.html"):
         url_path = path[: -len("index.html")]  # "/directory/index.html" -> "/directory/"; "/index.html" -> "/"
     else:
-        url_path = path
+        url_path = path[: -len(".html")]  # canonical form is extensionless: "/about.html" -> "/about"
     check(f"{path} canonical",
           f'<link rel="canonical" href="https://botoperated.com{url_path}">' in h)
     # social preview tags: every shareable page (one carrying og:url)
