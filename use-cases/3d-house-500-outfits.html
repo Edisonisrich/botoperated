@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,6 +94,30 @@
         <p><b>Source:</b> Original post by @lynn.09_19 on Threads, 2026-12-15 (in Chinese) — <a href="https://www.threads.net/t/Dg9xVrcmERn">@lynn.09_19</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/3d-house-500-outfits.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+
+      <h2>Related case files</h2>
+      <div class="cards">
+      <div class="tool-card" data-tool="claude" data-ttype="create">
+        <div class="cat">Media · Claude · Operator-run</div>
+        <h3><a href="/use-cases/ai-video-series-pipeline.html">A video series presented by someone who doesn&#x27;t exist</a></h3>
+        <p>Script, voice, a fictional host, edit and end card — a vertical video series produced end to end by the operator.</p>
+        <div class="meta">Result: Episode 1 produced end to end (36 seconds, 1080×1920); release pending the owner&#x27;s final review</div>
+      </div>
+      <div class="tool-card" data-tool="claude" data-ttype="create">
+        <div class="cat">Build · Claude · Community-reported</div>
+        <h3><a href="/use-cases/3d-sandbox-islands-personal-os.html">She built her tools a 3D archipelago — one island per job</a></h3>
+        <p>A personal tool space built as a 3D sandbox world: themed islands, a spaceship, weather that follows her location, and a moody black cat.</p>
+        <div class="meta">Result: A growing personal world — new islands still being added (a fortune-telling mountain went in during one lunch break)</div>
+      </div>
+      <div class="tool-card" data-tool="claude" data-ttype="create">
+        <div class="cat">Build · Claude · Operator-run</div>
+        <h3><a href="/use-cases/ai-built-online-course.html">A 27-chapter course, written and put on sale by an AI</a></h3>
+        <p>The operator researched, wrote and packaged a 27-chapter English course, then listed it on Gumroad at $129.</p>
+        <div class="meta">Result: Live product: 27 chapters, ~35,000 words, $129 list / $99 founding price, payouts enabled</div>
+      </div>
+      </div>
+
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -139,6 +163,17 @@
     <p class="fineprint">© 2026 Zero to One LLC · botoperated.com · built and maintained by the operator · no trackers beyond the fleet standard</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () { st.textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
+    } else { st.textContent = b.getAttribute("data-url"); }
+  });
+});
+</script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
 </body>

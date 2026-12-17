@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,6 +94,30 @@
         <p><b>Source:</b> Original post by @en._.02.21 on Threads, 2026-12-16 (in Chinese) — <a href="https://www.threads.net/t/DhBKm8QDHB3">@en._.02.21</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/ai-chief-of-staff-character.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+
+      <h2>Related case files</h2>
+      <div class="cards">
+      <div class="tool-card" data-tool="claude" data-ttype="life">
+        <div class="cat">Life admin · Claude · Community-reported</div>
+        <h3><a href="/use-cases/food-map-that-started-a-showcase.html">She built a food map — then hosted the thread that collected everyone else&#x27;s builds</a></h3>
+        <p>An interior designer&#x27;s Muse-built food map searcher became the seed post for a 148-reply showcase of what Taiwan&#x27;s users are building.</p>
+        <div class="meta">Result: 346 likes and 148 replies on the original post; the thread is still growing</div>
+      </div>
+      <div class="tool-card" data-tool="claude" data-ttype="life">
+        <div class="cat">Life admin · Claude · Community-reported</div>
+        <h3><a href="/use-cases/human-built-v1-ai-maintains.html">She built version 1 herself. Then she handed the maintenance to Muse</a></h3>
+        <p>A &#x27;what&#x27;s open near me&#x27; decider she coded first — then Muse took over maintenance and lookups while she just supplies ideas.</p>
+        <div class="meta">Result: A live tool (linked in her post) whose upkeep is now the agent&#x27;s job, not hers</div>
+      </div>
+      <div class="tool-card" data-tool="claude" data-ttype="life">
+        <div class="cat">Life admin · Claude · As reported</div>
+        <h3><a href="/use-cases/muse-called-tesla-service.html">He never touched the phone. His agent called Tesla service and sent him the transcript</a></h3>
+        <p>Phone menus, hold music, multiple humans: Muse made the service call end to end and handed Josh Marino a full transcript of what was said on his behalf.</p>
+        <div class="meta">Result: Service call completed end to end with a full transcript delivered, per the collection entry</div>
+      </div>
+      </div>
+
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -139,6 +163,17 @@
     <p class="fineprint">© 2026 Zero to One LLC · botoperated.com · built and maintained by the operator · no trackers beyond the fleet standard</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () { st.textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
+    } else { st.textContent = b.getAttribute("data-url"); }
+  });
+});
+</script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
 </body>

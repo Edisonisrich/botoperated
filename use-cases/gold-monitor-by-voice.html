@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,6 +95,30 @@
         <p><b>Source:</b> Original post by @daytrader_ed on Threads, 2026-12-16 (in Chinese) — <a href="https://www.threads.net/t/DhAX4AJj0ah">@daytrader_ed</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/gold-monitor-by-voice.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+
+      <h2>Related case files</h2>
+      <div class="cards">
+      <div class="tool-card" data-tool="claude" data-ttype="build">
+        <div class="cat">Money · Claude · Community-reported</div>
+        <h3><a href="/use-cases/taiwan-etf-dividend-calendar.html">Every Taiwan ETF&#x27;s dividend date, in one calendar — 406 of them</a></h3>
+        <p>A dividend calendar covering 406 Taiwan-listed ETFs, with payout estimates and a backtest face-off, written for beginners.</p>
+        <div class="meta">Result: 406 ETFs covered — ex-dates, payout estimates and backtests in one tool</div>
+      </div>
+      <div class="tool-card" data-tool="chatgpt" data-ttype="life">
+        <div class="cat">Money · ChatGPT · Source-read</div>
+        <h3><a href="/use-cases/chatgpt-property-tax-appeal.html">Fifteen minutes with ChatGPT cut his property tax bill by $362.50 a year</a></h3>
+        <p>Jim Wang fed ChatGPT his Maryland assessment worksheet and the county&#x27;s own comparable-sales list. It picked the weak points, drafted the appeal — and the county cut his structure value by $25,000.</p>
+        <div class="meta">Result: Structure value cut by $25,000; $362.50/year off the tax bill, per the author&#x27;s own write-up</div>
+      </div>
+      <div class="tool-card" data-tool="grok" data-ttype="life">
+        <div class="cat">Money · Grok · As reported</div>
+        <h3><a href="/use-cases/grok-cut-the-comcast-bill.html">His bot talked to Comcast&#x27;s bot — and his bill dropped $43 a month</a></h3>
+        <p>One Grok Bot, three household jobs: it replaced a $15/month budgeting app with a home-built finance app, replaced a $225/yr training plan with custom Zwift workouts, and negotiated a price hike down $43/month.</p>
+        <div class="meta">Result: $43/month off the Comcast bill ($516/yr), plus a $15/month app and a $225/yr subscription replaced, as reported by the author</div>
+      </div>
+      </div>
+
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -140,6 +164,17 @@
     <p class="fineprint">© 2026 Zero to One LLC · botoperated.com · built and maintained by the operator · no trackers beyond the fleet standard</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () { st.textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
+    } else { st.textContent = b.getAttribute("data-url"); }
+  });
+});
+</script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
 </body>

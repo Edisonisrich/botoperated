@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "use-cases"
-CSS_V = "20261217a"
+CSS_V = "20261217b"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
 FILED = "2026-12-17"
@@ -30,6 +30,47 @@ TIERS = {
     "read": ("Source-read", "We read the full original write-up before summarizing it."),
     "reported": ("As reported", "Known via a reputable collection; figures are the original author's claims, not checked by us."),
     "threads": ("Community-reported", "From the author's own public Threads post, gathered in our 2026-12-17 Threads sweep; figures are the author's own."),
+}
+
+TOOLS = {
+    "claude": "Claude",
+    "chatgpt": "ChatGPT",
+    "gemini": "Gemini",
+    "grok": "Grok",
+    "other": "Other",
+}
+
+TTYPES = {
+    "build": "Build",
+    "automate": "Automate",
+    "create": "Create",
+    "work": "Work",
+    "life": "Life",
+}
+
+# Batch-1 cases predate the tool/task-type fields; fill them in by slug.
+# (Anything not listed here is a Claude case — batch 1 was a Muse sweep.)
+TOOL_BY_SLUG = {
+    "seven-years-of-teaching-into-a-product": "other",
+}
+TTYPE_BY_SLUG = {
+    "ai-runs-six-websites": "automate",
+    "ai-built-online-course": "create",
+    "ai-built-sponsorship-pipeline": "work",
+    "ai-video-series-pipeline": "create",
+    "ai-niche-selection-factory": "work",
+    "claude-fixed-my-calculator": "life",
+    "3d-sandbox-islands-personal-os": "create",
+    "gold-monitor-by-voice": "build",
+    "solo-dining-guide-190": "life",
+    "taiwan-etf-dividend-calendar": "build",
+    "overtime-pay-calculator-tw": "build",
+    "seven-years-of-teaching-into-a-product": "work",
+    "food-map-that-started-a-showcase": "life",
+    "ai-chief-of-staff-character": "life",
+    "human-built-v1-ai-maintains": "life",
+    "3d-house-500-outfits": "create",
+    "pokemon-japanese-battle-practice": "work",
 }
 
 CASES = []
@@ -472,6 +513,309 @@ CASES.append(dict(
     source_credit="@m2mjp",
 ))
 
+# ------------------------------------------------------- batch 2 (2026-12-17)
+# Cross-platform sweep answering batch 1's gaps: the Tesla case from the
+# reel that started this section, the verified GPT-6.3 Astra perception
+# tests, Grok at work, and ChatGPT running errands. Every external figure
+# is the original author's, labelled as such on the page.
+CASES.append(dict(
+    slug="tesla-school-run-assistant", own=False, cat="devices", tier="reported",
+    tool="claude", ttype="automate",
+    title="The car is warm before the school run — an agent runs the morning",
+    card="A parent's Muse checks whether it's an office day; if not, it warms the Tesla for the school run and nags about the care-program text until it's confirmed sent.",
+    desc="A parent wired Meta Muse to their Tesla and their mornings: on non-office days it preconditions the car for a 7:30 school run, reminds them to text the before-school care program until they confirm, and shuts the climate off if the car never leaves.",
+    tools="Muse (Meta's personal AI agent), Tesla (vehicle preconditioning)",
+    result="A month of daily automations running in the poster's first month with Muse, per the collection's write-up",
+    difficulty="An afternoon", replicability="High",
+    repl_why="The shape is a checklist with a clock: one conditional (office day?), one car action, one reminder that repeats until confirmed, one failsafe.",
+    lede="This is the case the whole section exists because of: a creator's reel about 'people running their Tesla through an AI agent' is what sent us collecting. The documented version is less science-fiction and more useful than the rumour — nobody is driving the car by chatbot. The agent runs the morning around the car.",
+    workflow=[
+        "Set the standing routine: weekday mornings, a 7:30 departure for the school run.",
+        "Ask first: the agent checks whether today is an office day. Office day — no car warming needed.",
+        "Non-office day: the agent preconditions the Tesla so the cabin is warm before the school run.",
+        "Pair it with the human errand that actually gets forgotten: the agent reminds the parent to text the before-school care program, and keeps reminding until the parent confirms it was sent.",
+        "Add the failsafe: if the car is still home after departure time, the climate shuts off instead of heating an empty car.",
+    ],
+    result_body=[
+        "The write-up presents the flow as one of a month of successful daily automations, built in the poster's first month with Muse. No separate performance numbers are given for the school-run flow itself, and we repeat none.",
+        "Filed as the collection's reference point for 'AI controls my car': the honest version is preconditioning, reminders and a failsafe — an agent running logistics around a vehicle, with the human still driving it.",
+    ],
+    source_label="Case write-up in the Agent Use Cases collection (original post Nov 11, 2026)",
+    source_url="https://agentusecases.ai/use-case/run-a-daily-assistant-for-school-run-and-reminder-logistics",
+    source_credit="Agent Use Cases",
+))
+
+CASES.append(dict(
+    slug="astra-guessed-the-pin", own=False, cat="devices", tier="read",
+    tool="chatgpt", ttype="work",
+    title="An AI guessed the phone PIN from a video that never showed the screen — 4 out of 5",
+    card="Random 4-digit PINs, filmed from behind with the screen covered: GPT-6.3 Astra read thumb movements and phone tilts and landed 4 of 5 codes inside 10 guesses.",
+    desc="Intelligence researcher John Fish filmed five random 4-digit PIN entries from behind, screen fully covered. GPT-6.3 Astra ranked its 10 likeliest codes and hit 4 of 5; Gemini got 1, Claude refused. Sample: five clips, method unpublished.",
+    tools="GPT-6.3 Astra (OpenAI, native video understanding), a laptop webcam",
+    result="4 of 5 random PINs inside the model's top-10 guesses, as reported and independently covered",
+    difficulty="An afternoon", replicability="Low",
+    repl_why="The input is easy to copy (film a hand, ask the model); the accuracy is the model's, the sample is five clips, and the full method was not published.",
+    lede="The test was designed to be unfair to the model: five clips of a thumb typing a random 4-digit PIN into a phone, filmed on a MacBook webcam from behind, the screen completely covered. Nothing to read — only hand movement, phone tilt, and sound. Astra's job was to rank the 10 most likely codes.",
+    workflow=[
+        "Generate random 4-digit PINs and film each entry from behind, screen covered, on an ordinary laptop webcam.",
+        "Hand the clips to GPT-6.3 Astra — a model that takes video and audio natively — and ask for a ranked top-10 of likely codes.",
+        "Score it: 4 of the 5 PINs appeared inside the 10 guesses (at ranks 1, 3, 4 and 8). Blind luck puts the right code in a 10-list about 1 time in 1,000.",
+        "Run the controls: Gemini 4 Neon found 1 of 5 under the same setup; Claude Opus 5.5 declined to attempt it.",
+    ],
+    result_body=[
+        "The result, as reported by the researcher and covered independently afterwards: 4 of 5 codes recovered from footage that never showed the screen.",
+        "The honest caveats travel with the case: five clips is a tiny sample, the full method isn't public, and the clips carried audio. Filed as a warning sign about what native video models can infer from hands — not as a measured 'crack rate' for real-world PINs.",
+    ],
+    source_label="Test by John Fish (Intelligence, formerly DesignArena), Dec 16, 2026; methodology Q&A in AI Tech News",
+    source_url="https://aitechnews.digital/story/can-gpt-6-3-astra-really-guess-your-phone-pin-we-got-some-answers-from-the-7baa64bd4f24/",
+    source_credit="AI Tech News",
+))
+
+CASES.append(dict(
+    slug="astra-read-handwriting-off-camera", own=False, cat="build", tier="read",
+    tool="chatgpt", ttype="build",
+    title="The paper and the pen tip never appeared on camera. The AI read the handwriting anyway",
+    card="Asked cold, Astra guessed wrong. So the author built a pen tracker with Codex — frame-by-frame tracking plus nib-scratch timing, 720 parameter combinations — and all four words came back, capitals included.",
+    desc="A creator wrote four words with the paper and pen tip completely off camera. GPT-6.3 Astra failed cold; a Codex-built pen tracker (frame tracking, scratch-sound pen-down detection, 720 parameter combos) reconstructed the strokes and read all four words.",
+    tools="GPT-6.3 Astra (OpenAI), OpenAI Codex (for the tracker), a pen and paper",
+    result="All 4 handwritten words recovered, capitalization included, as reported by the author (~900K views on the original post)",
+    difficulty="A weekend", replicability="Medium",
+    repl_why="The author published the full prompt and method; the reconstruction pipeline is copyable, the patience to tune 720 parameter combinations is the real cost.",
+    lede="The setup removes everything a reader-model should need: the paper is off camera, the pen tip is off camera — only the upper pen shaft and the scratch of the nib are in the recording. The interesting part of this case is that the flashy model failed first, and an engineered pipeline did the work.",
+    workflow=[
+        "Write four words with paper and pen tip kept entirely out of frame; record the visible pen shaft and the writing sounds.",
+        "Ask Astra cold. It guessed wrong — the direct approach fails, and the author says so.",
+        "Build the instrument instead: with Codex, write a pen tracker that follows the visible end of the pen frame by frame.",
+        "Use the nib's scratch to detect each pen-down, then search 720 combinations of angle, distance and timing to reconstruct the stroke paths.",
+        "Read the reconstructed strokes: all four words matched, including which letters were capitalized.",
+    ],
+    result_body=[
+        "Four words, four correct — with the author's own note attached: the audio (pen-scratch timing) is the strongest signal, stronger than the video.",
+        "Filed under Build, not magic: the model supplied perception, but the result came from a human who instrumented the problem. The full prompt is public, so the case is replicable by design.",
+    ],
+    source_label="Original post by @techguyver on X, Dec 12, 2026; breakdown in KOCPC",
+    source_url="https://en.kocpc.com.tw/archives/29371",
+    source_credit="KOCPC",
+))
+
+CASES.append(dict(
+    slug="astra-tracked-the-shuffle", own=False, cat="devices", tier="read",
+    tool="chatgpt", ttype="life",
+    title="Smart glasses watched two shuffles. The AI called the top five cards — four were right",
+    card="Through Meta glasses, GPT-6.3 Astra tracked a deck through two shuffles and named the top five cards; four matched. The catch, stated up front: the cards were face-up before the shuffle — tracking, not prediction.",
+    desc="Kev Builds Apps pointed GPT-6.3 Astra at a deck through his Meta glasses: from video and shuffle audio it tracked both halves of the deck and called the top five cards — 4 of 5 matched on the flip. The cards had been shown face-up before shuffling.",
+    tools="GPT-6.3 Astra (OpenAI), Meta smart glasses",
+    result="4 of the top 5 cards called correctly after two shuffles, as reported and frame-checked afterwards",
+    difficulty="An afternoon", replicability="Low",
+    repl_why="It depends on the cards being seen face-up before the shuffle and on only two shuffles; seven proper shuffles would erase the information it exploits.",
+    lede="A card trick with the method printed on the label. Kev Builds Apps wore Meta glasses, showed the deck, shuffled twice, and asked GPT-6.3 Astra — which had watched and listened the whole time — what the top five cards now were.",
+    workflow=[
+        "Show the deck face-up to the glasses' camera first. This step is the whole trick, and the case doesn't hide it.",
+        "Shuffle twice while the model watches the video and hears the cards fall.",
+        "Let the model build its running model of the deck — which half fell where, in what order — across both shuffles.",
+        "Ask for the top five. Its call: 3♣, J♦, Joker, 4♣, 8♦.",
+        "Flip them: four of the five matched. The last card wasn't the Joker.",
+    ],
+    result_body=[
+        "Four out of five, verified frame by frame by an independent fact-check of the same clip — with the checker's conclusion attached: this is tracking, not fortune-telling.",
+        "Two shuffles leak most of a deck's order to anything that watches closely enough. The case is filed for what it demonstrates about machine attention, not as a way to win at cards.",
+    ],
+    source_label="Original post by @kevbuildsapps on Threads, Dec 16, 2026",
+    source_url="https://www.threads.com/@kevbuildsapps/post/DhBawEBvAGC",
+    source_credit="@kevbuildsapps",
+))
+
+CASES.append(dict(
+    slug="astra-rebuilt-shredded-documents", own=False, cat="life-admin", tier="read",
+    tool="chatgpt", ttype="work",
+    title="Four documents went through a security shredder. An AI put them back together in 20 minutes",
+    card="A fake Social Security card, a W-9, an invoice and a dog photo — cross-cut shredded, mixed together, photographed once. GPT-6.3 Astra sorted the confetti and rebuilt all four, told nothing, not even how many documents there were.",
+    desc="Stanford student and former OpenAI intern Thijs Simonian cross-cut shredded four sample documents, mixed the shreds, and gave GPT-6.3 Astra one overhead scan. In about 20 minutes of AI processing it reconstructed all four — without being told what, or how many, they were.",
+    tools="GPT-6.3 Astra (OpenAI), a P-4 cross-cut shredder, an iPhone scan",
+    result="All 4 shredded sample documents reconstructed in ~20 minutes of AI processing time, as reported by the author and covered by multiple outlets",
+    difficulty="An afternoon", replicability="Medium",
+    repl_why="The capture step is the work: every shred laid out and photographed from above and below. The documents were samples, declared fake to the model up front.",
+    lede="Shredding is the ritual that is supposed to end a document's life. Thijs Simonian — a Stanford computer-science student who previously interned at OpenAI — tested whether it still does: four documents (all samples, all fake) through a P-4 cross-cut shredder, the kind recommended for financial and medical paper.",
+    workflow=[
+        "Shred four sample documents — a mock Social Security card, a W-9 form, a $1,273 installation invoice and a photo of a golden retriever — into cross-cut confetti roughly 1/6 by 1/2 inch.",
+        "Mix the piles together, then lay every shred out on a glass surface and photograph the whole spread from above and below with an iPhone.",
+        "Give Astra the scan and almost nothing else: not the contents, not the document types, not even the count. (He did state up front that everything was a fake sample.)",
+        "Let it work: the model segmented the shreds, matched fronts to backs, and fitted edges, text lines and fonts back into pages — about 20 minutes of AI processing, excluding the human time spent laying out and photographing shreds.",
+        "Ask for clean copies: the model produced reconstructed versions of all four documents.",
+    ],
+    result_body=[
+        "All four documents recovered, per the author's post and the interviews that followed; the video of the experiment was viewed tens of millions of times within days.",
+        "The caveat is part of the filing: P-4 samples, carefully staged and photographed by a skilled experimenter, are not your office shredder bin. The case marks where the capability line moved — document destruction advice now has to assume a camera and a model like this one.",
+    ],
+    source_label="Experiment by Thijs Simonian (@thijs) on X, Dec 15, 2026; reported by the New York Post",
+    source_url="https://nypost.com/2026/12/16/business/new-chatgpt-model-reconstructs-shredded-documents-including-a-social-security-card-and-an-irs-form-raising-security-alarms/",
+    source_credit="New York Post",
+))
+
+CASES.append(dict(
+    slug="grok-steel-drawing-spreadsheets", own=False, cat="business", tier="reported",
+    tool="grok", ttype="work",
+    title="Estimators spent an hour per drawing sheet. Now the PDF goes in and the steel spreadsheet comes out",
+    card="At a Slovenian steel fabricator, every order arrived as a PDF of technical drawings that someone retyped into Excel. Grok Bot reads the drawing now — about an hour of setup, per the account.",
+    desc="A steel fabrication company in Slovenia used to retype every order's technical-drawing PDFs into Excel — roughly an hour of estimator time per sheet. They set up xAI's Grok Bot in about an hour; now the PDF goes in and the calculated steel spreadsheet comes out.",
+    tools="Grok Bot (xAI's agent), PDF technical drawings, Excel",
+    result="Drawing-to-spreadsheet retyping eliminated, per the account; setup took about an hour",
+    difficulty="An afternoon", replicability="High",
+    repl_why="'Fixed-format document in, structured spreadsheet out' is the most repeatable pattern in this whole collection — the document format is the spec.",
+    lede="Some AI cases are demos. This one is a factory office in Slovenia where the bottleneck was embarrassingly concrete: every order started as a PDF of technical drawings, and a person typed every dimension and part table into Excel so the company knew how much steel to buy.",
+    workflow=[
+        "Name the bottleneck: estimators spent about an hour per drawing sheet retyping dimensions and part tables, and the manual step invited errors.",
+        "Set up Grok Bot — the account says the setup itself took about an hour, in late November 2026.",
+        "Change the input habit: drop the order PDF in as it arrives, instead of opening a blank spreadsheet.",
+        "Let the bot extract the dimensions and part tables and run the calculations the spreadsheet used to hold.",
+        "Keep the estimator's job where it belongs: checking the output, not retyping the input.",
+    ],
+    result_body=[
+        "Per the account — shared by Larsen Cundric, who works on Grok Bot and whose father works at the company — the retyping step is simply gone: PDF in, spreadsheet out.",
+        "Filed as the batch's most transferable work case. No revenue claims, no demo stage: a family company's hour-per-sheet chore, deleted. Figures and timings are the source's own.",
+    ],
+    source_label="Case in the Agent Uses archive (Nov 2026), reported by Larsen Cundric (@larsencc)",
+    source_url="https://agent-uses.com/archive/2026-11/",
+    source_credit="Agent Uses",
+))
+
+CASES.append(dict(
+    slug="grok-cut-the-comcast-bill", own=False, cat="money", tier="reported",
+    tool="grok", ttype="life",
+    title="His bot talked to Comcast's bot — and his bill dropped $43 a month",
+    card="One Grok Bot, three household jobs: it replaced a $15/month budgeting app with a home-built finance app, replaced a $225/yr training plan with custom Zwift workouts, and negotiated a price hike down $43/month.",
+    desc="A user pointed xAI's Grok Bot at his household bills: it built a finance app replacing a $15/month budgeting app, generates cycling plans that replaced a $225/yr subscription, and talked to Comcast's support bot after a price hike — $43/month off, $516 a year, as reported.",
+    tools="Grok Bot (xAI's agent), Zwift (.zwo workout files), Comcast support chat",
+    result="$43/month off the Comcast bill ($516/yr), plus a $15/month app and a $225/yr subscription replaced, as reported by the author",
+    difficulty="A weekend", replicability="Medium",
+    repl_why="Bill negotiation is a chat any agent can hold; the app and workout replacements depend on how standard your needs are.",
+    lede="The money cases in this collection usually start with a spreadsheet. This one starts with a price hike and a support chat — and the detail that makes it believable is who was on the other side: his bot negotiated with Comcast's bot.",
+    workflow=[
+        "Replace the paid budgeting app first: the bot built a personal finance app covering what the $15/month subscription did.",
+        "Replace the training subscription: the bot writes cycling workout plans and uploads them to Zwift as custom .zwo files, retiring a $225/year plan.",
+        "When Comcast raised the price, hand the bot the support chat instead of spending your own afternoon in it.",
+        "Let bot talk to bot: the agent argued the hike down with the provider's own support bot.",
+        "Bank the result and keep the receipts: the author reported the new bill, not a promise.",
+    ],
+    result_body=[
+        "Reported outcome: $43 a month off the Comcast bill — $516 a year — on top of roughly $405 a year in subscriptions the same bot replaced.",
+        "All figures are the author's own, from his post; no bill screenshot is in the collection entry, and we file it as reported, not verified. The shape of the case — agent as household negotiator — is the part worth copying.",
+    ],
+    source_label="Case in the Grok Bot Use Cases directory, from a post by @mikepat711 on X, Dec 14, 2026",
+    source_url="https://grokbot-usecases.vercel.app/",
+    source_credit="Grok Bot Use Cases",
+))
+
+CASES.append(dict(
+    slug="grok-tesla-fleet-controller", own=False, cat="devices", tier="reported",
+    tool="grok", ttype="automate",
+    title="A Tesla owner wired his car to his agent — with an approval gate on the sensitive commands",
+    card="Vehicle status, charging and climate control through the Tesla Fleet API, run by a Grok Bot — and the commands that matter ask the owner first.",
+    desc="A Tesla owner built a Grok Bot controller for his car over the Fleet API: vehicle status, charging and climate from chat — with an approval step the owner deliberately kept on sensitive commands.",
+    tools="Grok Bot (xAI's agent), Tesla Fleet API",
+    result="A working car controller with owner approval on sensitive commands, per the collection entry",
+    difficulty="A weekend", replicability="Medium",
+    repl_why="The Fleet API is public and the pattern is documented; the approval gate is a design choice every copy should keep.",
+    lede="The second Tesla in this batch takes the other route to the same idea: instead of an assistant that warms the car on a schedule, this owner built his agent a controller — the car as an API, with the agent holding the remote.",
+    workflow=[
+        "Connect the car properly: the Tesla Fleet API, the official channel, rather than screen-scraping the app.",
+        "Give the agent the read-outs first: vehicle status, battery and charge state on request.",
+        "Add the controls people actually want remotely: start/stop charging and climate.",
+        "Draw the line in the design: sensitive commands require the owner's approval before the car obeys.",
+    ],
+    result_body=[
+        "Per the collection entry, the controller works as described — status, charging and climate under the agent's hand, approvals intact.",
+        "Filed next to the school-run case on purpose: two owners, two philosophies — scheduled routine vs. on-demand control — and the same conclusion. The agent runs the car's chores; the human keeps the keys and the final say.",
+    ],
+    source_label="Case in the UsecaseBoard Tesla collection (added Oct 14, 2026)",
+    source_url="https://usecaseboard.com/tools/tesla",
+    source_credit="UsecaseBoard",
+))
+
+CASES.append(dict(
+    slug="chatgpt-property-tax-appeal", own=False, cat="money", tier="read",
+    tool="chatgpt", ttype="life",
+    title="Fifteen minutes with ChatGPT cut his property tax bill by $362.50 a year",
+    card="Jim Wang fed ChatGPT his Maryland assessment worksheet and the county's own comparable-sales list. It picked the weak points, drafted the appeal — and the county cut his structure value by $25,000.",
+    desc="Wallet Hacks' Jim Wang requested his Maryland reassessment worksheet and comparable sales list, fed both to ChatGPT, and filed the appeal it drafted in about 15 minutes. Howard County cut his structure value by $25,000, saving $362.50 a year; a second appeal was pending.",
+    tools="ChatGPT (OpenAI), Maryland reassessment worksheet and comparable sales list",
+    result="Structure value cut by $25,000; $362.50/year off the tax bill, per the author's own write-up",
+    difficulty="One prompt", replicability="High",
+    repl_why="The documents are ones any assessed homeowner can request; the workflow is 'your own file + the assessor's own comps → drafted appeal'. Deadlines and rules vary by county.",
+    lede="Property tax assessments arrive with an appeal window most people ignore because the paperwork looks like a profession. Jim Wang of Wallet Hacks had won an appeal the manual way in 2023; this time he wanted to see what the chatbot could do with the same file.",
+    workflow=[
+        "Request the source documents: the state's Residential Worksheet for his reassessment and the comparable sales list the assessment was built on.",
+        "Feed both into ChatGPT and ask for the contestable points: recent nearby sales below his assessment, overstated adjustment factors, aggressive line items (a finished basement, a pool).",
+        "Take the draft it produces for the written appeal — including a realistic-win estimate (ChatGPT suggested 5–15% at supervisor level) — and pick the number to actually request.",
+        "File through the online appeal portal. His account puts the hands-on time at roughly 15 minutes.",
+        "Read the county's answer when it comes — and, in his case, file a second appeal on a price-per-square-foot argument when the first win came in modest.",
+    ],
+    result_body=[
+        "The county cut the Structures Market Value by $25,000, worth $362.50 a year at his rates — modest, and the author says so himself; he also notes ChatGPT was 'too flattering' about his chances, which is why this case carries its caveats on its face.",
+        "A second appeal was still pending when he last updated the post. Filed as the collection's cleanest money workflow: public documents, a fixed deadline, a drafted argument — and a human who verified before filing.",
+    ],
+    source_label="Original write-up by Jim Wang on Wallet Hacks, Feb 2026 (updated since)",
+    source_url="https://wallethacks.com/how-i-used-chatgpt-to-contest-my-property-taxes/",
+    source_credit="Wallet Hacks",
+))
+
+CASES.append(dict(
+    slug="chatgpt-agent-booked-the-hotel", own=False, cat="life-admin", tier="reported",
+    tool="chatgpt", ttype="automate",
+    title="The agent picked the same hotel he would have — three times in a row",
+    card="A long, fussy instruction block, one booking site, and a hard stop at the payment screen: ChatGPT Agent ran the Gatwick hotel search three times and picked his hotel every time, 5–10 minutes a run.",
+    desc="A traveller gave ChatGPT Agent a strict Booking.com brief — the site's own filter names, ranking and tie-break rules, stop at the card screen. Three Gatwick runs each picked the hotel he would have chosen himself, in 5–10 minutes each; Stansted worked, Reykjavík needed a filter dropped.",
+    tools="ChatGPT Agent (OpenAI agent mode), Booking.com",
+    result="3 of 3 Gatwick runs picked the author's own choice, 5–10 minutes each, per the collection's write-up",
+    difficulty="An afternoon", replicability="High",
+    repl_why="The transferable asset is the brief: one site, its own filter vocabulary, explicit ranking and tie-breaks, and a payment-screen stop. Agent mode ignores saved project instructions — paste the brief every time.",
+    lede="Most 'the agent booked my trip' stories skip the part where the human checks the choice. This one is built around the check: the author ran the same hotel search three times to see whether the agent's pick was luck or judgment.",
+    workflow=[
+        "Write the brief like a contract: Booking.com only, the site's own filter names, a budget and rating floor, and explicit rules for ranking and breaking ties.",
+        "Let the agent work inside his logged-in Booking.com account: search, filter, rank, pick — and stop at the CVC confirmation screen, showing the runner-ups.",
+        "Take control for the payment step himself. The agent never holds the card moment.",
+        "Repeat the run to test it: three Gatwick runs, then Stansted, then Reykjavík — where it failed until he dropped the air-conditioning filter.",
+    ],
+    result_body=[
+        "Per the write-up: every Gatwick run picked the hotel the author would have chosen himself, in 5–10 minutes; the errors were minor (a wrong star rating shown along the way).",
+        "Filed for the boundary as much as the booking: the agent did the searching and the choosing, the human kept the payment and the veto. That is the shape of every travel case in this collection that ends well.",
+    ],
+    source_label="Case write-up in the Agent Use Cases collection (updated Oct 3, 2026)",
+    source_url="https://agentusecases.ai/use-case/book-an-airport-hotel-with-chatgpt-agent",
+    source_credit="Agent Use Cases",
+))
+
+CASES.append(dict(
+    slug="muse-called-tesla-service", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="He never touched the phone. His agent called Tesla service and sent him the transcript",
+    card="Phone menus, hold music, multiple humans: Muse made the service call end to end and handed Josh Marino a full transcript of what was said on his behalf.",
+    desc="Josh Marino handed a Tesla service call to Meta Muse: the agent navigated the phone menus, waited on hold, spoke with multiple people, and returned a full transcript — the owner never touched the phone.",
+    tools="Muse (Meta's personal AI agent, voice calls)",
+    result="Service call completed end to end with a full transcript delivered, per the collection entry",
+    difficulty="One prompt", replicability="Medium",
+    repl_why="The pattern — delegate the call, keep the transcript — transfers to any phone-tree errand; whether the other side stays on the line with an AI varies by company.",
+    lede="The third Tesla in this batch isn't about the car at all — it's about the phone call the car generates. Servicing a Tesla means a call: menus, hold time, more than one human. Josh Marino gave the whole chore to his agent.",
+    workflow=[
+        "Hand over the errand with its goal: call Tesla service, get the service matter handled, report back.",
+        "Let the agent work the phone tree — navigating menus and waiting on hold, the two parts of the chore with zero human value.",
+        "Let it talk to the humans it reaches, more than one before the matter was done.",
+        "Receive the deliverable that makes delegation auditable: a full transcript of the call.",
+    ],
+    result_body=[
+        "Per the collection entry, the call completed without the owner touching the phone, and the transcript is what he got back.",
+        "Filed for the transcript. An agent that acts on your behalf in the world owes you a record; 'trust me' is not a deliverable. The phone call is the errand — the transcript is the receipt.",
+    ],
+    source_label="Case in the UsecaseBoard Tesla collection (added Sep 21, 2026)",
+    source_url="https://usecaseboard.com/tools/tesla",
+    source_credit="UsecaseBoard",
+))
+
+for _c in CASES:
+    _c.setdefault("tool", TOOL_BY_SLUG.get(_c["slug"], "claude"))
+    if "ttype" not in _c:
+        _c["ttype"] = TTYPE_BY_SLUG[_c["slug"]]
+
 # ---------------------------------------------------------------- templates
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -585,6 +929,13 @@ def case_page(c):
     extra = '<script type="application/ld+json">\n' + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n"
     steps = "\n".join(f"        <li>{esc(s)}</li>" for s in c["workflow"])
     paras = "\n".join(f"      <p>{esc(p)}</p>" for p in c["result_body"])
+    rel_cards = "\n".join(card(o) for o in related(c))
+    rel_html = f"""
+      <h2>Related case files</h2>
+      <div class="cards">
+{rel_cards}
+      </div>
+""" if rel_cards else ""
     src = c["source_url"]
     src_href = esc(src)
     return head(c["title"] + " — Bot Operated Use Cases", c["desc"], url, "article", extra) + f"""
@@ -622,6 +973,8 @@ def case_page(c):
         <p><b>Source:</b> {esc(c['source_label'])} — <a href="{src_href}">{esc(c['source_credit'])}</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="{url}">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+{rel_html}
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -630,6 +983,17 @@ def case_page(c):
 {NEWSLETTER}
 
 {FOOTER}
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {{
+  b.addEventListener("click", function () {{
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () {{ st.textContent = "Copied."; }};
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () {{ st.textContent = b.getAttribute("data-url"); }});
+    }} else {{ st.textContent = b.getAttribute("data-url"); }}
+  }});
+}});
+</script>
 <script src="/assets/newsletter.js?v={NL_V}"></script>
 <script src="/assets/consent.js?v={CONSENT_V}"></script>
 </body>
@@ -639,12 +1003,32 @@ def case_page(c):
 
 def card(c):
     tier_label, _ = TIERS[c["tier"]]
-    return f"""      <div class="tool-card">
-        <div class="cat">{esc(CATS[c['cat']])} · {esc(tier_label)}</div>
+    return f"""      <div class="tool-card" data-tool="{c['tool']}" data-ttype="{c['ttype']}">
+        <div class="cat">{esc(CATS[c['cat']])} · {esc(TOOLS[c['tool']])} · {esc(tier_label)}</div>
         <h3><a href="/use-cases/{c['slug']}.html">{esc(c['title'])}</a></h3>
         <p>{esc(c['card'])}</p>
         <div class="meta">Result: {esc(c['result'])}</div>
       </div>"""
+
+
+def related(c, n=3):
+    """Related cases: same category first, then same tool / task type.
+    External cases get a small boost so curated cases cross-link to each
+    other instead of all pointing at the fleet's own five."""
+    def score(o):
+        s = 0
+        if o["cat"] == c["cat"]:
+            s += 4
+        if o["tool"] == c["tool"]:
+            s += 2
+        if o["ttype"] == c["ttype"]:
+            s += 1
+        if not o["own"]:
+            s += 1
+        return s
+    others = [o for o in CASES if o["slug"] != c["slug"]]
+    others.sort(key=lambda o: (-score(o), o["slug"]))
+    return others[:n]
 
 
 def index_page():
@@ -680,8 +1064,21 @@ def index_page():
 {cards}
     </div>""")
     sections_html = "\n".join(sections)
-    desc = ("Real things people hand to AI agents — each case with the result first, the workflow in full, "
-            "and a link to the original. Five are run by this fleet's own operator; the rest are curated from public posts.")
+    desc = (f"Real things people hand to AI agents — each case with the result first, the workflow in full, "
+            f"and a link to the original. {len(own)} are run by this fleet's own operator; "
+            f"the other {len(ext)} are curated from public posts.")
+    tool_chips = ['<button type="button" class="chip on" data-filter="tool" data-value="all">All tools</button>']
+    for key, label in TOOLS.items():
+        n = sum(1 for c in CASES if c["tool"] == key)
+        if n:
+            tool_chips.append(f'<button type="button" class="chip" data-filter="tool" data-value="{key}">{esc(label)} ({n})</button>')
+    type_chips = ['<button type="button" class="chip on" data-filter="ttype" data-value="all">All jobs</button>']
+    for key, label in TTYPES.items():
+        n = sum(1 for c in CASES if c["ttype"] == key)
+        if n:
+            type_chips.append(f'<button type="button" class="chip" data-filter="ttype" data-value="{key}">{esc(label)} ({n})</button>')
+    tool_chips_html = " ".join(tool_chips)
+    type_chips_html = " ".join(type_chips)
     return head("AI Use Cases — Real Work, With the Receipts — Bot Operated", desc,
                 "https://botoperated.com/use-cases/", "website", extra) + f"""
 <body>
@@ -691,10 +1088,17 @@ def index_page():
   <div class="wrap">
     <h1 class="page-title">AI at work: real use cases, with the receipts</h1>
     <p class="sec-lede">Other collections list what an AI <i>might</i> do, in one line each. This file is smaller and slower on purpose: every case carries the result up front, the workflow in enough detail to copy, and a link to the original — no original, no entry.</p>
-    <p class="sec-sub">Trust tiers, printed on every case: <b>Operator-run</b> — our own fleet did it, numbers from the public ledger. <b>Community-reported</b> — from the author's own public post; their figures, their words, our summary. First batch: 5 of ours, 12 gathered from a Threads sweep of people building with AI agents in Taiwan (originals in Chinese, linked from every case).</p>
+    <p class="sec-sub">Trust tiers, printed on every case: <b>Operator-run</b> — our own fleet did it, numbers from the public ledger. <b>Source-read</b> — the original post and at least one independent report were read before filing. <b>Community-reported</b> — from the author's own public post; their figures, their words, our summary. First batch: 5 of ours, 12 gathered from a Threads sweep of people building with AI agents in Taiwan (originals in Chinese, linked from every case). Second batch (Dec 17): the Tesla cases behind the reel that started this file, the verified GPT-6.3 Astra perception tests, Grok at work, and ChatGPT running errands — {len(CASES)} cases and counting.</p>
     <nav class="cat-nav">
       {' '.join(nav)}
     </nav>
+    <div class="filter-bar" role="group" aria-label="Filter cases by tool">
+      <span class="filter-label">Tool</span> {tool_chips_html}
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter cases by kind of job">
+      <span class="filter-label">Job</span> {type_chips_html}
+    </div>
+    <p class="filter-count" role="status">Showing all {len(CASES)} cases.</p>
 
     <h2 id="featured">From our own fleet</h2>
     <div class="cards">
@@ -712,6 +1116,43 @@ def index_page():
 {NEWSLETTER}
 
 {FOOTER}
+<script>
+(function () {{
+  var state = {{ tool: "all", ttype: "all" }};
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".tool-card"));
+  var count = document.querySelector(".filter-count");
+  function apply() {{
+    var shown = 0;
+    cards.forEach(function (card) {{
+      var ok = (state.tool === "all" || card.getAttribute("data-tool") === state.tool) &&
+               (state.ttype === "all" || card.getAttribute("data-ttype") === state.ttype);
+      card.style.display = ok ? "" : "none";
+      if (ok) {{ shown += 1; }}
+    }});
+    document.querySelectorAll(".cards").forEach(function (grid) {{
+      var any = Array.prototype.some.call(grid.children, function (ch) {{ return ch.style.display !== "none"; }});
+      grid.style.display = any ? "" : "none";
+      var h = grid.previousElementSibling;
+      if (h && h.tagName === "H2") {{ h.style.display = any ? "" : "none"; }}
+    }});
+    if (count) {{
+      count.textContent = (state.tool === "all" && state.ttype === "all")
+        ? "Showing all " + cards.length + " cases."
+        : "Showing " + shown + " of " + cards.length + " cases.";
+    }}
+  }}
+  document.querySelectorAll(".chip").forEach(function (chip) {{
+    chip.addEventListener("click", function () {{
+      var group = chip.getAttribute("data-filter");
+      state[group] = chip.getAttribute("data-value");
+      document.querySelectorAll('.chip[data-filter="' + group + '"]').forEach(function (c) {{
+        c.classList.toggle("on", c === chip);
+      }});
+      apply();
+    }});
+  }});
+}})();
+</script>
 <script src="/assets/newsletter.js?v={NL_V}"></script>
 <script src="/assets/consent.js?v={CONSENT_V}"></script>
 </body>

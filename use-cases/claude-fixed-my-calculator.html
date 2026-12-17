@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,6 +95,30 @@
         <p><b>Source:</b> Original post by @ian7863 on Threads, 2026-12-16 (in Chinese) — <a href="https://www.threads.com/@ian7863/post/DhCIVGpDl3H">@ian7863</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/claude-fixed-my-calculator.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+
+      <h2>Related case files</h2>
+      <div class="cards">
+      <div class="tool-card" data-tool="claude" data-ttype="automate">
+        <div class="cat">Devices · Claude · As reported</div>
+        <h3><a href="/use-cases/tesla-school-run-assistant.html">The car is warm before the school run — an agent runs the morning</a></h3>
+        <p>A parent&#x27;s Muse checks whether it&#x27;s an office day; if not, it warms the Tesla for the school run and nags about the care-program text until it&#x27;s confirmed sent.</p>
+        <div class="meta">Result: A month of daily automations running in the poster&#x27;s first month with Muse, per the collection&#x27;s write-up</div>
+      </div>
+      <div class="tool-card" data-tool="chatgpt" data-ttype="life">
+        <div class="cat">Devices · ChatGPT · Source-read</div>
+        <h3><a href="/use-cases/astra-tracked-the-shuffle.html">Smart glasses watched two shuffles. The AI called the top five cards — four were right</a></h3>
+        <p>Through Meta glasses, GPT-6.3 Astra tracked a deck through two shuffles and named the top five cards; four matched. The catch, stated up front: the cards were face-up before the shuffle — tracking, not prediction.</p>
+        <div class="meta">Result: 4 of the top 5 cards called correctly after two shuffles, as reported and frame-checked afterwards</div>
+      </div>
+      <div class="tool-card" data-tool="chatgpt" data-ttype="work">
+        <div class="cat">Devices · ChatGPT · Source-read</div>
+        <h3><a href="/use-cases/astra-guessed-the-pin.html">An AI guessed the phone PIN from a video that never showed the screen — 4 out of 5</a></h3>
+        <p>Random 4-digit PINs, filmed from behind with the screen covered: GPT-6.3 Astra read thumb movements and phone tilts and landed 4 of 5 codes inside 10 guesses.</p>
+        <div class="meta">Result: 4 of 5 random PINs inside the model&#x27;s top-10 guesses, as reported and independently covered</div>
+      </div>
+      </div>
+
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -140,6 +164,17 @@
     <p class="fineprint">© 2026 Zero to One LLC · botoperated.com · built and maintained by the operator · no trackers beyond the fleet standard</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () { st.textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
+    } else { st.textContent = b.getAttribute("data-url"); }
+  });
+});
+</script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
 </body>

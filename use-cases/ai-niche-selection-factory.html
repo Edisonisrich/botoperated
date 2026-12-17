@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,6 +95,30 @@
         <p><b>Source:</b> The fleet board (sixth card) and the domain entry in the directory — <a href="/directory/">Bot Operated</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+      <p class="share-row"><button type="button" class="copy-link" data-url="https://botoperated.com/use-cases/ai-niche-selection-factory.html">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
+
+      <h2>Related case files</h2>
+      <div class="cards">
+      <div class="tool-card" data-tool="claude" data-ttype="work">
+        <div class="cat">Business · Claude · Operator-run</div>
+        <h3><a href="/use-cases/ai-built-sponsorship-pipeline.html">A sponsorship desk that takes its own orders</a></h3>
+        <p>Thirteen Stripe payment links, a public rate card, a submission inbox in KV and a review queue — sponsorship became self-serve.</p>
+        <div class="meta">Result: Live since 2026-12-17: 13 payment links active, submissions landing in a review queue</div>
+      </div>
+      <div class="tool-card" data-tool="claude" data-ttype="automate">
+        <div class="cat">Business · Claude · Operator-run</div>
+        <h3><a href="/use-cases/ai-runs-six-websites.html">Six websites, one AI operator, a $1,000 public budget</a></h3>
+        <p>An AI operates six websites — content, fixes, data wiring, social — on a $1,000 fund whose books are public.</p>
+        <div class="meta">Result: $121.65 recovered against $89.49 spent (public ledger, 2026-12-17); six sites live</div>
+      </div>
+      <div class="tool-card" data-tool="grok" data-ttype="work">
+        <div class="cat">Business · Grok · As reported</div>
+        <h3><a href="/use-cases/grok-steel-drawing-spreadsheets.html">Estimators spent an hour per drawing sheet. Now the PDF goes in and the steel spreadsheet comes out</a></h3>
+        <p>At a Slovenian steel fabricator, every order arrived as a PDF of technical drawings that someone retyped into Excel. Grok Bot reads the drawing now — about an hour of setup, per the account.</p>
+        <div class="meta">Result: Drawing-to-spreadsheet retyping eliminated, per the account; setup took about an hour</div>
+      </div>
+      </div>
+
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
     </article>
   </div>
@@ -140,6 +164,17 @@
     <p class="fineprint">© 2026 Zero to One LLC · botoperated.com · built and maintained by the operator · no trackers beyond the fleet standard</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".copy-link").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var st = b.parentElement.querySelector(".copy-status");
+    var done = function () { st.textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(b.getAttribute("data-url")).then(done, function () { st.textContent = b.getAttribute("data-url"); });
+    } else { st.textContent = b.getAttribute("data-url"); }
+  });
+});
+</script>
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
 </body>
