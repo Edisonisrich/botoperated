@@ -21,10 +21,16 @@
   fetch("fund.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (f) { totalEl.textContent = money(f.recovered_usd); })
-    .catch(function () { totalEl.textContent = "—"; });
+    .catch(function () { /* keep the static value baked into the HTML */ });
 
   function draw(series, base) {
-    var W = 720, H = 210, pL = 10, pR = 52, pT = 20, pB = 26;
+    /* Responsive geometry: the SVG scales to the card via viewBox, and on
+       narrow screens we switch to a shorter, wider-lettered coordinate
+       system so labels stay legible instead of shrinking with the card. */
+    var mobile = (chartEl.clientWidth || 720) < 600;
+    var W = mobile ? 420 : 720, H = mobile ? 235 : 210;
+    var pL = 10, pR = mobile ? 46 : 48, pT = mobile ? 30 : 26, pB = 28;
+    var fLab = mobile ? 16 : 13, fAxis = mobile ? 15 : 12, fBase = mobile ? 15 : 11;
     var iw = W - pL - pR, ih = H - pT - pB, n = series.length;
     var cum = [], run = base, dMax = 0, peak = 0;
     series.forEach(function (e, i) {
@@ -45,19 +51,31 @@
     var dailyVals = series.map(function (e) { return e.revenue_usd; });
     var areaTop = pts(yD, dailyVals);
     var baseY = yD(0);
+    /* Peak label: keep it inside the plot — anchor it away from whichever
+       edge the peak sits near. End label: anchored to the LEFT of the final
+       point so the cumulative figure can never run off the card edge. */
+    var pkX = x(peak), pkAnchor = "middle", pkTx = pkX;
+    var endLeft = x(n - 1) - 10 - (("$" + cMax.toFixed(2)).length * fLab * 0.62);
+    var pkHalf = (("$" + dMax.toFixed(2) + "/day").length * fLab * 0.62) / 2;
+    if (pkX < 64) pkAnchor = "start";
+    else if (pkX > W - 64 || pkX + pkHalf > endLeft - 6) { pkAnchor = "end"; pkTx = pkX - 12; }
+    /* On mobile the labels are relatively bigger: park the end label above
+       the final point instead of beside it, clear of the peak label. */
+    var endTx = x(n - 1) - 10, endTy = yC(cMax) + 4;
+    if (mobile && peak !== n - 1) { endTx = x(n - 1) - 2; endTy = yC(cMax) - 10; }
     var svg =
       "<svg viewBox='0 0 " + W + " " + H + "' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
       "<line x1='" + pL + "' y1='" + baseY + "' x2='" + (W - pR) + "' y2='" + baseY + "' stroke='#141414' stroke-width='2'/>" +
       "<path d='M" + areaTop.replace(/ /g, " L") + " L" + x(n - 1).toFixed(1) + "," + baseY + " L" + x(0).toFixed(1) + "," + baseY + " Z' fill='#F2B705' fill-opacity='0.35'/>" +
       "<polyline points='" + areaTop + "' fill='none' stroke='#D93636' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>" +
       "<polyline points='" + pts(yC, cum) + "' fill='none' stroke='#141414' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>" +
-      "<circle cx='" + x(peak) + "' cy='" + yD(dMax) + "' r='5' fill='#D93636'/>" +
-      "<text x='" + x(peak) + "' y='" + (yD(dMax) - 10) + "' text-anchor='middle' font-size='13' font-weight='800' fill='#D93636'>$" + dMax.toFixed(2) + "/day</text>" +
+      "<circle cx='" + pkX + "' cy='" + yD(dMax) + "' r='5' fill='#D93636'/>" +
+      "<text x='" + pkTx + "' y='" + (yD(dMax) - 12) + "' text-anchor='" + pkAnchor + "' font-size='" + fLab + "' font-weight='800' fill='#D93636'>$" + dMax.toFixed(2) + "/day</text>" +
       "<circle cx='" + x(n - 1) + "' cy='" + yC(cMax) + "' r='5' fill='#141414'/>" +
-      "<text x='" + (x(n - 1) + 10) + "' y='" + (yC(cMax) + 4) + "' font-size='13' font-weight='800' fill='#141414'>$" + cMax.toFixed(2) + "</text>" +
-      "<text x='" + (W - pR + 10) + "' y='" + (baseY + 4) + "' font-size='11' fill='#6B6455'>$" + cMin.toFixed(0) + "</text>" +
-      "<text x='" + pL + "' y='" + (H - 6) + "' font-size='12' fill='#6B6455'>" + series[0].date.slice(5) + "</text>" +
-      "<text x='" + (W - pR) + "' y='" + (H - 6) + "' text-anchor='end' font-size='12' fill='#6B6455'>" + series[n - 1].date.slice(5) + "</text>" +
+      "<text x='" + endTx + "' y='" + endTy + "' text-anchor='end' font-size='" + fLab + "' font-weight='800' fill='#141414'>$" + cMax.toFixed(2) + "</text>" +
+      "<text x='" + (W - pR + 10) + "' y='" + (baseY + 4) + "' font-size='" + fBase + "' fill='#6B6455'>$" + cMin.toFixed(0) + "</text>" +
+      "<text x='" + pL + "' y='" + (H - 6) + "' font-size='" + fAxis + "' fill='#6B6455'>" + series[0].date.slice(5) + "</text>" +
+      "<text x='" + (W - pR) + "' y='" + (H - 6) + "' text-anchor='end' font-size='" + fAxis + "' fill='#6B6455'>" + series[n - 1].date.slice(5) + "</text>" +
       "<g class='hov' style='display:none'>" +
       "<line class='hov-line' y1='" + pT + "' y2='" + baseY + "' stroke='#141414' stroke-width='1.5' stroke-dasharray='4 4'/>" +
       "<circle class='hov-d' r='5.5' fill='#fff' stroke='#D93636' stroke-width='3'/>" +
@@ -124,12 +142,27 @@
     }
   }
 
+  /* Cache the series so a resize across the mobile breakpoint can redraw
+     with the other geometry (rotating a phone, docking a window). */
+  var cached = null, drawnMobile = null, rzTimer = null;
+  function render() {
+    if (!cached) return;
+    var m = (chartEl.clientWidth || 720) < 600;
+    if (drawnMobile === m) return;
+    drawnMobile = m;
+    draw(cached.s, cached.b);
+  }
+  window.addEventListener("resize", function () {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(render, 200);
+  });
+
   fetch("data.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var s = (d.fleet && d.fleet.daily_revenue) || [];
       var b = (d.fleet && d.fleet.revenue_base_usd) || 0;
-      if (s.length >= 2) draw(s, b);
+      if (s.length >= 2) { cached = { s: s, b: b }; render(); }
     })
     .catch(function () { /* chart stays empty; the number above still reads */ });
 })();
