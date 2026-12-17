@@ -316,7 +316,7 @@ a.phone-link:hover{transform:translateY(-4px)}
 .phone-screen video.watch-video{cursor:pointer}
 .sound-toggle{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font:inherit;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
 .sound-toggle:hover{background:#fff}
-.play-cover{position:absolute;inset:0;background:rgba(10,10,10,.68);display:flex;align-items:center;padding:28px 24px}
+.play-cover{position:absolute;inset:0;background:rgba(10,10,10,.8);display:flex;align-items:center;padding:28px 24px}
 .play-cover p{color:#fff;font-size:38px;font-weight:900;line-height:1.14;margin:0;text-align:left}
 .play-cover p span{color:var(--yellow)}
 .phone-col figcaption{margin-top:16px;font-size:17px}
