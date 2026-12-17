@@ -299,3 +299,26 @@ footer.site .fineprint{margin-top:28px;font-size:12.5px;color:#98917F}
 .copy-prompt{border:2.5px solid var(--ink);background:var(--yellow);color:var(--ink);padding:8px 16px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 rgba(20,20,20,.9)}
 .copy-prompt:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(20,20,20,.9)}
 @media (max-width:640px){.topic-head{gap:12px}.topic-no{font-size:26px}.nl-band{padding:17px 18px}}
+
+/* watch section: phone cards (2026-12-18) */
+.phone-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;justify-items:center}
+.phone-col{margin:0;text-align:center}
+.phone{display:block;width:min(300px,86vw);aspect-ratio:1/2;background:var(--ink);border-radius:42px;padding:11px;box-shadow:8px 8px 0 rgba(20,20,20,.18)}
+a.phone-link{text-decoration:none;transition:transform .15s ease}
+a.phone-link:hover{transform:translateY(-4px)}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.phone-screen video,.phone-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.phone-screen img{object-fit:contain;background:#101010}
+.phone-cap{position:absolute;left:0;right:0;bottom:0;padding:52px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;text-align:left;pointer-events:none}
+.phone-cap span{display:block;color:var(--yellow);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.phone-cap-video{top:0;bottom:auto;padding:18px 18px 52px;background:linear-gradient(rgba(0,0,0,.72),transparent)}
+.phone-cap b{display:block;font-size:19px;line-height:1.3;margin-top:3px}
+.phone-screen video.watch-video{cursor:pointer}
+.sound-toggle{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font:inherit;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.sound-toggle:hover{background:#fff}
+.play-cover{position:absolute;inset:0;background:rgba(10,10,10,.68);display:flex;align-items:center;padding:28px 24px}
+.play-cover p{color:#fff;font-size:38px;font-weight:900;line-height:1.14;margin:0;text-align:left}
+.play-cover p span{color:var(--yellow)}
+.phone-col figcaption{margin-top:16px;font-size:17px}
+.phone-col figcaption small{display:block;color:var(--muted);font-size:14.5px}
+@media (max-width:820px){.phone-row{grid-template-columns:1fr;gap:34px}}

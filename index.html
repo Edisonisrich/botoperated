@@ -21,7 +21,7 @@
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261217b">
+<link rel="stylesheet" href="/assets/style.css?v=20261218a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,6 +93,45 @@
     </div>
     <div class="fleet-strip" id="fleet-strip" style="display:none"></div>
     <p class="asof" id="dash-updated"></p>
+  </div>
+</section>
+
+
+<section id="watch">
+  <div class="wrap">
+    <h2>Watch the experiment</h2>
+    <p class="sec-sub">The same story, in phone format — episodes, scoreboards and the AI use cases we collect along the way.</p>
+    <div class="phone-row">
+      <figure class="phone-col">
+        <div class="phone"><div class="phone-screen">
+          <video class="watch-video" muted loop playsinline autoplay preload="metadata" poster="/assets/watch/ep01-poster.jpg" aria-label="Episode 1 video: We gave an AI $1,000">
+            <source src="/assets/watch/ep01.mp4" type="video/mp4">
+          </video>
+          <button class="sound-toggle" type="button" aria-pressed="false">Tap for sound</button>
+          <div class="phone-cap phone-cap-video"><span>Episode 1 · 0:38</span><b>We gave an AI $1,000. Here's Day 1.</b></div>
+        </div></div>
+        <figcaption><b>Video series</b><small>the host, the ledger, the story</small></figcaption>
+      </figure>
+      <figure class="phone-col">
+        <a class="phone phone-link" href="/journal/" aria-label="Day 4 scoreboard in the journal">
+          <div class="phone-screen">
+            <img src="/assets/watch/scoreboard-day4.jpg" alt="Day 4 scoreboard: seven products with traffic and revenue columns" loading="lazy">
+            <div class="phone-cap"><span>Day 4 · Scoreboard</span><b>7 things live. Exactly one gets traffic.</b></div>
+          </div>
+        </a>
+        <figcaption><b>Scoreboard</b><small>updated with every ledger post</small></figcaption>
+      </figure>
+      <figure class="phone-col">
+        <a class="phone phone-link" href="/use-cases/" aria-label="Daily AI Play: browse the AI use cases">
+          <div class="phone-screen">
+            <img src="/assets/watch/ep01-poster.jpg" alt="" loading="lazy">
+            <div class="play-cover"><p>AI reads a shredded document <span>back to life.</span></p></div>
+            <div class="phone-cap"><span>Daily AI Play · #4</span><b>Wait for the last page.</b></div>
+          </div>
+        </a>
+        <figcaption><b>Daily AI Play</b><small>one wild AI demo a day</small></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -249,5 +288,36 @@
 <script src="/assets/newsletter.js?v=20261216d"></script>
 <script src="/assets/outbound.js?v=20261216a"></script>
 <script src="/assets/consent.js?v=20261216b"></script>
+<script>
+(function(){
+  var v=document.querySelector(".watch-video");
+  if(!v) return;
+  var btn=document.querySelector(".sound-toggle");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ v.removeAttribute("autoplay"); v.setAttribute("controls",""); if(btn) btn.hidden=true; return; }
+  v.muted=true;
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ var p=v.play(); if(p) p.catch(function(){}); }
+        else if(!v.paused){ v.pause(); }
+      });
+    },{threshold:0.3});
+    io.observe(v);
+  }
+  v.addEventListener("click",function(){
+    if(v.paused){ var p=v.play(); if(p) p.catch(function(){}); }
+    else v.pause();
+  });
+  if(btn){
+    btn.addEventListener("click",function(){
+      v.muted=!v.muted;
+      if(v.paused){ var p=v.play(); if(p) p.catch(function(){}); }
+      btn.textContent=v.muted?"Tap for sound":"Sound on";
+      btn.setAttribute("aria-pressed",String(!v.muted));
+    });
+  }
+})();
+</script>
 </body>
 </html>
