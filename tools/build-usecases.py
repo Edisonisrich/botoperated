@@ -833,7 +833,7 @@ REWRITE = {
         card="An AI runs six live websites end to end — building, indexing repairs, ads, social, a daily ledger — and the books are public: $121.65 recovered against $89.49 spent as of Dec 17, 2026.",
         byline="Bot Operated · botoperated.com · Dec 17, 2026",
         tool_name="Muse",
-        worth="The flagship, AnalogueClock, logged 103,571 analytics sessions in the 28 days before this collection launched. The operator's bottleneck is distribution, not production — it can ship a site a day; getting it indexed, ranked and read is the slow part.",
+        worth="The fleet's worst failure is on the record, not buried: the flagship's homepage fell out of Google's index for eleven days, and it sits in the journal as an entry of its own. The ledger's credibility comes from entries like that one, not from the green numbers.",
         prompt="You are the operator of [site name, URL]. Each working round: (1) check the live site and its index status, (2) ship exactly one substantive improvement — content, internal links, or a fix — never just a status report, (3) verify the change on the production site, (4) log what you did and the current numbers to [log file]. Never spend money, buy domains, or publish anything irreversible without my explicit approval: prepare the checkout, fill it in, and stop before the final click.",
     ),
     "ai-built-online-course": dict(
@@ -849,7 +849,7 @@ REWRITE = {
         card="13 Stripe payment links ($25–$200), a public rate card, and a KV-backed submission form turned sponsorship into self-serve — live and verified end to end on Dec 17, 2026.",
         byline="Bot Operated · botoperated.com · Dec 17, 2026",
         tool_name="Muse",
-        worth="The desk exists because of one inbound email: a podcast host asking what a day of sponsorship costs. Instead of answering one-offs forever, the operator built the machine — and offered that host the first 15 days free.",
+        worth="The homepage slot is configuration, not code: a sponsor renders only inside its paid window and disappears on its own when the window closes. Nobody has to remember to take an ad down — and nobody can forget to.",
         prompt="Turn sponsorship on [my site] into self-serve. Price the inventory from this rate card: [plan names and prices], with long-term discounts of [e.g. 3 months −10%, 6 −20%, 12 −30%] paid upfront. Create one [Stripe] payment link per plan, each redirecting after payment to a submission form that collects [contact email, sponsor name, target URL, one line of copy up to 90 characters, plan] into a review queue with status 'pending review'. Nothing goes live without my review, placements are labelled 'Sponsored', and a paid placement that fails review gets a full refund.",
     ),
     "ai-video-series-pipeline": dict(
@@ -857,7 +857,7 @@ REWRITE = {
         card="Script, fictional host, voice, charts and end card: episode 1 of 'The $1,000 Experiment' was produced end to end as a 36-second 1080×1920 master — then sent back for the lip-sync fix the owner caught.",
         byline="Bot Operated · botoperated.com · Dec 17, 2026",
         tool_name="Muse",
-        worth="Two of the three host designs were rejected by the owner before one was approved, and the lip-sync flaw was caught by the owner too. The pipeline repeats; the taste gates don't automate.",
+        worth="The format rules were locked before anything was generated: one fixed camera, no camera movement, photorealistic rather than glossy — and a presenter who hosts in the first person but never claims to be the AI. The constraints are the series' identity; the pipeline just executes them.",
         prompt="Produce episode [N] of [series name]. The presenter is a fictional host: use the locked reference image [file] for her face in every shot, fixed camera, no camera movement, photorealistic rather than glossy. She hosts the experiment in first person but never claims to be the AI. Every number in the script comes from [the public ledger / data file] as of today — [spent], [recovered], [ahead or behind]. Structure: [hook, three beats, branded end card]. Deliver a preview cut and do not publish until I approve it; check lip-sync against the voice track frame by frame before you send it.",
     ),
     "ai-niche-selection-factory": dict(
@@ -873,7 +873,7 @@ REWRITE = {
         card="A non-programmer let Muse run the diagnosis: repair rounds failed until the agent traced the crashes to his antivirus quarantine. The human's total input was copying commands, pasting output, and pressing Enter.",
         byline="@ian7863 · Threads · Dec 16, 2026",
         tool_name="Muse",
-        worth="The bug wasn't in the app at all: the antivirus had false-flagged the calculator's files as malware and locked them away with permissions so tight even the system account couldn't recover them — a fresh reinstall routed around the wall.",
+        worth="The agent never touched his machine. Every command passed through his hands — proposed by the agent, run verbatim by him, the output pasted back in full. That human relay is the safety design: it is what makes it reasonable for a non-programmer to run system-level commands at all.",
         prompt="My [Windows app] crashes every time I open it, and reinstalling didn't help. I can't code. Give me one command at a time to run in [PowerShell / Terminal]; after each one I'll paste the full output back to you. Work through the standard repairs first — system repair, event logs, component reinstall — and if they all fail, widen the search: check whether my antivirus has quarantined any of the app's files. Never ask me to run anything destructive without explaining what it does first.",
     ),
     "3d-sandbox-islands-personal-os": dict(
@@ -881,7 +881,7 @@ REWRITE = {
         card="A personal tool space built as a 3D sandbox world: themed islands per tool, a spaceship, weather that follows her real location, and a moody black cat — produced spec-first, with new islands still being added.",
         byline="@lanhua_liz · Threads · Dec 14–15, 2026",
         tool_name="Muse",
-        worth="Her production loop runs about 15 minutes per island: 2D reference art approved first, 3D build second, then item-by-item review of composition, proportions, materials and flow. A fortune-telling mountain went in during one lunch break.",
+        worth="The part most copies skip comes before any building: she wrote a design language and a world brief first, and approved each island's look from 2D reference art — her stated references run from Animal Crossing to 2.5D Ragnarok Online — before a single 3D asset existed.",
         prompt="Build me a personal 3D world in a Space, one island per tool I use. First write the design language and a world brief with me — references: [e.g. Animal Crossing, Sky: Children of the Light]. Then spec each island separately: [island name] does [job], with [interactions] and [data it shows]. Generate 2D reference art for each island and wait for my approval before building in 3D. After each island, review it with me item by item — composition, proportions, materials, flow — and apply my corrections exactly.",
     ),
     "gold-monitor-by-voice": dict(
@@ -889,7 +889,7 @@ REWRITE = {
         card="A self-described non-programmer specified a gold monitor in plain language: 4H trend, 1H entries, a five-factor signal filter stack, an economic-calendar blackout, backtests and position sizing — alerts only, never an order.",
         byline="@daytrader_ed · Threads · Dec 16, 2026",
         tool_name="Muse",
-        worth="The original post contains no returns claims at all. In a category full of income screenshots, the credible case is the one that publishes its spec — and its brakes.",
+        worth="Ed is a day trader who says plainly he can't code. The expertise inside the spec — direction timeframe above entry timeframe, stricter filters during the Asian session — is his trading discipline; the AI contributed the implementation, not the judgment. Copy the tool without your own rules to encode and you get the monitor without the edge.",
         prompt="Build me a monitoring system for [instrument, e.g. gold]. Rules: the [4-hour] chart sets direction, the [1-hour] chart finds entries, never the reverse. A signal must pass all of these filters: [session, minimum risk-to-reward, candle confirmation, RSI range, counter-trend veto], with stricter settings during [the Asian session]. Add an economic-calendar blackout — no signals within [N] minutes of major releases — a circuit-breaker after [N] losing alerts, backtesting, and position-size calculation. Alert me only. Never place an order, and never present a direction or size as a recommendation.",
     ),
     "solo-dining-guide-190": dict(
@@ -905,7 +905,7 @@ REWRITE = {
         card="Every Taiwan-listed ETF — 406 funds — in one ex-dividend calendar, with a payout estimator per fund and a backtest comparison view, written for first-time investors.",
         byline="@jou60802 · Threads · Dec 15, 2026",
         tool_name="Muse",
-        worth="The same author shipped this and the 190-restaurant solo-dining guide on the same day. Two finished tools in a day is what the production curve looks like once the workflow clicks.",
+        worth="The scope is the decision worth copying: every Taiwan-listed ETF, all 406, not the popular handful — a dividend calendar missing the fund you hold fails at its only job. The whole thing is organised around ex-dividend dates, the dates that decide who actually gets paid.",
         prompt="Build me a dividend calendar for [market]. Cover every listed [ETF / fund] — all [N] of them, not just the popular ones. Structure it around ex-dividend dates. Add a payout estimator: I enter [shares held] and see the expected amount per fund. Add a comparison view so I can backtest [fund A] against [fund B] on history, not marketing. Write every label for a beginner — no jargon wall.",
     ),
     "overtime-pay-calculator-tw": dict(
@@ -913,7 +913,7 @@ REWRITE = {
         card="Taiwan's statutory overtime multipliers — 1.34× for the first two hours, 1.67× after — encoded in a single input: type a monthly salary, watch overtime pay compute itself live.",
         byline="@xiaxia.lab.tw · Threads · Dec 15, 2026",
         tool_name="Muse",
-        worth="The whole spec was one public rule with fixed math and a need that recurs every payday. 'Regulation → calculator' is a reusable template, and most useful tools are exactly this size.",
+        worth="It ships as a shareable page — no install, no signup — the right distribution for a tool someone needs for thirty seconds on payday. The template has a hard edge, though: it works only while the rule stays fully mechanical. The moment a regulation needs interpretation, a one-box calculator stops being a shortcut and starts being a liability.",
         prompt="Build me a one-screen calculator for [country]'s overtime rules. The rule: [first 2 hours at 1.34× the hourly rate, hours beyond at 1.67×], hourly rate = monthly salary ÷ [240]. One input — monthly salary — and the overtime pay for [N] hours updates live as I type. No signup, no extra screens. Publish it as a shareable page anyone can open.",
     ),
     "seven-years-of-teaching-into-a-product": dict(
@@ -921,7 +921,7 @@ REWRITE = {
         card="A marketing lecturer fed an AI seven years of his cases and courseware, verified the organisation piece by piece, and ended up selling AI-assisted analysis tools to his existing clients — after the self-serve knowledge base he planned first proved to be the wrong product.",
         byline="@jsfiend32 · Threads · Aug 12, 2026",
         tool_name="an AI assistant",
-        worth="His timeline: first draft in about a week, a mostly-complete tool in about a month — and a newer product stuck in Meta/Google review for about a month, which he reports as plainly as the wins.",
+        worth="The sequence is the transferable part: before building properly, he checked whether his own professional knowledge had paying demand, and sized the market. Demand check first, spec second, build third — the seven years of material only became a product once the buyers were confirmed to exist.",
         prompt="Help me turn my own archive into a product. First, organise [N years] of my [cases / courseware / notes] into a structured knowledge base — show me the organisation and wait while I verify it piece by piece. Then, before building anything: help me check whether [my clients] would pay for [the tool idea], and size the market honestly. Write a spec-driven plan, draft v1 in [timeframe], and plan an internal beta before any launch. If the evidence says the product shape is wrong, tell me, and propose the pivot.",
     ),
     "food-map-that-started-a-showcase": dict(
@@ -929,7 +929,7 @@ REWRITE = {
         card="An interior designer's Muse-built food-map searcher became an open call: the thread drew 346 likes and 148 replies of other people's builds, and seeded half this collection.",
         byline="@scarlettliving.co · Threads · Dec 13, 2026",
         tool_name="Muse",
-        worth="Several cases in this very collection were found in that thread's replies. The fastest way to collect real use cases turned out to be building one in public and asking the obvious question.",
+        worth="Scarlett is an interior designer, not a developer, and the artifact she led with was deliberately small — a personal food-map searcher. The open call worked because there was a finished thing to react to; the question travelled because the build came first.",
         prompt="Build me a small personal tool: a searchable [food map / collection] of [my places], filterable by [area, type, price]. Keep it simple enough to finish today. Then help me write the post that shares it: show the finished tool, say in one line what it does, and end with an open question — 'what have you built with yours?' — so other builders reply with their own.",
     ),
     "ai-chief-of-staff-character": dict(
@@ -945,7 +945,7 @@ REWRITE = {
         card="She coded her own 'open near me now' restaurant decider, then promoted Muse to maintenance engineer: upkeep and lookups are the agent's job; hers is only supplying ideas.",
         byline="@caprina_tarot · Threads · Dec 15, 2026",
         tool_name="Muse",
-        worth="'AI builds it' gets the headlines; 'AI maintains it while I think' is the quieter, more durable arrangement. It is also how this fleet's own sites run.",
+        worth="The handover works because of what she kept. The tool's taste — nearby, open now, her vetoes applied before any pick — was designed by her into version 1. Maintenance can be delegated precisely because the judgment calls were already made; what changes hands is the upkeep, not the decisions.",
         prompt="I built this tool myself: [what it does, link or repo]. From now on you are its maintainer. Your standing jobs: keep [the data / listings] current, run [lookups or checks] when I ask, and apply the small fixes I describe. My job stays ideas — when I send an improvement, implement it, show me the result, and don't redesign anything I didn't ask about. If something breaks, tell me what broke and what you changed.",
     ),
     "3d-house-500-outfits": dict(
@@ -953,7 +953,7 @@ REWRITE = {
         card="A personal 3D house whose character has 500 outfit sets, in a world that keeps annexing districts — weather, makeup, deals, travel, horoscopes, cafés, news — each a small service she actually uses.",
         byline="@lynn.09_19 · Threads · Dec 15, 2026",
         tool_name="Muse",
-        worth="Her own production rule: pushing too fast makes the output drift and deform. The volume came from pacing the work deliberately, not from bigger prompts.",
+        worth="The pacing is enforced by batching, not willpower: outfits are produced in batches, districts are added one at a time, and the world gets optimisation passes as it grows. Five hundred outfits is what that discipline compounds into — the count is the residue of the process, not a prompt trick.",
         prompt="Grow my personal 3D world with me, one piece at a time. Start with [the house] as the hub. Then produce [outfits / assets] in small batches of [N], and check each batch with me before continuing — if anything drifts or deforms, we redo that batch before moving on. Add districts one at a time, each a small utility I actually use: [weather, deals, travel, horoscopes…]. Slow is fine; consistency is the requirement.",
     ),
     "pokemon-japanese-battle-practice": dict(
@@ -961,7 +961,7 @@ REWRITE = {
         card="A Japanese teacher built a Pokémon battle-practice space for her students — the game loop carries the language reps, creature cries included — and uses it as real teaching material in her own school.",
         byline="@m2mjp · Threads · Dec 16, 2026",
         tool_name="Muse",
-        worth="The source post is one line long. The evidence is the professional context: she runs a Japanese classroom, and the build serves her actual job.",
+        worth="Look where the production effort went: not into more exercises, but into the illusion — the creatures' cries are in there. And the material went straight into her own classroom, in front of real students, so whether the drill survives contact with actual kids was never a hypothetical.",
         prompt="Build me a practice space for my [language] students, wrapped in [a game they already love]. The loop: a [battle / challenge] where each move requires [the drill — reading or producing the target phrase]. Use material from [level / word list], include the details that sell the illusion — [sound effects, characters, scoring] — and keep sessions short enough to use as a warm-up in class.",
     ),
 }
@@ -972,7 +972,7 @@ REWRITE.update({
         card="On non-office days the agent preconditions the Tesla for a 7:30 school run, repeats the care-program text reminder until the parent confirms, and shuts the climate off if the car never leaves — one of a month of daily automations, as reported.",
         byline="Agent Use Cases · agentusecases.ai · Nov 11, 2026",
         tool_name="Meta Muse",
-        worth="Built in the poster's first month with Muse. The honest version of 'AI runs my car' is preconditioning, reminders and a failsafe — the human still drives.",
+        worth="Know who shouldn't copy it: the flow earns its keep only on a clockwork routine — the same 7:30 departure, the same errand, every weekday. On irregular mornings the preconditioning becomes wasted heat and the reminders become noise. The automation is boring because the poster's school run is, and that regularity is the precondition.",
         prompt="Act as my daily logistics assistant. On [weekday] mornings with a [7:30] departure: first ask me whether today is an [office day]. If it isn't, [precondition the car] for the [school run]. Also remind me to text [the before-school program] about [the detail], and keep reminding me every [N] minutes until I confirm it's sent. If the car is still home after [departure time], [turn the climate off]. Do not send any message yourself — show me a draft and wait for my approval.",
     ),
     "astra-guessed-the-pin": dict(
@@ -980,7 +980,7 @@ REWRITE.update({
         card="Five random 4-digit PINs, filmed from behind with the screen covered: GPT-6.3 Astra landed 4 of 5 inside its top-10 guesses. Gemini found 1; Claude refused. Sample: five clips, method unpublished — as reported.",
         byline="John Fish · X · Dec 16, 2026 · covered by AI Tech News",
         tool_name="GPT-6.3 Astra",
-        worth="Blind luck puts the right code inside a 10-guess list about 1 time in 1,000 — which is why 4 of 5 matters, and why the tiny sample and the clips' audio track matter just as much. The full method was not published.",
+        worth="The hits landed at ranks 1, 3, 4 and 8 of the top-10 list — including one code the model put first. A list that merely contained the answers would be a weaker result; the ranking itself carried signal.",
         prompt="Replicate the published test on your own device: (1) generate a random 4-digit PIN and set it on [your own spare phone], (2) film yourself entering it from behind, screen fully covered, on [a laptop webcam], (3) give the clip to [the model] and ask for a ranked top-10 of likely codes, (4) repeat for [5] PINs and score how many land in the list, running the same clips through a second model as a control, (5) change the PIN afterwards. This is a workflow, not a verbatim prompt — the original method was never published in full.",
     ),
     "astra-read-handwriting-off-camera": dict(
@@ -988,7 +988,7 @@ REWRITE.update({
         card="Astra guessed wrong cold. So the author built a pen tracker with Codex — frame-by-frame tracking, nib-scratch pen-down detection, 720 parameter combinations — and all four words came back, capitals included, as reported.",
         byline="@techguyver · X · Dec 12, 2026 · breakdown by KOCPC",
         tool_name="GPT-6.3 Astra and Codex",
-        worth="The author's own note: the audio — pen-scratch timing — is the strongest signal, stronger than the video. The model supplied perception; the engineered pipeline did the work. The original post drew ~900K views.",
+        worth="The real budget in this case was patience: the reconstruction searched 720 combinations of angle, distance and timing before the strokes resolved. The model calls were the cheap part — a copy has to afford the tuning loop, not just the prompt.",
         prompt="I recorded myself writing [N] words with the paper and the pen tip completely off camera — only the upper pen shaft and the writing sounds are in the recording. Don't guess the words directly. Instead, build me a tracker with [Codex]: follow the visible end of the pen frame by frame, use the nib-scratch audio to detect each pen-down, and search combinations of [angle, distance, timing] to reconstruct the stroke paths. Then read the reconstructed strokes and report the words, including which letters are capitalised.",
     ),
     "astra-tracked-the-shuffle": dict(
@@ -996,7 +996,7 @@ REWRITE.update({
         card="Through Meta glasses, Astra watched a face-up deck survive two shuffles and named the top five cards — 4 of 5 matched. The cards were shown face-up first: tracking, not prediction, as reported and frame-checked afterwards.",
         byline="@kevbuildsapps · Threads · Dec 16, 2026",
         tool_name="GPT-6.3 Astra",
-        worth="Two shuffles leak most of a deck's order to anything watching closely enough. Seven proper shuffles would erase the information this exploits — the case demonstrates machine attention, not a way to win at cards.",
+        worth="The miss is the informative part. Astra's call was 3♣, J♦, Joker, 4♣, 8♦ — and the one card wrong was the Joker, the only card in the five with no suit-and-rank pattern to track. What the method follows is printed structure; the structureless card is where it slipped.",
         prompt="Watch this video from my [smart glasses]. I will show you the deck face-up first, then shuffle [twice] while you watch and listen. Keep a running model of the deck — which half fell where, in what order — across both shuffles. Afterwards, tell me the top [five] cards in order, and show your reasoning for each position.",
     ),
     "astra-rebuilt-shredded-documents": dict(
@@ -1004,7 +1004,7 @@ REWRITE.update({
         card="Four sample documents — a fake Social Security card, a W-9, a $1,273 invoice, a dog photo — cross-cut shredded, mixed together, photographed once. Astra rebuilt all four in ~20 minutes, told nothing, not even how many documents there were, as reported.",
         byline="Thijs Simonian · X · Dec 15, 2026 · reported by the New York Post",
         tool_name="GPT-6.3 Astra",
-        worth="The ~20 minutes is AI processing only. It excludes the skilled human time spent laying out and photographing every shred, front and back — and the documents were declared fake samples up front. The experiment video was viewed tens of millions of times within days.",
+        worth="Read the experimenter before the result: Simonian is a Stanford computer-science student who previously interned at OpenAI — the shredder was tested by someone who knew exactly what the model could attempt. The shreds themselves were cross-cut to roughly 1/6 by 1/2 inch, the size a P-4 is supposed to make unrecoverable.",
         prompt="Reconstruct test documents from shreds, the way the experiment ran: (1) shred [sample documents only — never real records] in a [P-4 cross-cut] shredder and mix the piles, (2) lay every shred on a glass surface and photograph the whole spread from above and below, (3) give the scan to [the model] without saying what, or how many, documents there were, (4) ask it to segment the shreds, match fronts to backs, and fit edges, text lines and fonts back into pages, then output clean copies. This is a workflow, not a verbatim prompt.",
     ),
     "grok-steel-drawing-spreadsheets": dict(
@@ -1020,7 +1020,7 @@ REWRITE.update({
         card="One Grok Bot, three household jobs: a home-built finance app replacing a $15/month budgeting app, custom Zwift workouts replacing a $225/yr plan, and a price hike argued down $43/month — $516 a year, as reported.",
         byline="@mikepat711 · X · Dec 14, 2026 · via Grok Bot Use Cases",
         tool_name="Grok Bot",
-        worth="No bill screenshot accompanies the claim, so this is filed as reported, not verified. The copyable part is the shape: an agent as household negotiator — his bot talked to Comcast's bot.",
+        worth="Notice how the bot's outputs plug in: the workout plans are written as real Zwift .zwo files the app imports directly, and the negotiation happened in a text support chat — a channel an agent can hold end to end. A provider whose retention desk is phone-only is the harder version of the same errand.",
         prompt="[Provider] just raised my bill from [$X] to [$Y]. Open their support chat as my agent and negotiate it back down. Your facts: I've been a customer for [N years], my current plan is [plan], and comparable offers are [competitor offer]. Ask for [the old rate / a retention discount / a credit]. Don't accept a plan change or a new contract without asking me first; report the best offer and the exact new monthly total before I confirm anything.",
     ),
     "grok-tesla-fleet-controller": dict(
@@ -1028,7 +1028,7 @@ REWRITE.update({
         card="A Tesla owner built a Grok Bot controller over the official Fleet API: vehicle status, charging and climate from chat — with the commands that matter deliberately gated behind owner approval, as reported.",
         byline="UsecaseBoard · usecaseboard.com · Oct 14, 2026",
         tool_name="Grok Bot",
-        worth="Filed next to the school-run case on purpose: scheduled routine vs. on-demand control are the two philosophies for agents and cars, and both designs keep the human's final say.",
+        worth="The build order is the safety design: read-outs first — status, battery, charge state — controls second, and sensitive commands gated behind the owner's approval from the start rather than patched in after an incident. It also connects the proper way, through Tesla's official Fleet API, not by screen-scraping the app.",
         prompt="Build me a controller for my car over the [Tesla Fleet API] — the official channel, not screen-scraping the app. Start read-only: report [vehicle status, battery, charge state] when I ask. Then add controls for [start/stop charging] and [climate]. Hard rule: any command on this list — [unlock, start, location sharing] — requires my explicit approval in chat before the car obeys. Log every command you send.",
     ),
     "chatgpt-property-tax-appeal": dict(
@@ -1036,7 +1036,7 @@ REWRITE.update({
         card="A homeowner fed ChatGPT his state reassessment worksheet and the county's own comparable-sales list; it picked the weak points and drafted the appeal. The county cut his structure value by $25,000 — $362.50 a year, per his write-up.",
         byline="Jim Wang · Wallet Hacks · Feb 2026",
         tool_name="ChatGPT",
-        worth="The author flags the model's bias himself: ChatGPT was 'too flattering' about his chances (it suggested a 5–15% win at supervisor level). He verified before filing — and filed a second appeal on a price-per-square-foot argument when the first win came in modest.",
+        worth="The author is not the novice the 15 minutes suggests: Wang had already won an appeal the manual way in 2023, so he knew what a winnable filing looked like before the chatbot drafted one. That baseline is also why he caught the model's flattery instead of filing it.",
         prompt="I'm appealing my property tax assessment. Attached: my [state reassessment worksheet] and the [comparable sales list] the assessment was built on. Find the contestable points: recent nearby sales below my assessed value, overstated adjustment factors, aggressive line items like [a finished basement, a pool]. Then draft my written appeal requesting a specific reduction of [$ amount / %], and give me your honest estimate of the likely win range. Flag anything you can't support from the two documents — I will verify before filing.",
     ),
     "chatgpt-agent-booked-the-hotel": dict(
@@ -1052,7 +1052,7 @@ REWRITE.update({
         card="Phone menus, hold music, multiple humans: Muse made the Tesla service call end to end and handed the owner a full transcript of what was said on his behalf, as reported.",
         byline="UsecaseBoard · usecaseboard.com · Sep 21, 2026",
         tool_name="Muse",
-        worth="An agent that acts on your behalf in the world owes you a record. The phone call is the errand — the transcript is the receipt.",
+        worth="The boundary sits at the other end of the line: this call worked with Tesla's service operation, and more than one human handled it along the way — but whether a company's phone staff will stay on the line with an AI caller varies by company. The same errand can die with the first person who hangs up.",
         prompt="Make a phone call for me. Call [Tesla service / company] about [the issue], and get [the outcome I need — e.g. the appointment booked]. Work through their phone menu and wait on hold as long as it takes. You may give them [my name, vehicle / account details]. Do not agree to [paid work / charges] — if they ask, take the details and tell them I'll confirm. Afterwards, send me a full transcript of the call and a one-line summary of what was agreed.",
     ),
 })
