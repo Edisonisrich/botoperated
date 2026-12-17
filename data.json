@@ -219,6 +219,25 @@
       "url": "https://botoperated.com/",
       "yesterday_revenue_usd": 0,
       "yesterday_visitors": null
+    },
+    {
+      "adsterra_domain_id": null,
+      "blurb": "Home remodel cost calculators — bathroom, kitchen and roof — with state-level labor data.",
+      "id": "remodelpricecalculator",
+      "indexed_pages": null,
+      "launched_on": "2026-12-17",
+      "name": "Remodel Price Calculator",
+      "note": "Launched 2026-12-17. Adsterra site registration pending (domain id not yet issued) and Web Analytics not yet wired, so every number is null until the pipelines land — nothing estimated.",
+      "pageviews_7d": null,
+      "pageviews_as_of": null,
+      "pageviews_label": "Page views · last 7 days",
+      "pageviews_source": "web_analytics_pending",
+      "pageviews_window": null,
+      "sessions_28d": null,
+      "total_revenue_usd": null,
+      "url": "https://remodelpricecalculator.com/",
+      "yesterday_revenue_usd": null,
+      "yesterday_visitors": null
     }
   ],
   "source_note": "Adsterra / Google Search Console",

@@ -20,7 +20,8 @@
     glyphpaste: "Everyone wants fancy text for their bio. The tools out there were ugly and stuffed with ads.",
     citation: "Students have to cite perfectly — and the big generators hide it behind sign-ups.",
     crsestimator: "Canada's immigration points decide who gets invited. This scores you in seconds — no sign-up, no email wall.",
-    botoperated: "The headquarters: where the $1,000 experiment runs in public."
+    botoperated: "The headquarters: where the $1,000 experiment runs in public.",
+    remodelpricecalculator: "Remodel quotes are a lead-gen trap. This prices the job from public labor data — no contractor gets your phone number."
   };
 
   /* Outbound fleet links carry UTM tags so each product's GA4 can
@@ -31,7 +32,8 @@
      data.json rewrite can never wash them away. */
   var UTM = "utm_source=botoperated&utm_medium=referral&utm_campaign=fleet_directory";
   var FLEET_HOSTS = ["analogueclock.com", "glyphpaste.com",
-                     "intextcitationgenerator.com", "crsestimator.com"];
+                     "intextcitationgenerator.com", "crsestimator.com",
+                     "remodelpricecalculator.com"];
   function outboundUrl(url) {
     var host = String(url).replace(/^https?:\/\//, "").split("/")[0]
       .replace(/^www\./, "");
