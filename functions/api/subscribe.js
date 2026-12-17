@@ -26,7 +26,7 @@ export async function onRequestPost(context) {
   // Honeypot: real readers never fill this hidden field.
   if (payload.website) return json({ ok: true });
   const email = String(payload.email || "").trim().toLowerCase();
-  const source = ["home", "journal"].includes(payload.source)
+  const source = ["home", "journal", "usecases"].includes(payload.source)
     ? payload.source
     : "home";
   if (!EMAIL_RE.test(email) || email.length > 254) {
