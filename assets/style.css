@@ -145,6 +145,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 button[type=submit]{margin-top:24px;background:var(--red);color:#fff;border:2.5px solid var(--ink);font-weight:900;font-size:15.5px;padding:12px 26px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:var(--sans)}
 button[type=submit]:hover{background:var(--ink)}
 .rules{background:var(--card);border:2.5px solid var(--ink);border-top:11px solid var(--yellow);padding:21px 25px;margin:28px 0;box-shadow:5px 5px 0 rgba(20,20,20,.9)}
+.rules h2.rules-title{font-size:17px}
 .rules ul{margin:8px 0 0;padding-left:20px}
 .rules li{margin-bottom:7px;color:var(--ink-soft)}
 
