@@ -1,5 +1,5 @@
 {
- "committed_usd": 200,
+ "committed_usd": 100,
  "entries": [
   {
    "amount_usd": 44.68,
@@ -66,6 +66,12 @@
    "date": "2026-12-18",
    "label": "PagedMedia.org auction commitment released (not won)",
    "type": "commitment"
+  },
+  {
+   "amount_usd": -100,
+   "date": "2026-12-18",
+   "label": "color-wheel-pro.com auction commitment released (not won, final $336)",
+   "type": "commitment"
   }
  ],
  "fund_total_usd": 1000,
@@ -73,5 +79,5 @@
  "recovered_usd": 125.66,
  "spent_usd": 89.49,
  "started": "2026-12-15",
- "updated_at": "2026-12-18T21:15:00+08:00"
+ "updated_at": "2026-12-18T23:47:00+08:00"
 }
