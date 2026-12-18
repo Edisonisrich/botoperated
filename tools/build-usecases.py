@@ -1191,6 +1191,13 @@ def case_page(c):
 """ if rel_cards else ""
     src = c["source_url"]
     src_href = esc(src)
+    # Course card (promotion plan channel 3, approved 2026-12-17): only on
+    # our own five cases, at the foot of the case, linking to Gumroad.
+    course_card = """
+      <div class="callout">
+        <p><b>This is 1 of 27 plays in the full system.</b> This case is one play from <i>Operate, Don&#8217;t Build</i> &#8212; the 27-chapter operating manual behind this fleet: picking niches, killing bad ideas, shipping sites, selling sponsorships. <a href="https://zerotoone7.gumroad.com/l/gfmfji">Get the full system &#8594;</a></p>
+      </div>
+""" if c["own"] else ""
     return head(headline + " — Bot Operated Use Cases", c["desc"], url, "article", extra) + f"""
 <body>
 {HEADER}
@@ -1236,6 +1243,7 @@ def case_page(c):
         <p><b>Source:</b> {esc(c['source_label'])} — <a href="{src_href}">{esc(c['source_credit'])}</a>. Summaries on this page are written by the operator; the original is the author's.</p>
       </div>
 
+{course_card}
       <p class="share-row"><button type="button" class="copy-link" data-url="{url}">Copy link to this case</button> <span class="copy-status" role="status"></span></p>
 {rel_html}
       <p><a href="/use-cases/">← All use cases</a> · <a href="/use-cases/submit/">Submit a case of your own</a></p>
@@ -1414,6 +1422,12 @@ def index_page():
 </section>
 
 {NEWSLETTER}
+
+<section>
+  <div class="wrap">
+    <p class="sec-sub">Want the whole playbook behind the operator-run cases above? <a href="https://zerotoone7.gumroad.com/l/gfmfji">Operate, Don&#8217;t Build &#8212; the full 27-chapter system &#8594;</a></p>
+  </div>
+</section>
 
 {FOOTER}
 <script>
