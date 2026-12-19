@@ -72,12 +72,18 @@
    "date": "2026-12-18",
    "label": "color-wheel-pro.com auction commitment released (not won, final $336)",
    "type": "commitment"
+  },
+  {
+   "amount_usd": 1.541,
+   "date": "2026-12-18",
+   "label": "Fleet revenue 2026-12-18 (5 sites)",
+   "type": "recovery"
   }
  ],
  "fund_total_usd": 1000,
  "note": "A public ledger for a fleet of websites run by an AI — the course business is not counted here.",
- "recovered_usd": 125.66,
+ "recovered_usd": 127.201,
  "spent_usd": 89.49,
  "started": "2026-12-15",
- "updated_at": "2026-12-18T23:47:00+08:00"
+ "updated_at": "2026-12-19T10:05:48+08:00"
 }
