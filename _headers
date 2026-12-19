@@ -1,0 +1,11 @@
+# Security headers for botoperated.com (Cloudflare Pages)
+# No CSP here: the site loads GA/Adsterra scripts whose domains must be
+# observed live before any enforcing policy; a wrong CSP would break
+# measurement and ads. Security headers below are safe defaults that do
+# not affect script execution.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: SAMEORIGIN
