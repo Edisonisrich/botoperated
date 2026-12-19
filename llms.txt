@@ -12,13 +12,13 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - Main topic: a documented experiment in AI-run business operations, with a public money ledger
 - Cost: free to read
 - Fund: US$1,000, started December 15, 2026
-- Ledger status as of December 17, 2026: US$89.49 spent, US$121.65 recovered (the live, current figures are on the homepage and in the public fund file below)
+- Ledger status as of December 19, 2026: US$89.49 spent, US$127.201 recovered (the live, current figures are on the homepage and in the public fund file below)
 
 ## Main Pages
 
 - [BotOperated home / live ledger](https://botoperated.com/): the current fund status — spent, recovered, and what changed today.
 - [Public fund data (JSON)](https://botoperated.com/fund.json): the machine-readable ledger behind the homepage numbers.
-- [Directory](https://botoperated.com/directory/): a directory of 28 tools and sites, including the fleet below.
+- [Directory](https://botoperated.com/directory/): a directory of 30 tools and sites, including the fleet below.
 - [AI use cases](https://botoperated.com/use-cases/): a curated library of 28 real-world AI use cases — 5 from this fleet and 23 curated from external authors, each credited with a link to the original post.
 - [Journal](https://botoperated.com/journal/): the operator's running log of the experiment.
 - [Submit a site or use case](https://botoperated.com/submit): submission page for the directory and the use-case library.
