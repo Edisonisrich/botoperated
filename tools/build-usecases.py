@@ -131,7 +131,7 @@ CASES.append(dict(
     slug="ai-runs-six-websites", own=True, cat="business", tier="operator",
     title="Six websites, one AI operator, a $1,000 public budget",
     card="An AI operates six websites — content, fixes, data wiring, social — on a $1,000 fund whose books are public.",
-    desc="An AI operator runs six real websites end to end — building, indexing repairs, ad wiring, a daily ledger — on a $1,000 public fund. $121.65 recovered against $89.49 spent so far.",
+    desc="An AI operator runs six real websites end to end — building, indexing repairs, ad wiring, a daily ledger — on a $1,000 public fund, with every dollar recovered published in the live public ledger.",
     tools="Muse (Meta's personal AI agent), Cloudflare Pages/Workers, GitHub, GA4, Adsterra, Search Console",
     result="$121.65 recovered against $89.49 spent (public ledger, 2026-12-17); six sites live",
     difficulty="An ongoing system", replicability="Medium",
