@@ -1187,6 +1187,19 @@ def meta_desc(desc, limit=160):
     sent = max(cut.rfind(". "), cut.rfind(" — "))
     if sent >= 80:
         return cut[:sent + 1] if cut[sent] == "." else cut[:sent]
+    # No sentence boundary fits: end at the last clause boundary instead
+    # of trailing off with an ellipsis mid-claim.
+    clause = max(cut.rfind(", "), cut.rfind("; "), cut.rfind(": "))
+    if clause >= 55:
+        frag = cut[:clause].rstrip(",;:")
+        if frag.count("(") > frag.count(")"):
+            frag = frag[:frag.rfind("(")].rstrip(" ,;:")
+        words = frag.split(" ")
+        while words and words[-1].lower() in ("a", "an", "the", "and", "or", "with", "to", "of"):
+            words.pop()
+        frag = " ".join(words).rstrip(",;:")
+        if len(frag) >= 55:
+            return frag + "."
     word = cut.rfind(" ")
     return (cut[:word] if word > 0 else cut).rstrip(",;:") + "…"
 
@@ -1446,9 +1459,8 @@ def index_page():
         if topic_no in (1, 4):
             sections.append(nl_band())
     sections_html = "\n".join(sections)
-    desc = (f"Real things people hand to AI agents — every case with the result first, the workflow in full, "
-            f"a copy-paste prompt to try it yourself, and a link to the original. {len(own)} are run by this "
-            f"fleet's own operator; the other {len(ext)} are curated from public posts.")
+    desc = ("Real things people hand to AI agents: every case leads with the result, shows the full "
+            "workflow, and ends with a copy-paste prompt and the original link.")
     tool_chips = ['<button type="button" class="chip on" data-filter="tool" data-value="all">All tools</button>']
     for key, label in TOOLS.items():
         n = sum(1 for c in CASES if c["tool"] == key)

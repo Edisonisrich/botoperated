@@ -492,6 +492,16 @@ for _p, _h in pages.items():
         _long_desc.append((_p, len(_m.group(1))))
 check("all meta descriptions <= 170 chars",
       not _long_desc, f"too long: {_long_desc[:4]}")
+# no meta description may trail off with an ellipsis (mid-claim cut);
+# the generator ends shortened descriptions at a sentence/clause
+# boundary instead (2026-12-21 06:05 round)
+_ellipsis_desc = []
+for _p, _h in pages.items():
+    _m = re.search(r'<meta name="description" content="(.*?)"', _h, re.S)
+    if _m and _m.group(1).rstrip().endswith("…"):
+        _ellipsis_desc.append(_p)
+check("no meta description ends with an ellipsis",
+      not _ellipsis_desc, f"ellipsis endings: {_ellipsis_desc[:4]}")
 
 # sitemap completeness: every content page's canonical URL must be listed
 # in sitemap.xml, and every sitemap entry must resolve to a real file
