@@ -502,6 +502,18 @@ for _p, _h in pages.items():
         _ellipsis_desc.append(_p)
 check("no meta description ends with an ellipsis",
       not _ellipsis_desc, f"ellipsis endings: {_ellipsis_desc[:4]}")
+# title length: SERPs truncate titles past ~70 chars mid-claim; the
+# use-cases generator shortens the <title> element at a clause boundary
+# (page_title in tools/build-usecases.py, 2026-12-21 07:05 round) while
+# og:title/H1 keep the full headline. Guard every page so a long title
+# can't creep back in anywhere.
+_long_title = []
+for _p, _h in pages.items():
+    _m = re.search(r"<title>(.*?)</title>", _h, re.S)
+    if _m and len(_m.group(1)) > 80:
+        _long_title.append((_p, len(_m.group(1))))
+check("all page titles <= 80 chars",
+      not _long_title, f"too long: {_long_title[:4]}")
 
 # sitemap completeness: every content page's canonical URL must be listed
 # in sitemap.xml, and every sitemap entry must resolve to a real file

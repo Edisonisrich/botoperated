@@ -1204,6 +1204,35 @@ def meta_desc(desc, limit=160):
     return (cut[:word] if word > 0 else cut).rstrip(",;:") + "…"
 
 
+def page_title(title, limit=75):
+    """Shorten a title for the <title> element only (og:title, twitter:title,
+    the H1 and JSON-LD keep the full headline). SERPs truncate titles past
+    ~70 chars mid-claim; cut at the last clause boundary that fits, strip
+    dangling conjunctions/articles, and never trail off with an ellipsis."""
+    if len(title) <= limit:
+        return title
+
+    def clean(frag):
+        frag = frag.rstrip(",;:—- ")
+        if frag.count("(") > frag.count(")"):
+            frag = frag[:frag.rfind("(")].rstrip(" ,;:—-")
+        words = frag.split(" ")
+        while words and words[-1].lower() in ("a", "an", "the", "and", "or",
+                                              "with", "to", "of", "by"):
+            words.pop()
+        return " ".join(words).rstrip(",;:—- ")
+
+    cut = title[:limit]
+    clause = max(cut.rfind(" — "), cut.rfind(", "), cut.rfind("; "),
+                 cut.rfind(": "), cut.rfind(" - "))
+    if clause >= 40:
+        frag = clean(cut[:clause])
+        if len(frag) >= 40:
+            return frag
+    word = cut.rfind(" ")
+    return clean(cut[:word] if word > 0 else cut)
+
+
 def head(title, desc, canonical, og_type="website", extra=""):
     mdesc = meta_desc(desc)
     return f"""<!DOCTYPE html>
@@ -1211,7 +1240,7 @@ def head(title, desc, canonical, og_type="website", extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+<title>{esc(page_title(title))}</title>
 <meta name="description" content="{esc(mdesc)}">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="Bot Operated" href="https://botoperated.com/feed.xml">
