@@ -480,10 +480,21 @@ check("sitemap entries all resolve", all(
 # <main> between </header> and the site footer (added 2026-12-20 19:05 round;
 # before that no page had a main landmark at all)
 check("every page has exactly one <main> landmark", all(
-    h.count("<main>") == 1 and h.count("</main>") == 1
-    and h.index("</header>") < h.index("<main>") < h.index("</main>")
+    h.count('<main id="main-content">') == 1 and h.count("</main>") == 1
+    and h.index("</header>") < h.index('<main id="main-content">') < h.index("</main>")
     < h.index('<footer class="site">')
     for h in pages.values()))
+
+# skip link: every page opens <body> with exactly one skip link targeting
+# #main-content, so keyboard users can bypass the header nav (added
+# 2026-12-20 19:35 round; before that no page had one)
+check("every page has exactly one skip link to #main-content", all(
+    h.count('<a class="skip-link" href="#main-content">Skip to main content</a>') == 1
+    and h.index('<a class="skip-link"') < h.index('<header class="site">')
+    for h in pages.values()))
+check("style.css skip-link rules (visually hidden until focus)", all(
+    s in (ROOT / "assets/style.css").read_text(encoding="utf-8")
+    for s in (".skip-link{position:absolute", ".skip-link:focus-visible{")))
 
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)

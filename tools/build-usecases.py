@@ -1117,7 +1117,8 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-HEADER = """<header class="site">
+HEADER = """<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Bot Operated — home"><span class="mark" aria-hidden="true"><span class="m-circle"></span><span class="m-bar"></span><span class="m-square"></span></span><span class="wordmark">BOT <b>OPERATED</b></span></a>
     <nav class="main">
@@ -1129,7 +1130,7 @@ HEADER = """<header class="site">
     </nav>
   </div>
 </header>
-<main>"""
+<main id="main-content">"""
 
 FOOTER = """</main>
 <footer class="site">
