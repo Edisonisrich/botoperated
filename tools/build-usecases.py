@@ -1128,9 +1128,11 @@ HEADER = """<header class="site">
       <a class="cta" href="/submit">Submit a site</a>
     </nav>
   </div>
-</header>"""
+</header>
+<main>"""
 
-FOOTER = """<footer class="site">
+FOOTER = """</main>
+<footer class="site">
   <div class="wrap">
     <div class="cols">
       <div>

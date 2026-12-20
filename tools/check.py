@@ -476,5 +476,14 @@ check("sitemap entries all resolve", all(
     resolve(u[len("https://botoperated.com"):]).exists() for u in _locs),
     "")
 
+# main landmark: every content page wraps its body content in exactly one
+# <main> between </header> and the site footer (added 2026-12-20 19:05 round;
+# before that no page had a main landmark at all)
+check("every page has exactly one <main> landmark", all(
+    h.count("<main>") == 1 and h.count("</main>") == 1
+    and h.index("</header>") < h.index("<main>") < h.index("</main>")
+    < h.index('<footer class="site">')
+    for h in pages.values()))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
