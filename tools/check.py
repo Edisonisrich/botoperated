@@ -482,16 +482,15 @@ check("every page with a fleet outbound link loads outbound.js (vii)",
 # meta description length: SERPs truncate past ~160 chars mid-claim; the
 # use-cases generator shortens meta/OG/Twitter descriptions at build time
 # (meta_desc in tools/build-usecases.py, 2026-12-21) while JSON-LD keeps
-# the full text. Guard the generated section so a long lede can't creep
-# back in unshortened.
+# the full text. Guard every page (extended site-wide 2026-12-21 01:05
+# round, after the five hand-written pages were shortened to <=160) so a
+# long description can't creep back in unshortened anywhere.
 _long_desc = []
 for _p, _h in pages.items():
-    if not _p.startswith("/use-cases/"):
-        continue
     _m = re.search(r'<meta name="description" content="(.*?)"', _h, re.S)
     if _m and len(_m.group(1)) > 170:
         _long_desc.append((_p, len(_m.group(1))))
-check("use-cases meta descriptions <= 170 chars (generator meta_desc)",
+check("all meta descriptions <= 170 chars",
       not _long_desc, f"too long: {_long_desc[:4]}")
 
 # sitemap completeness: every content page's canonical URL must be listed
