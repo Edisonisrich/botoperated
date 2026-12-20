@@ -10,7 +10,8 @@
     "analogueclock.com": "analogueclock",
     "glyphpaste.com": "glyphpaste",
     "intextcitationgenerator.com": "citation",
-    "crsestimator.com": "crsestimator"
+    "crsestimator.com": "crsestimator",
+    "remodelpricecalculator.com": "remodel"
   };
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;

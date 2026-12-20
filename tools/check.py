@@ -440,11 +440,12 @@ _click_src = _click_fn.read_text(encoding="utf-8") if _click_fn.exists() else ""
 check("click Pages Function counts to CLICKS KV (vii)",
       _click_fn.exists() and "env.CLICKS" in _click_src
       and "total:" in _click_src and "day:" in _click_src
-      and "crsestimator" in _click_src)
+      and "crsestimator" in _click_src and '"remodel"' in _click_src)
 _objs = (ROOT / "assets" / "outbound.js").read_text(encoding="utf-8")
 check("outbound.js beacons fleet clicks to /api/click (vii)",
       "/api/click" in _objs and "sendBeacon" in _objs
-      and "intextcitationgenerator.com" in _objs)
+      and "intextcitationgenerator.com" in _objs
+      and "remodelpricecalculator.com" in _objs)
 for _path in ("/index.html", "/directory/index.html"):
     check(f"{_path} loads outbound.js (vii)",
           "/assets/outbound.js?v=" in pages.get(_path, ""))

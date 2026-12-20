@@ -1,6 +1,6 @@
 // Outbound fleet click counter (conversion queue item vii, 2026-12-16).
 // assets/outbound.js beacons a POST here whenever a visitor clicks a link
-// to one of the four fleet sites; the count lands in the CLICKS KV
+// to one of the five fleet sites; the count lands in the CLICKS KV
 // namespace as two keys per site: "total:<id>" and "day:<YYYY-MM-DD>:<id>"
 // (UTC day). The ops loop / daily data updater reads those keys through
 // the Cloudflare API and presents per-site referral counts — the hrefs
@@ -8,7 +8,7 @@
 // reader's path changes. Only allowlisted fleet ids are counted; anything
 // else is a 400. Counting is fire-and-forget for the reader: the beacon
 // response is never shown and a storage failure changes nothing on site.
-const SITES = ["analogueclock", "glyphpaste", "citation", "crsestimator"];
+const SITES = ["analogueclock", "glyphpaste", "citation", "crsestimator", "remodel"];
 
 export async function onRequestPost(context) {
   let payload;
