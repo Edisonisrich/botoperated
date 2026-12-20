@@ -102,7 +102,11 @@ one-paragraph brief with the three locked numbers (Day N, recovered,
 what changed) that external writers can copy without interviewing us.
 Fold into the journal flow (user-reviewed) rather than a new page —
 journal posts need the user's approval, so this stays a queue item, not
-an ops-loop publish.
+an ops-loop publish. Progress 2026-12-20 23:05: a draft brief (long +
+one-sentence versions, locked three numbers only, usage notes) is prepared
+at journal-drafts/experiment-brief-draft-2026-12-20.md, awaiting the user's
+review; nothing published. Numbers in the draft are the 2026-12-20 snapshot
+and must be refreshed at the moment of use.
 
 ---
 
@@ -123,3 +127,8 @@ an ops-loop publish.
   added to the five remaining content pages (/directory/, /submit,
   /about, /privacy, /journal/day-0); every content page on the site now
   advertises /feed.xml. Remaining queue: (F) only.
+- 2026-12-20 23:05 — (F) advanced to draft: citable experiment brief
+  drafted (journal-drafts/experiment-brief-draft-2026-12-20.md) and left
+  for the user's review per the journal rule — not published. Competitor
+  queue is now empty of ops-loop-actionable items; (F) closes when the
+  user approves a placement for the brief.
