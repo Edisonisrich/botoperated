@@ -449,5 +449,32 @@ check("outbound.js beacons fleet clicks to /api/click (vii)",
 for _path in ("/index.html", "/directory/index.html"):
     check(f"{_path} loads outbound.js (vii)",
           "/assets/outbound.js?v=" in pages.get(_path, ""))
+# sitemap completeness: every content page's canonical URL must be listed
+# in sitemap.xml, and every sitemap entry must resolve to a real file
+# (the /use-cases/submit/ page shipped 2026-12-17 but was missing from the
+# sitemap until the 2026-12-20 18:05 round caught it)
+import xml.etree.ElementTree as _ET
+try:
+    _sm_root = _ET.parse(ROOT / "sitemap.xml").getroot()
+    _ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    _locs = [e.text for e in _sm_root.findall(".//sm:loc", _ns)]
+    check("sitemap.xml parses", True)
+except Exception as e:
+    _locs = []
+    check("sitemap.xml parses", False, str(e))
+_want = set()
+for _p in pages:
+    if _p == "/404.html":
+        continue
+    if _p.endswith("/index.html"):
+        _want.add("https://botoperated.com" + _p[: -len("index.html")])
+    else:
+        _want.add("https://botoperated.com" + _p[: -len(".html")])
+check("sitemap lists every content page", _want <= set(_locs),
+      f"missing {sorted(_want - set(_locs))[:4]}")
+check("sitemap entries all resolve", all(
+    resolve(u[len("https://botoperated.com"):]).exists() for u in _locs),
+    "")
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
