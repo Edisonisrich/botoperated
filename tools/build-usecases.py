@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "use-cases"
-CSS_V = "20261217c"
+CSS_V = "20261220a"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
 FILED = "2026-12-17"

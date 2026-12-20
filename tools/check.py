@@ -216,6 +216,20 @@ for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
     _h = open(_p, encoding="utf-8").read()
     check(f"versioned style.css in {_p.split('/')[-1]}", "/assets/style.css?v=" in _h)
 check("index versioned js", "/assets/fund.js?v=" in idx and "/assets/app.js?v=" in idx)
+# one uniform version per asset site-wide: mixed ?v= stamps mean some pages
+# can keep serving a stale cached copy after an asset change (found
+# 2026-12-20: style.css carried four different stamps, outbound.js still
+# pointed at its pre-Remodel-counting stamp)
+import collections as _collections
+_asset_versions = _collections.defaultdict(set)
+for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
+    if "/tools/" in _p:
+        continue
+    for _m in re.finditer(r"/assets/([\w.-]+\.(?:css|js))\?v=([a-z0-9]+)", open(_p, encoding="utf-8").read()):
+        _asset_versions[_m.group(1)].add(_m.group(2))
+check("asset versions uniform site-wide",
+      all(len(_v) == 1 for _v in _asset_versions.values()),
+      str({k: sorted(v) for k, v in _asset_versions.items() if len(v) != 1}))
 # cumulative consistency: base + daily series must land on the ledger's
 # booked Recovered figure (same Adsterra source, tolerance for rounding)
 try:
