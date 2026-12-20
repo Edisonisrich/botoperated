@@ -68,10 +68,14 @@ Our /use-cases/ index already filters by six topic sections (Business,
 Money, Build, Media, Life admin, Devices) — the axis we lack is the
 reader's job: what outcome they want. The two axes answer different
 questions, and theirs is the one a first-time visitor actually has.
-Verdict: **改編** — queue: add an outcome tag to each case in
-tools/build-usecases.py (make money / save money / save time) and surface
-it as a secondary filter row on the index; keep our topic sections as the
-primary structure. Principle learned, taxonomy ours.
+Verdict: **改編** — executed 2026-12-20 15:05 round: every case in
+tools/build-usecases.py now carries exactly one outcome tag (make money
+7 / save money 3 / save time 18, assigned in OUTCOME_BY_SLUG, build fails
+if a case has none), surfaced as a third filter row ("Outcome") on the
+index alongside Tool and Job, as a data-outcome attribute the filter JS
+combines with the other two axes, as an "Outcome:" line in each case
+file, and in each card's byline. Topic sections remain the primary
+structure. Principle learned, taxonomy ours.
 
 ### D. Priced sponsor page — ShipWithMuse sells feed sponsorship from a public /sponsors page
 Verdict: **不學** (for now) — two reasons. (1) The user's 2026-12-17
@@ -112,3 +116,6 @@ an ops-loop publish.
   autodiscovery link into all 28 case pages, and fixed generator drift
   that would have dropped the UTM parameters from the sponsorship case's
   AnalogueClock source link. Remaining queue: (C), (F).
+- 2026-12-20 15:05 — (C) outcome-axis filter shipped (see item C above):
+  outcome tags on all 28 cases, third filter row on the index, Outcome
+  line in every case file. Remaining queue: (F) only.

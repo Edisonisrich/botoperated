@@ -59,6 +59,46 @@ TTYPES = {
     "life": "Life",
 }
 
+# Outcome axis (competitor learning item C, adapted from Agent Stories'
+# ?outcome= filters — our taxonomy, our assignments): the reader's job,
+# not the topic. Every case carries exactly one primary outcome.
+OUTCOMES = {
+    "make-money": "Make money",
+    "save-money": "Save money",
+    "save-time": "Save time",
+}
+
+OUTCOME_BY_SLUG = {
+    "ai-runs-six-websites": "make-money",
+    "ai-built-online-course": "make-money",
+    "ai-built-sponsorship-pipeline": "make-money",
+    "ai-video-series-pipeline": "save-time",
+    "ai-niche-selection-factory": "make-money",
+    "claude-fixed-my-calculator": "save-time",
+    "3d-sandbox-islands-personal-os": "save-time",
+    "gold-monitor-by-voice": "make-money",
+    "solo-dining-guide-190": "save-time",
+    "taiwan-etf-dividend-calendar": "make-money",
+    "overtime-pay-calculator-tw": "save-money",
+    "seven-years-of-teaching-into-a-product": "make-money",
+    "food-map-that-started-a-showcase": "save-time",
+    "ai-chief-of-staff-character": "save-time",
+    "human-built-v1-ai-maintains": "save-time",
+    "3d-house-500-outfits": "save-time",
+    "pokemon-japanese-battle-practice": "save-time",
+    "tesla-school-run-assistant": "save-time",
+    "astra-guessed-the-pin": "save-time",
+    "astra-read-handwriting-off-camera": "save-time",
+    "astra-tracked-the-shuffle": "save-time",
+    "astra-rebuilt-shredded-documents": "save-time",
+    "grok-steel-drawing-spreadsheets": "save-time",
+    "grok-cut-the-comcast-bill": "save-money",
+    "grok-tesla-fleet-controller": "save-time",
+    "chatgpt-property-tax-appeal": "save-money",
+    "chatgpt-agent-booked-the-hotel": "save-time",
+    "muse-called-tesla-service": "save-time",
+}
+
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
 # (Anything not listed here is a Claude case — batch 1 was a Muse sweep.)
 TOOL_BY_SLUG = {
@@ -1061,6 +1101,10 @@ for _c in CASES:
     _c.setdefault("tool", TOOL_BY_SLUG.get(_c["slug"], "claude"))
     if "ttype" not in _c:
         _c["ttype"] = TTYPE_BY_SLUG[_c["slug"]]
+    if "outcome" not in _c:
+        if _c["slug"] not in OUTCOME_BY_SLUG:
+            raise SystemExit(f"missing OUTCOME_BY_SLUG entry for {_c['slug']}")
+        _c["outcome"] = OUTCOME_BY_SLUG[_c["slug"]]
     _rw = REWRITE.get(_c["slug"])
     if _rw is None:
         raise SystemExit(f"missing REWRITE entry for {_c['slug']}")
@@ -1215,6 +1259,7 @@ def case_page(c):
         <h2 class="no-marker rules-title">The case file</h2>
         <ul>
           <li><b>Result:</b> {esc(c['result'])}</li>
+          <li><b>Outcome:</b> {esc(OUTCOMES[c['outcome']])}</li>
           <li><b>Agent &amp; tools:</b> {esc(c['tools'])}</li>
           <li><b>Difficulty:</b> {esc(c['difficulty'])}</li>
           <li><b>Replicability:</b> {esc(c['replicability'])} — {esc(c['repl_why'])}</li>
@@ -1284,10 +1329,10 @@ def card(c):
     """One case in the reading flow: verb-first title, one-line summary led
     by the hardest number, and a byline (author · platform · date · tier)."""
     tier_label, _ = TIERS[c["tier"]]
-    return f"""      <article class="case-row" data-tool="{c['tool']}" data-ttype="{c['ttype']}">
+    return f"""      <article class="case-row" data-tool="{c['tool']}" data-ttype="{c['ttype']}" data-outcome="{c['outcome']}">
         <h3><a href="/use-cases/{c['slug']}">{esc(c['title'])}</a></h3>
         <p class="case-sum">{esc(c['card'])}</p>
-        <p class="case-byline">{esc(c['byline'])} · {esc(tier_label)}</p>
+        <p class="case-byline">{esc(c['byline'])} · {esc(tier_label)} · Outcome: {esc(OUTCOMES[c['outcome']])}</p>
       </article>"""
 
 
@@ -1321,6 +1366,8 @@ def related(c, n=3):
         if o["tool"] == c["tool"]:
             s += 2
         if o["ttype"] == c["ttype"]:
+            s += 1
+        if o.get("outcome") == c.get("outcome"):
             s += 1
         if not o["own"]:
             s += 1
@@ -1391,8 +1438,14 @@ def index_page():
         n = sum(1 for c in CASES if c["ttype"] == key)
         if n:
             type_chips.append(f'<button type="button" class="chip" data-filter="ttype" data-value="{key}">{esc(label)} ({n})</button>')
+    outcome_chips = ['<button type="button" class="chip on" data-filter="outcome" data-value="all">All outcomes</button>']
+    for key, label in OUTCOMES.items():
+        n = sum(1 for c in CASES if c["outcome"] == key)
+        if n:
+            outcome_chips.append(f'<button type="button" class="chip" data-filter="outcome" data-value="{key}">{esc(label)} ({n})</button>')
     tool_chips_html = " ".join(tool_chips)
     type_chips_html = " ".join(type_chips)
+    outcome_chips_html = " ".join(outcome_chips)
     return head("AI Use Cases — Real Work, With the Prompt Included — Bot Operated", desc,
                 "https://botoperated.com/use-cases/", "website", extra) + f"""
 <body>
@@ -1411,6 +1464,9 @@ def index_page():
     </div>
     <div class="filter-bar" role="group" aria-label="Filter cases by kind of job">
       <span class="filter-label">Job</span> {type_chips_html}
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter cases by outcome">
+      <span class="filter-label">Outcome</span> {outcome_chips_html}
     </div>
     <p class="filter-count" role="status">Showing all {len(CASES)} cases.</p>
 
@@ -1433,14 +1489,15 @@ def index_page():
 {FOOTER}
 <script>
 (function () {{
-  var state = {{ tool: "all", ttype: "all" }};
+  var state = {{ tool: "all", ttype: "all", outcome: "all" }};
   var rows = Array.prototype.slice.call(document.querySelectorAll(".case-row"));
   var count = document.querySelector(".filter-count");
   function apply() {{
     var shown = 0;
     rows.forEach(function (row) {{
       var ok = (state.tool === "all" || row.getAttribute("data-tool") === state.tool) &&
-               (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype);
+               (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype) &&
+               (state.outcome === "all" || row.getAttribute("data-outcome") === state.outcome);
       row.style.display = ok ? "" : "none";
       if (ok) {{ shown += 1; }}
     }});
@@ -1449,7 +1506,7 @@ def index_page():
       topic.style.display = any ? "" : "none";
     }});
     if (count) {{
-      count.textContent = (state.tool === "all" && state.ttype === "all")
+      count.textContent = (state.tool === "all" && state.ttype === "all" && state.outcome === "all")
         ? "Showing all " + rows.length + " cases."
         : "Showing " + shown + " of " + rows.length + " cases.";
     }}

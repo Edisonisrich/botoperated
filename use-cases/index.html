@@ -231,6 +231,9 @@
     <div class="filter-bar" role="group" aria-label="Filter cases by kind of job">
       <span class="filter-label">Job</span> <button type="button" class="chip on" data-filter="ttype" data-value="all">All jobs</button> <button type="button" class="chip" data-filter="ttype" data-value="build">Build (4)</button> <button type="button" class="chip" data-filter="ttype" data-value="automate">Automate (4)</button> <button type="button" class="chip" data-filter="ttype" data-value="create">Create (4)</button> <button type="button" class="chip" data-filter="ttype" data-value="work">Work (7)</button> <button type="button" class="chip" data-filter="ttype" data-value="life">Life (9)</button>
     </div>
+    <div class="filter-bar" role="group" aria-label="Filter cases by outcome">
+      <span class="filter-label">Outcome</span> <button type="button" class="chip on" data-filter="outcome" data-value="all">All outcomes</button> <button type="button" class="chip" data-filter="outcome" data-value="make-money">Make money (7)</button> <button type="button" class="chip" data-filter="outcome" data-value="save-money">Save money (3)</button> <button type="button" class="chip" data-filter="outcome" data-value="save-time">Save time (18)</button>
+    </div>
     <p class="filter-count" role="status">Showing all 28 cases.</p>
 
     <div class="topic" data-cat="business">
@@ -242,30 +245,30 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="automate">
+      <article class="case-row" data-tool="claude" data-ttype="automate" data-outcome="make-money">
         <h3><a href="/use-cases/ai-runs-six-websites">Run six websites on a $1,000 public budget</a></h3>
         <p class="case-sum">An AI runs six live websites end to end — building, indexing repairs, ads, social, a daily ledger — and the books are public: $121.65 recovered against $89.49 spent as of Dec 17, 2026.</p>
-        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run</p>
+        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="work">
+      <article class="case-row" data-tool="claude" data-ttype="work" data-outcome="make-money">
         <h3><a href="/use-cases/ai-built-sponsorship-pipeline">Build a self-serve sponsorship desk</a></h3>
         <p class="case-sum">13 Stripe payment links ($25–$200), a public rate card, and a KV-backed submission form turned sponsorship into self-serve — live and verified end to end on Dec 17, 2026.</p>
-        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run</p>
+        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="work">
+      <article class="case-row" data-tool="claude" data-ttype="work" data-outcome="make-money">
         <h3><a href="/use-cases/ai-niche-selection-factory">Kill 6,900 keywords to justify one $11.58 domain</a></h3>
         <p class="case-sum">~6,900 keyword candidates went through competitor teardown, adversarial de-duplication and a scored prototype. Exactly one domain survived — remodelpricecalculator.com, bought for $11.58 and live as a 14-page site the same day.</p>
-        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run</p>
+        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="other" data-ttype="work">
+      <article class="case-row" data-tool="other" data-ttype="work" data-outcome="make-money">
         <h3><a href="/use-cases/seven-years-of-teaching-into-a-product">Turn seven years of your own material into a product clients pay for</a></h3>
         <p class="case-sum">A marketing lecturer fed an AI seven years of his cases and courseware, verified the organisation piece by piece, and ended up selling AI-assisted analysis tools to his existing clients — after the self-serve knowledge base he planned first proved to be the wrong product.</p>
-        <p class="case-byline">@jsfiend32 · Threads · Aug 12, 2026 · Community-reported</p>
+        <p class="case-byline">@jsfiend32 · Threads · Aug 12, 2026 · Community-reported · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="grok" data-ttype="work">
+      <article class="case-row" data-tool="grok" data-ttype="work" data-outcome="save-time">
         <h3><a href="/use-cases/grok-steel-drawing-spreadsheets">Turn steel-drawing PDFs into spreadsheets</a></h3>
         <p class="case-sum">Estimators at a Slovenian steel fabricator retyped every order&#x27;s technical-drawing PDF into Excel — about an hour per sheet. Grok Bot reads the drawing now; the setup itself took about an hour, as reported.</p>
-        <p class="case-byline">Larsen Cundric · via Agent Uses · Nov 2026 · As reported</p>
+        <p class="case-byline">Larsen Cundric · via Agent Uses · Nov 2026 · As reported · Outcome: Save time</p>
       </article>
       </div>
     </div>
@@ -290,25 +293,25 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="build">
+      <article class="case-row" data-tool="claude" data-ttype="build" data-outcome="make-money">
         <h3><a href="/use-cases/gold-monitor-by-voice">Describe a gold-trading monitor out loud — and get one that never trades</a></h3>
         <p class="case-sum">A self-described non-programmer specified a gold monitor in plain language: 4H trend, 1H entries, a five-factor signal filter stack, an economic-calendar blackout, backtests and position sizing — alerts only, never an order.</p>
-        <p class="case-byline">@daytrader_ed · Threads · Dec 16, 2026 · Community-reported</p>
+        <p class="case-byline">@daytrader_ed · Threads · Dec 16, 2026 · Community-reported · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="build">
+      <article class="case-row" data-tool="claude" data-ttype="build" data-outcome="make-money">
         <h3><a href="/use-cases/taiwan-etf-dividend-calendar">Put all 406 Taiwan ETF dividend dates in one calendar</a></h3>
         <p class="case-sum">Every Taiwan-listed ETF — 406 funds — in one ex-dividend calendar, with a payout estimator per fund and a backtest comparison view, written for first-time investors.</p>
-        <p class="case-byline">@jou60802 · Threads · Dec 15, 2026 · Community-reported</p>
+        <p class="case-byline">@jou60802 · Threads · Dec 15, 2026 · Community-reported · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="grok" data-ttype="life">
+      <article class="case-row" data-tool="grok" data-ttype="life" data-outcome="save-money">
         <h3><a href="/use-cases/grok-cut-the-comcast-bill">Negotiate a Comcast bill down $43 a month, bot to bot</a></h3>
         <p class="case-sum">One Grok Bot, three household jobs: a home-built finance app replacing a $15/month budgeting app, custom Zwift workouts replacing a $225/yr plan, and a price hike argued down $43/month — $516 a year, as reported.</p>
-        <p class="case-byline">@mikepat711 · X · Dec 14, 2026 · via Grok Bot Use Cases · As reported</p>
+        <p class="case-byline">@mikepat711 · X · Dec 14, 2026 · via Grok Bot Use Cases · As reported · Outcome: Save money</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="life">
+      <article class="case-row" data-tool="chatgpt" data-ttype="life" data-outcome="save-money">
         <h3><a href="/use-cases/chatgpt-property-tax-appeal">Cut a property tax bill by $362.50 a year in 15 minutes</a></h3>
         <p class="case-sum">A homeowner fed ChatGPT his state reassessment worksheet and the county&#x27;s own comparable-sales list; it picked the weak points and drafted the appeal. The county cut his structure value by $25,000 — $362.50 a year, per his write-up.</p>
-        <p class="case-byline">Jim Wang · Wallet Hacks · Feb 2026 · Source-read</p>
+        <p class="case-byline">Jim Wang · Wallet Hacks · Feb 2026 · Source-read · Outcome: Save money</p>
       </article>
       </div>
     </div>
@@ -321,30 +324,30 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="create">
+      <article class="case-row" data-tool="claude" data-ttype="create" data-outcome="make-money">
         <h3><a href="/use-cases/ai-built-online-course">Write and list a 27-chapter course</a></h3>
         <p class="case-sum">27 chapters, ~35,020 words and a 15-item template pack — researched, written, packaged and listed on Gumroad at $129 ($99 founding) by the operator. Sales so far: zero, and this file says so.</p>
-        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run</p>
+        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run · Outcome: Make money</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="create">
+      <article class="case-row" data-tool="claude" data-ttype="create" data-outcome="save-time">
         <h3><a href="/use-cases/3d-sandbox-islands-personal-os">Build your tools a 3D archipelago — one island per job</a></h3>
         <p class="case-sum">A personal tool space built as a 3D sandbox world: themed islands per tool, a spaceship, weather that follows her real location, and a moody black cat — produced spec-first, with new islands still being added.</p>
-        <p class="case-byline">@lanhua_liz · Threads · Dec 14–15, 2026 · Community-reported</p>
+        <p class="case-byline">@lanhua_liz · Threads · Dec 14–15, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="build">
+      <article class="case-row" data-tool="claude" data-ttype="build" data-outcome="save-money">
         <h3><a href="/use-cases/overtime-pay-calculator-tw">Turn a labour rule into a one-box overtime calculator</a></h3>
         <p class="case-sum">Taiwan&#x27;s statutory overtime multipliers — 1.34× for the first two hours, 1.67× after — encoded in a single input: type a monthly salary, watch overtime pay compute itself live.</p>
-        <p class="case-byline">@xiaxia.lab.tw · Threads · Dec 15, 2026 · Community-reported</p>
+        <p class="case-byline">@xiaxia.lab.tw · Threads · Dec 15, 2026 · Community-reported · Outcome: Save money</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="work">
+      <article class="case-row" data-tool="claude" data-ttype="work" data-outcome="save-time">
         <h3><a href="/use-cases/pokemon-japanese-battle-practice">Hide a Japanese drill inside a Pokémon battle</a></h3>
         <p class="case-sum">A Japanese teacher built a Pokémon battle-practice space for her students — the game loop carries the language reps, creature cries included — and uses it as real teaching material in her own school.</p>
-        <p class="case-byline">@m2mjp · Threads · Dec 16, 2026 · Community-reported</p>
+        <p class="case-byline">@m2mjp · Threads · Dec 16, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="build">
+      <article class="case-row" data-tool="chatgpt" data-ttype="build" data-outcome="save-time">
         <h3><a href="/use-cases/astra-read-handwriting-off-camera">Read handwriting that never appeared on camera</a></h3>
         <p class="case-sum">Astra guessed wrong cold. So the author built a pen tracker with Codex — frame-by-frame tracking, nib-scratch pen-down detection, 720 parameter combinations — and all four words came back, capitals included, as reported.</p>
-        <p class="case-byline">@techguyver · X · Dec 12, 2026 · breakdown by KOCPC · Source-read</p>
+        <p class="case-byline">@techguyver · X · Dec 12, 2026 · breakdown by KOCPC · Source-read · Outcome: Save time</p>
       </article>
       </div>
     </div>
@@ -357,15 +360,15 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="create">
+      <article class="case-row" data-tool="claude" data-ttype="create" data-outcome="save-time">
         <h3><a href="/use-cases/ai-video-series-pipeline">Produce a video series fronted by a presenter who doesn&#x27;t exist</a></h3>
         <p class="case-sum">Script, fictional host, voice, charts and end card: episode 1 of &#x27;The $1,000 Experiment&#x27; was produced end to end as a 36-second 1080×1920 master — then sent back for the lip-sync fix the owner caught.</p>
-        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run</p>
+        <p class="case-byline">Bot Operated · botoperated.com · Dec 17, 2026 · Operator-run · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="create">
+      <article class="case-row" data-tool="claude" data-ttype="create" data-outcome="save-time">
         <h3><a href="/use-cases/3d-house-500-outfits">Grow a 3D world to 500 outfits — slowly, on purpose</a></h3>
         <p class="case-sum">A personal 3D house whose character has 500 outfit sets, in a world that keeps annexing districts — weather, makeup, deals, travel, horoscopes, cafés, news — each a small service she actually uses.</p>
-        <p class="case-byline">@lynn.09_19 · Threads · Dec 15, 2026 · Community-reported</p>
+        <p class="case-byline">@lynn.09_19 · Threads · Dec 15, 2026 · Community-reported · Outcome: Save time</p>
       </article>
       </div>
     </div>
@@ -390,40 +393,40 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/solo-dining-guide-190">Catalogue 190 solo-friendly restaurants and delegate the picking</a></h3>
         <p class="case-sum">190 solo-friendly restaurants across Taipei and New Taipei, each tagged with an &#x27;introvert index&#x27; and a shared-table risk rating — built so the nightly &#x27;where do I eat alone&#x27; decision is delegated.</p>
-        <p class="case-byline">@jou60802 · Threads · Dec 15, 2026 · Community-reported</p>
+        <p class="case-byline">@jou60802 · Threads · Dec 15, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/food-map-that-started-a-showcase">Build one small tool in public — and collect 148 other people&#x27;s builds</a></h3>
         <p class="case-sum">An interior designer&#x27;s Muse-built food-map searcher became an open call: the thread drew 346 likes and 148 replies of other people&#x27;s builds, and seeded half this collection.</p>
-        <p class="case-byline">@scarlettliving.co · Threads · Dec 13, 2026 · Community-reported</p>
+        <p class="case-byline">@scarlettliving.co · Threads · Dec 13, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/ai-chief-of-staff-character">Give a favourite character a job: chief of staff</a></h3>
         <p class="case-sum">A beloved character turned into a personal chief of staff — fixed-time morning and evening briefings, schedule reports through the day, plus expressions, animations and pose-switching. Still in active development, and filed as such.</p>
-        <p class="case-byline">@en._.02.21 · Threads · Dec 16, 2026 · Community-reported</p>
+        <p class="case-byline">@en._.02.21 · Threads · Dec 16, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/human-built-v1-ai-maintains">Build version 1 yourself, then hand the maintenance over</a></h3>
         <p class="case-sum">She coded her own &#x27;open near me now&#x27; restaurant decider, then promoted Muse to maintenance engineer: upkeep and lookups are the agent&#x27;s job; hers is only supplying ideas.</p>
-        <p class="case-byline">@caprina_tarot · Threads · Dec 15, 2026 · Community-reported</p>
+        <p class="case-byline">@caprina_tarot · Threads · Dec 15, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="work">
+      <article class="case-row" data-tool="chatgpt" data-ttype="work" data-outcome="save-time">
         <h3><a href="/use-cases/astra-rebuilt-shredded-documents">Rebuild four shredded documents from one overhead photo</a></h3>
         <p class="case-sum">Four sample documents — a fake Social Security card, a W-9, a $1,273 invoice, a dog photo — cross-cut shredded, mixed together, photographed once. Astra rebuilt all four in ~20 minutes, told nothing, not even how many documents there were, as reported.</p>
-        <p class="case-byline">Thijs Simonian · X · Dec 15, 2026 · reported by the New York Post · Source-read</p>
+        <p class="case-byline">Thijs Simonian · X · Dec 15, 2026 · reported by the New York Post · Source-read · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="automate">
+      <article class="case-row" data-tool="chatgpt" data-ttype="automate" data-outcome="save-time">
         <h3><a href="/use-cases/chatgpt-agent-booked-the-hotel">Book the airport hotel you&#x27;d have picked yourself — 3 runs out of 3</a></h3>
         <p class="case-sum">A strict Booking.com brief — the site&#x27;s own filter names, ranking and tie-break rules, a hard stop at the payment screen — and ChatGPT Agent picked the hotel the author would have chosen in 3 of 3 Gatwick runs, 5–10 minutes each, as reported. Reykjavík needed a filter dropped.</p>
-        <p class="case-byline">Agent Use Cases · agentusecases.ai · Oct 3, 2026 · As reported</p>
+        <p class="case-byline">Agent Use Cases · agentusecases.ai · Oct 3, 2026 · As reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/muse-called-tesla-service">Delegate the service call — and keep the transcript</a></h3>
         <p class="case-sum">Phone menus, hold music, multiple humans: Muse made the Tesla service call end to end and handed the owner a full transcript of what was said on his behalf, as reported.</p>
-        <p class="case-byline">UsecaseBoard · usecaseboard.com · Sep 21, 2026 · As reported</p>
+        <p class="case-byline">UsecaseBoard · usecaseboard.com · Sep 21, 2026 · As reported · Outcome: Save time</p>
       </article>
       </div>
     </div>
@@ -436,30 +439,30 @@
         </div>
       </div>
       <div class="case-list">
-      <article class="case-row" data-tool="claude" data-ttype="life">
+      <article class="case-row" data-tool="claude" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/claude-fixed-my-calculator">Fix a crashing Windows app by copy, paste, Enter</a></h3>
         <p class="case-sum">A non-programmer let Muse run the diagnosis: repair rounds failed until the agent traced the crashes to his antivirus quarantine. The human&#x27;s total input was copying commands, pasting output, and pressing Enter.</p>
-        <p class="case-byline">@ian7863 · Threads · Dec 16, 2026 · Community-reported</p>
+        <p class="case-byline">@ian7863 · Threads · Dec 16, 2026 · Community-reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="claude" data-ttype="automate">
+      <article class="case-row" data-tool="claude" data-ttype="automate" data-outcome="save-time">
         <h3><a href="/use-cases/tesla-school-run-assistant">Warm the car for the school run — and nag about the text until it&#x27;s sent</a></h3>
         <p class="case-sum">On non-office days the agent preconditions the Tesla for a 7:30 school run, repeats the care-program text reminder until the parent confirms, and shuts the climate off if the car never leaves — one of a month of daily automations, as reported.</p>
-        <p class="case-byline">Agent Use Cases · agentusecases.ai · Nov 11, 2026 · As reported</p>
+        <p class="case-byline">Agent Use Cases · agentusecases.ai · Nov 11, 2026 · As reported · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="work">
+      <article class="case-row" data-tool="chatgpt" data-ttype="work" data-outcome="save-time">
         <h3><a href="/use-cases/astra-guessed-the-pin">Guess a phone PIN from a video that never showed the screen</a></h3>
         <p class="case-sum">Five random 4-digit PINs, filmed from behind with the screen covered: GPT-6.3 Astra landed 4 of 5 inside its top-10 guesses. Gemini found 1; Claude refused. Sample: five clips, method unpublished — as reported.</p>
-        <p class="case-byline">John Fish · X · Dec 16, 2026 · covered by AI Tech News · Source-read</p>
+        <p class="case-byline">John Fish · X · Dec 16, 2026 · covered by AI Tech News · Source-read · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="chatgpt" data-ttype="life">
+      <article class="case-row" data-tool="chatgpt" data-ttype="life" data-outcome="save-time">
         <h3><a href="/use-cases/astra-tracked-the-shuffle">Track a deck through two shuffles and call the top five cards</a></h3>
         <p class="case-sum">Through Meta glasses, Astra watched a face-up deck survive two shuffles and named the top five cards — 4 of 5 matched. The cards were shown face-up first: tracking, not prediction, as reported and frame-checked afterwards.</p>
-        <p class="case-byline">@kevbuildsapps · Threads · Dec 16, 2026 · Source-read</p>
+        <p class="case-byline">@kevbuildsapps · Threads · Dec 16, 2026 · Source-read · Outcome: Save time</p>
       </article>
-      <article class="case-row" data-tool="grok" data-ttype="automate">
+      <article class="case-row" data-tool="grok" data-ttype="automate" data-outcome="save-time">
         <h3><a href="/use-cases/grok-tesla-fleet-controller">Wire your car to your agent — approval gate on the sensitive commands</a></h3>
         <p class="case-sum">A Tesla owner built a Grok Bot controller over the official Fleet API: vehicle status, charging and climate from chat — with the commands that matter deliberately gated behind owner approval, as reported.</p>
-        <p class="case-byline">UsecaseBoard · usecaseboard.com · Oct 14, 2026 · As reported</p>
+        <p class="case-byline">UsecaseBoard · usecaseboard.com · Oct 14, 2026 · As reported · Outcome: Save time</p>
       </article>
       </div>
     </div>
@@ -518,14 +521,15 @@
 </footer>
 <script>
 (function () {
-  var state = { tool: "all", ttype: "all" };
+  var state = { tool: "all", ttype: "all", outcome: "all" };
   var rows = Array.prototype.slice.call(document.querySelectorAll(".case-row"));
   var count = document.querySelector(".filter-count");
   function apply() {
     var shown = 0;
     rows.forEach(function (row) {
       var ok = (state.tool === "all" || row.getAttribute("data-tool") === state.tool) &&
-               (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype);
+               (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype) &&
+               (state.outcome === "all" || row.getAttribute("data-outcome") === state.outcome);
       row.style.display = ok ? "" : "none";
       if (ok) { shown += 1; }
     });
@@ -534,7 +538,7 @@
       topic.style.display = any ? "" : "none";
     });
     if (count) {
-      count.textContent = (state.tool === "all" && state.ttype === "all")
+      count.textContent = (state.tool === "all" && state.ttype === "all" && state.outcome === "all")
         ? "Showing all " + rows.length + " cases."
         : "Showing " + shown + " of " + rows.length + " cases.";
     }
