@@ -1176,18 +1176,34 @@ NEWSLETTER = """<section>
 </section>"""
 
 
+def meta_desc(desc, limit=160):
+    """Shorten a description for the meta/OG/Twitter tags only (JSON-LD
+    keeps the full text). Prefer the last full sentence that fits; else
+    cut at a word boundary with an ellipsis. SERPs truncate past ~160
+    chars anyway — an uncontrolled truncation can cut mid-claim."""
+    if len(desc) <= limit:
+        return desc
+    cut = desc[:limit]
+    sent = max(cut.rfind(". "), cut.rfind(" — "))
+    if sent >= 80:
+        return cut[:sent + 1] if cut[sent] == "." else cut[:sent]
+    word = cut.rfind(" ")
+    return (cut[:word] if word > 0 else cut).rstrip(",;:") + "…"
+
+
 def head(title, desc, canonical, og_type="website", extra=""):
+    mdesc = meta_desc(desc)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(mdesc)}">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="Bot Operated" href="https://botoperated.com/feed.xml">
 <meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:description" content="{esc(mdesc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="https://botoperated.com/brand/final-cover.png">
@@ -1196,7 +1212,7 @@ def head(title, desc, canonical, og_type="website", extra=""):
 <meta property="og:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:description" content="{esc(mdesc)}">
 <meta name="twitter:image" content="https://botoperated.com/brand/final-cover.png">
 <meta name="twitter:image:alt" content="Bot Operated — websites run by an AI, supervised by a human">
 <meta name="theme-color" content="#FAF7F0">

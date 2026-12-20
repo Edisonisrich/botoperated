@@ -479,6 +479,21 @@ _uncounted = [p for p, h in pages.items()
               and "/assets/outbound.js?v=" not in h]
 check("every page with a fleet outbound link loads outbound.js (vii)",
       not _uncounted, f"uncounted pages: {_uncounted}")
+# meta description length: SERPs truncate past ~160 chars mid-claim; the
+# use-cases generator shortens meta/OG/Twitter descriptions at build time
+# (meta_desc in tools/build-usecases.py, 2026-12-21) while JSON-LD keeps
+# the full text. Guard the generated section so a long lede can't creep
+# back in unshortened.
+_long_desc = []
+for _p, _h in pages.items():
+    if not _p.startswith("/use-cases/"):
+        continue
+    _m = re.search(r'<meta name="description" content="(.*?)"', _h, re.S)
+    if _m and len(_m.group(1)) > 170:
+        _long_desc.append((_p, len(_m.group(1))))
+check("use-cases meta descriptions <= 170 chars (generator meta_desc)",
+      not _long_desc, f"too long: {_long_desc[:4]}")
+
 # sitemap completeness: every content page's canonical URL must be listed
 # in sitemap.xml, and every sitemap entry must resolve to a real file
 # (the /use-cases/submit/ page shipped 2026-12-17 but was missing from the
