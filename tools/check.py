@@ -467,6 +467,18 @@ check("outbound.js beacons fleet clicks to /api/click (vii)",
 for _path in ("/index.html", "/directory/index.html"):
     check(f"{_path} loads outbound.js (vii)",
           "/assets/outbound.js?v=" in pages.get(_path, ""))
+# every page that links out to a fleet site must load outbound.js, or those
+# clicks are silently uncounted (the /use-cases/ sponsorship case linked to
+# AnalogueClock /advertise for days without it — caught 2026-12-20 22:35)
+_fleet_hosts = ("analogueclock.com", "glyphpaste.com",
+                "intextcitationgenerator.com", "crsestimator.com",
+                "remodelpricecalculator.com")
+_uncounted = [p for p, h in pages.items()
+              if any(f'href="https://{host}' in h or f'href="https://www.{host}' in h
+                     for host in _fleet_hosts)
+              and "/assets/outbound.js?v=" not in h]
+check("every page with a fleet outbound link loads outbound.js (vii)",
+      not _uncounted, f"uncounted pages: {_uncounted}")
 # sitemap completeness: every content page's canonical URL must be listed
 # in sitemap.xml, and every sitemap entry must resolve to a real file
 # (the /use-cases/submit/ page shipped 2026-12-17 but was missing from the

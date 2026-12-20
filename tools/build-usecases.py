@@ -14,6 +14,7 @@ OUT = ROOT / "use-cases"
 CSS_V = "20261220a"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
+OUTBOUND_V = "20261220a"
 FILED = "2026-12-17"
 
 CATS = {
@@ -1322,6 +1323,7 @@ document.querySelectorAll(".copy-prompt").forEach(function (b) {{
 }});
 </script>
 <script src="/assets/newsletter.js?v={NL_V}"></script>
+<script src="/assets/outbound.js?v={OUTBOUND_V}"></script>
 <script src="/assets/consent.js?v={CONSENT_V}"></script>
 </body>
 </html>
@@ -1553,6 +1555,7 @@ def index_page():
 }})();
 </script>
 <script src="/assets/newsletter.js?v={NL_V}"></script>
+<script src="/assets/outbound.js?v={OUTBOUND_V}"></script>
 <script src="/assets/consent.js?v={CONSENT_V}"></script>
 </body>
 </html>
