@@ -107,6 +107,10 @@ one-sentence versions, locked three numbers only, usage notes) is prepared
 at journal-drafts/experiment-brief-draft-2026-12-20.md, awaiting the user's
 review; nothing published. Numbers in the draft are the 2026-12-20 snapshot
 and must be refreshed at the moment of use.
+Resolved 2026-12-21: the user authorized publication by self-decision
+(2026-12-21 07:31 ruling). Published 2026-12-21 07:35 round on /about as
+"The experiment, in one paragraph" (anchor #experiment-brief), numbers
+refreshed at use: Day 7, $134.57 recovered. Item closed.
 
 ---
 
@@ -132,3 +136,8 @@ and must be refreshed at the moment of use.
   for the user's review per the journal rule — not published. Competitor
   queue is now empty of ops-loop-actionable items; (F) closes when the
   user approves a placement for the brief.
+- 2026-12-21 07:35 — (F) closed: user authorized publication (2026-12-21
+  07:31 self-decision ruling); the brief is live on /about under "The
+  experiment, in one paragraph" (#experiment-brief) with Day 7 /
+  $134.57 refreshed numbers. Competitor queue (A)–(F) is now fully
+  executed; next weekly teardown is due in the week of 2026-12-27.
