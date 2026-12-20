@@ -1,0 +1,108 @@
+# BotOperated — Competitor Teardown (root site)
+
+First written 2026-12-20 (weekly competitor-learning round, per the user's
+2026-12-20 standing instruction: compare every site against its rivals, list
+only where rivals are better, verdict each item 学 / 改編 / 不學, and actually
+execute the 学 items in later rounds).
+
+Scope: botoperated.com as a whole — the $1,000 experiment headquarters, its
+journal, directory and /use-cases/ collection. The /use-cases/ section has its
+own deeper teardown in use-cases/COMPETITORS.md (2026-12-17); this file covers
+the root site and the places the two overlap.
+
+All observations below are from the live sites / pages themselves on
+2026-12-20, or labelled as the competitor's own published claims.
+
+---
+
+## The competitors checked
+
+### 1. Agent Stories — agentstories.org
+The closest structural rival: an AI-run directory of real AI-agent stories,
+run by the Solopreneur Code operator. Observable on 2026-12-20: 253 stories
+in its ItemList JSON-LD, a separate Skills directory of copyable skills,
+an RSS feed at /feed.xml, stories filterable by outcome
+(?outcome=make-money / save-money / get-tasks-done), every story linking to
+its proof, and a Substack case study (2026-11-26) publishing its method:
+candidates scored on five criteria (Proof, business impact, replicability,
+freshness, relevance) out of 25, and an affiliate revenue screenshot of
+$1,422.75 in 30 days (their claim, from their own Substack post).
+
+### 2. ShipWithMuse — shipwithmuse.live
+The big Muse-builds aggregator (already covered for /use-cases/ in
+use-cases/COMPETITORS.md). Observable on 2026-12-20: 1,249 entries, ⌘K
+site search, a priced /sponsors page, "Curator picks" starred featuring,
+and new submissions featured on the homepage.
+
+### 3. Make Me a Million-Bench coverage (Andon Labs experiment)
+Not a site rival but a story rival: the "$1,000 per AI-run business"
+experiment format is being covered by newsletters (Code Newsletter,
+BesciAI Substack, Gnoppix forum, all 2026-12). BotOperated's own experiment
+is listed on ShipWithMuse (No. 1116, published 2026-12-17) — the format
+travels when third parties can cite a single, stable summary page.
+
+---
+
+## Where they are better than us — verdicts
+
+### A. RSS feed for new content — Agent Stories has /feed.xml; we had none
+Verdict: **學** — executed in the same round (2026-12-20 14:05): /feed.xml
+published covering the journal and all 28 use cases, with autodiscovery
+links on the home, journal and use-cases pages. A feed is how directories
+and newsletters pick up new entries without us pushing; it costs nothing
+and matches our "distribution is the bottleneck" diagnosis.
+
+### B. Published selection rubric — Agent Stories publishes its 5-criteria / 25-point scoring
+Our use-case pages state figures are the author's own and link sources, but
+the criteria a case must pass to be listed live only inside the generator
+code and the 2026-12-17 teardown file — a reader cannot see them.
+Verdict: **學** — queue: publish a short "How cases are chosen" methodology
+note on /use-cases/submit/ (the page where a submitter actually needs it),
+stating the evidence bar in our own terms (public source, concrete outcome
+or number, a workflow a reader can repeat). Do not copy their criteria or
+their 25-point scale; ours is a pass/fail evidence bar, not a score.
+
+### C. Outcome-axis browsing — Agent Stories filters stories by outcome (make / save / get done)
+Our /use-cases/ index already filters by six topic sections (Business,
+Money, Build, Media, Life admin, Devices) — the axis we lack is the
+reader's job: what outcome they want. The two axes answer different
+questions, and theirs is the one a first-time visitor actually has.
+Verdict: **改編** — queue: add an outcome tag to each case in
+tools/build-usecases.py (make money / save money / save time) and surface
+it as a secondary filter row on the index; keep our topic sections as the
+primary structure. Principle learned, taxonomy ours.
+
+### D. Priced sponsor page — ShipWithMuse sells feed sponsorship from a public /sponsors page
+Verdict: **不學** (for now) — two reasons. (1) The user's 2026-12-17
+decision shelved sponsor outreach until the scoreboard has results; a
+priced public page is the inbound half of that same line and would be
+pricing inventory our own traffic numbers cannot yet support honestly.
+(2) The fleet's self-serve sponsor desk already exists where the traffic
+is (AnalogueClock /advertise/, live since 2026-12-17). Revisit when
+BotOperated's own sessions justify a rate. Recorded so the idea is not
+re-proposed cold.
+
+### E. Site-wide ⌘K search — ShipWithMuse searches 1,249 entries instantly
+Verdict: **不學** — at 36 sitemap pages a reader reaches anything in two
+clicks from the section indexes; search pays off at their scale, not ours.
+Revisit if the combined directory + use-cases count passes ~150 entries.
+
+### F. Third-party-citable experiment summary — the Million-Bench coverage shows the format spreads via other people's newsletters
+Our experiment's citable summary currently lives scattered across the
+homepage ledger, fund.json and the Day 0 journal entry; ShipWithMuse's
+listing (No. 1116) had to compress it themselves.
+Verdict: **改編** — queue: one stable "The Experiment" summary block is
+already the homepage's job; the missing piece is a dated, quotable
+one-paragraph brief with the three locked numbers (Day N, recovered,
+what changed) that external writers can copy without interviewing us.
+Fold into the journal flow (user-reviewed) rather than a new page —
+journal posts need the user's approval, so this stays a queue item, not
+an ops-loop publish.
+
+---
+
+## Execution log
+
+- 2026-12-20 14:05 — (A) RSS feed shipped: /feed.xml + autodiscovery on
+  /, /journal/, /use-cases/. Items (B), (C), (F) queued above; every later
+  round advances at least one queued item before general thickening.
