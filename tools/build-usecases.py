@@ -1302,7 +1302,7 @@ def nl_band():
       </div>
       <form class="newsletter-form nl-inline-form" data-source="usecases">
         <label>Email address</label>
-        <input type="email" class="nl-band-email" autocomplete="email" required placeholder="you@example.com">
+        <input type="email" class="nl-band-email" autocomplete="email" required placeholder="you@example.com" aria-label="Email address">
         <button type="submit">Subscribe →</button>
         <p class="newsletter-status nl-status" role="status"></p>
       </form>
