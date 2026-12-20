@@ -119,3 +119,7 @@ an ops-loop publish.
 - 2026-12-20 15:05 — (C) outcome-axis filter shipped (see item C above):
   outcome tags on all 28 cases, third filter row on the index, Outcome
   line in every case file. Remaining queue: (F) only.
+- 2026-12-20 17:05 — (A) completed site-wide: feed autodiscovery link
+  added to the five remaining content pages (/directory/, /submit,
+  /about, /privacy, /journal/day-0); every content page on the site now
+  advertises /feed.xml. Remaining queue: (F) only.
