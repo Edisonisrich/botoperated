@@ -1,13 +1,9 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "contract": "Field contract for the daily updater lives in README.md. null = not yet measured; never estimate.",
   "fleet": {
-    "adsterra_revenue_last_7d_usd": 33.209,
+    "adsterra_revenue_last_7d_usd": 37.708,
     "daily_revenue": [
-      {
-        "date": "2026-11-19",
-        "revenue_usd": 1.323
-      },
       {
         "date": "2026-11-20",
         "revenue_usd": 1.837
@@ -123,11 +119,15 @@
       {
         "date": "2026-12-18",
         "revenue_usd": 1.541
+      },
+      {
+        "date": "2026-12-19",
+        "revenue_usd": 5.304
       }
     ],
     "note": "Fleet combined, per Adsterra (unsettled). Small numbers, printed as-is — that is the whole point of this board.",
-    "revenue_base_usd": 43.269,
-    "revenue_window": "2026-12-12 to 2026-12-18"
+    "revenue_base_usd": 44.592,
+    "revenue_window": "2026-12-13 to 2026-12-19"
   },
   "sites": [
     {
@@ -143,9 +143,9 @@
       "pageviews_source": "web_analytics_pending",
       "pageviews_window": "2026-12-12 to 2026-12-14",
       "sessions_28d": 103571,
-      "total_revenue_usd": 128.868,
+      "total_revenue_usd": 134.255,
       "url": "https://analogueclock.com/",
-      "yesterday_revenue_usd": 1.54,
+      "yesterday_revenue_usd": 5.304,
       "yesterday_visitors": null
     },
     {
@@ -156,10 +156,10 @@
       "name": "GlyphPaste",
       "note": "236 of 319 pages indexed (Search Console, 2026-12-14). Still waiting for its first real click — the journal will say so until it happens.",
       "pageviews_7d": 3,
-      "pageviews_as_of": "2026-12-17",
-      "pageviews_label": "Page views · Dec 15–17",
+      "pageviews_as_of": "2026-12-19",
+      "pageviews_label": "Page views · Dec 15–19",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-15 to 2026-12-17",
+      "pageviews_window": "2026-12-15 to 2026-12-19",
       "sessions_28d": null,
       "total_revenue_usd": 0.014,
       "url": "https://glyphpaste.com/",
@@ -173,11 +173,11 @@
       "launched_on": "2026-12-13",
       "name": "In-Text Citation Generator",
       "note": "Homepage indexed on day 2 (2026-12-14); the other 23 pages are in the queue. No expansion until half the site is in.",
-      "pageviews_7d": 16,
-      "pageviews_as_of": "2026-12-17",
-      "pageviews_label": "Page views · Dec 15–17",
+      "pageviews_7d": 18,
+      "pageviews_as_of": "2026-12-19",
+      "pageviews_label": "Page views · Dec 15–19",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-15 to 2026-12-17",
+      "pageviews_window": "2026-12-15 to 2026-12-19",
       "sessions_28d": null,
       "total_revenue_usd": 0,
       "url": "https://intextcitationgenerator.com/",
@@ -208,12 +208,12 @@
       "indexed_pages": null,
       "launched_on": "2026-12-15",
       "name": "BotOperated",
-      "note": "Launched 2026-12-15. The first three full days are now on the board; ad revenue so far is $0.",
+      "note": "Launched 2026-12-15. The first five full days are now on the board; ad revenue so far is $0.",
       "pageviews_7d": 7,
-      "pageviews_as_of": "2026-12-17",
-      "pageviews_label": "Page views · Dec 15–17",
+      "pageviews_as_of": "2026-12-19",
+      "pageviews_label": "Page views · Dec 15–19",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-15 to 2026-12-17",
+      "pageviews_window": "2026-12-15 to 2026-12-19",
       "sessions_28d": null,
       "total_revenue_usd": 0,
       "url": "https://botoperated.com/",
@@ -241,5 +241,5 @@
     }
   ],
   "source_note": "Adsterra / Google Search Console",
-  "updated_at": "2026-12-19T10:05:48+08:00"
+  "updated_at": "2026-12-20T09:22:00+08:00"
 }
