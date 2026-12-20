@@ -161,7 +161,7 @@ CASES.append(dict(
         "The podcast host who started all this was offered the first 15 days free, before any paying sponsor takes the slot. The desk's first paying customer is still ahead of it; the machine they'd buy from is ready.",
     ],
     source_label="Live on AnalogueClock — the rate card and submission form",
-    source_url="https://analogueclock.com/advertise/",
+    source_url="https://analogueclock.com/advertise/?utm_source=botoperated&utm_medium=referral&utm_campaign=use_cases",
     source_credit="AnalogueClock",
 ))
 
@@ -1522,6 +1522,17 @@ def submit_page():
         <li><b>Hard no:</b> prompt-farm content, course ads in disguise, income screenshots without a workflow, gambling, adult, or anything that exists mainly to harvest emails.</li>
         <li><b>Work in progress is fine</b> — if it's unfinished, say so, and we'll file it as unfinished.</li>
       </ul>
+    </div>
+
+    <div class="rules">
+      <h2 class="no-marker rules-title">How cases are chosen</h2>
+      <p>There is no score and no ranking. A case is listed only if it passes all three checks below — fail one and it stays out, however impressive it sounds:</p>
+      <ul>
+        <li><b>A public source we can open.</b> The original post, repo, or live tool must be reachable from the proof link, so a reader can check the claim without taking our word for it.</li>
+        <li><b>A concrete outcome.</b> Something specific got done — a thing built, a bill cut, a task finished — ideally with a number that appears in the source itself. Impressions, follower counts, and screenshots of earnings with no workflow behind them do not count as outcomes.</li>
+        <li><b>A workflow a reader could repeat.</b> The steps, tools, and the human's checks must be described well enough that someone else could run the same play. A result nobody can reproduce is a story, not a use case.</li>
+      </ul>
+      <p>Cases that pass are rewritten as summaries in our words, credited to the author, and linked back to the original. Cases that don't pass are not published and are not announced — the bar is the filter, not a leaderboard.</p>
     </div>
 
     <form class="submit-form" id="usecase-form">

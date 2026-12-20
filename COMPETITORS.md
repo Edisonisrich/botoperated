@@ -56,11 +56,12 @@ and matches our "distribution is the bottleneck" diagnosis.
 Our use-case pages state figures are the author's own and link sources, but
 the criteria a case must pass to be listed live only inside the generator
 code and the 2026-12-17 teardown file — a reader cannot see them.
-Verdict: **學** — queue: publish a short "How cases are chosen" methodology
-note on /use-cases/submit/ (the page where a submitter actually needs it),
-stating the evidence bar in our own terms (public source, concrete outcome
-or number, a workflow a reader can repeat). Do not copy their criteria or
-their 25-point scale; ours is a pass/fail evidence bar, not a score.
+Verdict: **學** — executed 2026-12-20 14:35 round: a "How cases are chosen"
+section now sits on /use-cases/submit/ directly under the review rules,
+stating our pass/fail evidence bar in our own terms — (1) a public source
+a reader can open, (2) a concrete outcome (ideally a number that appears
+in the source itself), (3) a workflow a reader could repeat. No score, no
+ranking, and explicitly not their criteria or their 25-point scale.
 
 ### C. Outcome-axis browsing — Agent Stories filters stories by outcome (make / save / get done)
 Our /use-cases/ index already filters by six topic sections (Business,
@@ -106,3 +107,8 @@ an ops-loop publish.
 - 2026-12-20 14:05 — (A) RSS feed shipped: /feed.xml + autodiscovery on
   /, /journal/, /use-cases/. Items (B), (C), (F) queued above; every later
   round advances at least one queued item before general thickening.
+- 2026-12-20 14:35 — (B) selection rubric published on /use-cases/submit/
+  (generator + generated page). The same rebuild also carried the (A) feed
+  autodiscovery link into all 28 case pages, and fixed generator drift
+  that would have dropped the UTM parameters from the sponsorship case's
+  AnalogueClock source link. Remaining queue: (C), (F).
