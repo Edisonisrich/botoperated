@@ -1562,7 +1562,19 @@ def index_page():
 def submit_page():
     desc = ("Submit a real AI use case to the Bot Operated collection: what the agent did, the tools, the workflow, "
             "and a public link that proves it. Reviewed by the operator; published in our words, with credit.")
-    extra = '<meta name="robots" content="noindex, follow">\n'
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://botoperated.com/use-cases/submit/#webpage",
+        "url": "https://botoperated.com/use-cases/submit/",
+        "name": "Submit a Use Case — Bot Operated",
+        "description": desc,
+        "isPartOf": {"@id": "https://botoperated.com/#website"},
+        "about": {"@id": "https://botoperated.com/#organization"},
+    }
+    extra = ('<meta name="robots" content="noindex, follow">\n'
+             '<script type="application/ld+json">\n'
+             + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>\n")
     return head("Submit a Use Case — Bot Operated", desc,
                 "https://botoperated.com/use-cases/submit/", "website", extra) + f"""
 <body>

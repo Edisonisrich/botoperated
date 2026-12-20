@@ -341,7 +341,11 @@ def _ld_types(html):
 for _path, _want in (("/index.html", {"Organization", "WebSite"}),
                      ("/directory/index.html", {"ItemList"}),
                      ("/journal/index.html", {"Blog"}),
-                     ("/journal/day-0.html", {"BlogPosting"})):
+                     ("/journal/day-0.html", {"BlogPosting"}),
+                     ("/about.html", {"AboutPage"}),
+                     ("/submit.html", {"WebPage"}),
+                     ("/privacy.html", {"WebPage"}),
+                     ("/use-cases/submit/index.html", {"WebPage"})):
     _types, _ok = _ld_types(pages.get(_path, ""))
     check(f"{_path} JSON-LD valid + types {sorted(_want)}",
           _ok and _want <= _types, f"got {sorted(_types)} parse_ok={_ok}")
