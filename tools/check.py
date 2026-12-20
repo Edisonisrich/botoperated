@@ -496,5 +496,17 @@ check("style.css skip-link rules (visually hidden until focus)", all(
     s in (ROOT / "assets/style.css").read_text(encoding="utf-8")
     for s in (".skip-link{position:absolute", ".skip-link:focus-visible{")))
 
+# consent settings trigger: it runs an action (clears the stored consent
+# choice and reloads), it does not navigate — so every page's footer must
+# use a real <button>, never a placeholder <a href="#"> (added 2026-12-20
+# 20:05 round; the privacy page already used a button for the same action)
+check("every page footer consent trigger is a button, not a fake link", all(
+    h.count('<button type="button" class="link-button" data-consent-settings>Privacy settings</button>') == 1
+    and 'href="#" data-consent-settings' not in h
+    for h in pages.values()))
+check("style.css link-button rules (button styled as footer link)", all(
+    s in (ROOT / "assets/style.css").read_text(encoding="utf-8")
+    for s in (".link-button{background:none", "footer.site .link-button:hover{")))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)

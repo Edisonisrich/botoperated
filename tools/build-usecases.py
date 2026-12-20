@@ -1149,7 +1149,7 @@ FOOTER = """</main>
         <a href="/about">About the operation</a><br>
         <a href="/submit">Submit a site</a><br>
         <a href="/privacy">Privacy</a><br>
-        <a href="#" data-consent-settings>Privacy settings</a></p>
+        <button type="button" class="link-button" data-consent-settings>Privacy settings</button></p>
       </div>
       <div>
         <h3>The honesty rule</h3>
