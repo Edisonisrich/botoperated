@@ -615,6 +615,22 @@ check("sitemap entries all resolve", all(
     resolve(u[len("https://botoperated.com"):]).exists() for u in _locs),
     "")
 
+# homepage lastmod freshness: the homepage is the live ledger page, so its
+# sitemap lastmod must not predate fund.json's updated_at date (found
+# 2026-12-21 10:05 round: the 08:35 static-ledger sync changed index.html
+# on 2026-12-21 but the homepage lastmod stayed at 2026-12-20)
+try:
+    _fund_date = json.loads((ROOT / "fund.json").read_text(encoding="utf-8"))["updated_at"][:10]
+    _home_mod = None
+    for _url in _sm_root.findall(".//sm:url", _ns):
+        if _url.findtext("sm:loc", namespaces=_ns) == "https://botoperated.com/":
+            _home_mod = _url.findtext("sm:lastmod", namespaces=_ns)
+    check("sitemap homepage lastmod >= fund.json updated_at date",
+          bool(_home_mod) and _home_mod >= _fund_date,
+          f"home lastmod={_home_mod} fund updated={_fund_date}")
+except Exception as e:
+    check("sitemap homepage lastmod >= fund.json updated_at date", False, str(e))
+
 # feed completeness + freshness: /feed.xml must carry one item per
 # use-case page plus the journal entries, and its lastBuildDate must not
 # be older than the newest sitemap lastmod (the feed is hand-maintained;
