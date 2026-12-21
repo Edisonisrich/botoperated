@@ -203,6 +203,25 @@ try:
 except Exception as e:
     check("fund.json parses", False, str(e))
 
+# Static ledger copies must not drift from fund.json: the homepage's
+# no-JS fallback number and llms.txt's ledger line are read by crawlers
+# and answer engines that never run fund.js (found 2026-12-21: both still
+# showed the 2026-12-19 recovered figure after the 2026-12-20 booking).
+try:
+    _rec = fund.get("recovered_usd")
+    _rec_s = f"{_rec:.3f}".rstrip("0").rstrip(".") if isinstance(_rec, (int, float)) else ""
+    _idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    _m = re.search(r'id="rev-total">\$([0-9.]+)<', _idx_html)
+    check("index static recovered matches fund.json",
+          bool(_m) and abs(float(_m.group(1)) - _rec) < 0.0005,
+          f"static={_m.group(1) if _m else None} fund={_rec}")
+    _llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    check("llms.txt recovered matches fund.json",
+          f"US${_rec_s} recovered" in _llms,
+          f"want US${_rec_s} recovered")
+except Exception as e:
+    check("static ledger copies match fund.json", False, str(e))
+
 # app.js reads data.json; index wires the dashboard containers
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
