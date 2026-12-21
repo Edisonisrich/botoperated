@@ -98,6 +98,7 @@ OUTCOME_BY_SLUG = {
     "chatgpt-property-tax-appeal": "save-money",
     "chatgpt-agent-booked-the-hotel": "save-time",
     "muse-called-tesla-service": "save-time",
+    "muse-recalculated-tote-booking-refund": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -863,6 +864,32 @@ CASES.append(dict(
     source_credit="UsecaseBoard",
 ))
 
+CASES.append(dict(
+    slug="muse-recalculated-tote-booking-refund", own=False, cat="business", tier="reported",
+    tool="claude", ttype="work",
+    title="His agent redid a customer's booking math and started the $167 refund",
+    card="A customer cut a tote booking from 50 to 35; the agent recalculated $713 down to $546, started the $167 refund, and emailed the customer the update.",
+    desc="Danny J Badalamenti's Muse assistant recalculated a reduced tote booking from $713 to $546, started the $167 refund, and emailed the customer — the money math of running his rental business, handled end to end, as reported.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$167 refund started on a booking recalculated from $713 to $546, as reported by the collection",
+    difficulty="One prompt", replicability="Medium",
+    repl_why="Any booking change with arithmetic attached — fewer units, fewer days, a partial refund — is the same shape; the agent needs access to the booking and the customer's contact, and a human should confirm money-out steps.",
+    lede="Most money cases in this file are about the owner's own bills. This one is about a customer's money: a booking changed, and somebody had to redo the arithmetic, start the refund, and tell the customer — three small jobs that eat a small operator's afternoon.",
+    workflow=[
+        "The customer cut her tote booking from 50 totes to 35 — a change that invalidates the original total.",
+        "The agent recalculated the booking from $713 down to $546 on the reduced quantity.",
+        "It started the $167 refund for the difference.",
+        "It emailed the customer the updated figures, so the explanation arrived with the money, not after a chase.",
+    ],
+    result_body=[
+        "As reported by the collection, the refund was $167 — the exact difference between the $713 originally charged and the $546 the smaller booking costs — and the customer was emailed the update by the agent.",
+        "Filed for the shape, not the size: refunds and recalculations are where small businesses lose goodwill, because the math is easy and the follow-through is what gets postponed. The agent's value here is that the refund and the email happened together.",
+    ],
+    source_label="Case in the Use of Muse directory (Business, shared Dec 9, 2026; original post on Threads)",
+    source_url="https://www.useofmuse.com/use/muse-recalculated-a-tote-booking-and-started-a-167-refund/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1095,6 +1122,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The boundary sits at the other end of the line: this call worked with Tesla's service operation, and more than one human handled it along the way — but whether a company's phone staff will stay on the line with an AI caller varies by company. The same errand can die with the first person who hangs up.",
         prompt="Make a phone call for me. Call [Tesla service / company] about [the issue], and get [the outcome I need — e.g. the appointment booked]. Work through their phone menu and wait on hold as long as it takes. You may give them [my name, vehicle / account details]. Do not agree to [paid work / charges] — if they ask, take the details and tell them I'll confirm. Afterwards, send me a full transcript of the call and a one-line summary of what was agreed.",
+    ),
+    "muse-recalculated-tote-booking-refund": dict(
+        title="Recalculate the booking, start the refund, email the customer",
+        card="A customer cut her tote booking from 50 to 35. The agent redid the math — $713 down to $546 — started the $167 refund, and emailed her the update, as reported.",
+        byline="Use of Muse · useofmuse.com · Dec 9, 2026",
+        tool_name="Muse",
+        worth="The refund and the explanation travelled together: the customer got the updated figures from the agent in the same motion as the money. In small-business refunds, the email is usually the part that waits a week — here it was part of the task, not an afterthought.",
+        prompt="A customer changed their booking: [original booking details and total] is now [the change — e.g. 35 units instead of 50]. Recalculate the total at the same rates, start a refund for the difference, and email the customer the new figures with a one-line explanation. Show me the old total, the new total and the refund amount before you send anything.",
     ),
 })
 
