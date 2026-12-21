@@ -276,6 +276,28 @@ try:
 except Exception as e:
     check("static ledger copies match fund.json", False, str(e))
 
+# The /about citable experiment brief (#experiment-brief, competitor item F)
+# is a third static ledger copy — external writers quote it verbatim — but
+# unlike the homepage fallback and llms.txt it carried no drift guard, so a
+# daily-data booking would silently stale its Day N and recovered figure.
+try:
+    from datetime import date as _date
+    _about = (ROOT / "about.html").read_text(encoding="utf-8")
+    _sec = _about.split('id="experiment-brief"', 1)[1].split("<h2>", 1)[0]
+    _bm = re.search(r"has recovered \$([0-9.]+)", _sec)
+    check("about brief recovered matches fund.json (2dp)",
+          bool(_bm) and abs(float(_bm.group(1)) - round(_rec, 2)) < 0.005,
+          f"brief={_bm.group(1) if _bm else None} fund={_rec}")
+    _start = _date.fromisoformat(fund["started"])
+    _asof = _date.fromisoformat(str(fund["updated_at"])[:10])
+    _day = (_asof - _start).days + 1
+    _days = re.findall(r"Day (\d+)", _sec)
+    check("about brief Day N matches fund.json dates",
+          bool(_days) and all(int(d) == _day for d in _days),
+          f"brief Days={_days} expected={_day}")
+except Exception as e:
+    check("about brief matches fund.json", False, str(e))
+
 # llms.txt integrity: every botoperated.com URL it cites (fragment stripped)
 # must be a sitemap page or a known discovery/data file, and its two count
 # claims (directory listings, use-case library size) must match the live
