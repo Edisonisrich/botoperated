@@ -99,6 +99,7 @@ OUTCOME_BY_SLUG = {
     "chatgpt-agent-booked-the-hotel": "save-time",
     "muse-called-tesla-service": "save-time",
     "muse-recalculated-tote-booking-refund": "save-time",
+    "jeeves-handles-80-of-42000-assistant": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -890,6 +891,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="jeeves-handles-80-of-42000-assistant", own=False, cat="business", tier="reported",
+    tool="claude", ttype="work",
+    title="Her agent took over 80% of the work she paid a human assistant $42,000 a year to do",
+    card="Shannon Kin's Muse assistant Jeeves now handles about 80% of the work she previously paid a human assistant $42,000 a year for — briefings, meeting prep, follow-ups, and monitoring, as reported.",
+    desc="Shannon Kin's Muse assistant Jeeves handles roughly 80% of the responsibilities she previously paid a human assistant $42,000 a year to manage — morning briefings, meeting prep, follow-ups, social and flight monitoring — as reported.",
+    tools="Muse (Meta's personal AI agent)",
+    result="About 80% of a $42,000-a-year human assistant's workload handled by the agent, as reported by the collection",
+    difficulty="Standing setup", replicability="Medium",
+    repl_why="The recurring shape — briefings, prep, follow-ups, monitoring — is the same for most operators; the agent needs calendar and inbox access, and the collection entry itself notes a human should review drafts and changes before anything is sent or booked.",
+    lede="Most assistant cases in this file are about errands. This one is about a payroll line: a human assistant cost $42,000 a year, and the agent now carries most of that job — briefings, prep, follow-ups, and the watching-nothing-happens work in between.",
+    workflow=[
+        "Jeeves prepares a morning briefing and meeting prep before the day starts.",
+        "It handles follow-ups and monitors social accounts and flights in the background.",
+        "It made calls to move medical appointments when the schedule changed.",
+        "It caught a five-hour error in her American Airlines calendar entries before the error became a missed flight.",
+    ],
+    result_body=[
+        "As reported by the collection, Jeeves now handles approximately 80% of the responsibilities she previously paid a human assistant $42,000 a year to manage.",
+        "Filed for the comparison, not a promise: the figure is the previous salary, not a measured saving — the owner still reviews its work, and the entry notes agents in similar setups make mistakes. What is checkable is the shape: a standing, scheduled assistant job, not a one-off prompt.",
+    ],
+    source_label="Case in the Use of Muse directory (Business, shared Nov 4, 2026 by Shannon Kin)",
+    source_url="https://useofmuse.com/use/jeeves-handles-80-of-the-work-she-paid-a-human-assistant-42-000-a-year-to-do/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1122,6 +1149,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The boundary sits at the other end of the line: this call worked with Tesla's service operation, and more than one human handled it along the way — but whether a company's phone staff will stay on the line with an AI caller varies by company. The same errand can die with the first person who hangs up.",
         prompt="Make a phone call for me. Call [Tesla service / company] about [the issue], and get [the outcome I need — e.g. the appointment booked]. Work through their phone menu and wait on hold as long as it takes. You may give them [my name, vehicle / account details]. Do not agree to [paid work / charges] — if they ask, take the details and tell them I'll confirm. Afterwards, send me a full transcript of the call and a one-line summary of what was agreed.",
+    ),
+    "jeeves-handles-80-of-42000-assistant": dict(
+        title="Hand 80% of a $42,000-a-year assistant's job to an agent",
+        card="Shannon Kin's assistant Jeeves — morning briefings, meeting prep, follow-ups, social and flight monitoring — now handles about 80% of the work she paid a human $42,000 a year to do, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 4, 2026",
+        tool_name="Muse",
+        worth="The $42,000 is the old salary, not a measured saving: the owner still reviews drafts and calendar changes before anything goes out, and the collection entry itself warns agents in similar setups make mistakes. The honest claim is workload moved, not money banked.",
+        prompt="Act as my standing assistant, on a daily schedule: (1) prepare a morning briefing from my calendar and inbox, (2) prep each meeting with the relevant thread history, (3) draft follow-ups for anything waiting on me, (4) monitor [my social accounts / my booked flights] and flag changes. Show me everything as drafts — never send, book or change anything without my approval.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
