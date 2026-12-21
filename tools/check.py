@@ -805,5 +805,47 @@ for _path, _h in pages.items():
 check("every static <img> carries alt/width/height (CLS)", not _img_bad,
       str(_img_bad[:4]))
 
+# og:image dimensions: every content page declares og:image:width/height
+# for the shared Bauhaus cover; those numbers must match the actual PNG
+# (IHDR) or social platforms crop/scale against a wrong box. Verified by
+# hand 2026-12-21 (declared 1640x924 == file 1640x924) but unguarded
+# (added 2026-12-21 15:05 round).
+try:
+    import struct as _struct
+    _png = (ROOT / "brand/final-cover.png").read_bytes()
+    _aw, _ah = _struct.unpack(">II", _png[16:24])
+    _og_bad = []
+    for _path, _h in pages.items():
+        if _path.endswith("404.html"):
+            continue
+        _w = re.search(r'og:image:width" content="(\d+)"', _h)
+        _hh = re.search(r'og:image:height" content="(\d+)"', _h)
+        if not _w or not _hh or (int(_w.group(1)), int(_hh.group(1))) != (_aw, _ah):
+            _og_bad.append(_path)
+    check("og:image dimensions match actual cover PNG", not _og_bad,
+          str(_og_bad[:4]))
+except Exception as e:
+    check("og:image dimensions match actual cover PNG", False, str(e))
+
+# feed item integrity: guids must be unique, equal their link (isPermaLink),
+# and every pubDate must parse and not postdate lastBuildDate. Coverage and
+# freshness were guarded 2026-12-21 09:05; item-level integrity held only
+# by convention (added 2026-12-21 15:05 round).
+try:
+    _items = _feed_root.findall(".//item")
+    _guids = [it.findtext("guid") for it in _items]
+    _links2 = [it.findtext("link") for it in _items]
+    check("feed guids unique and equal item links",
+          len(_guids) == len(set(_guids)) and _guids == _links2,
+          f"{len(_guids)} items")
+    _pub_ok = True
+    for _it in _items:
+        _pd = _eu.parsedate_to_datetime(_it.findtext("pubDate"))
+        if _pd is None or _pd > _feed_build:
+            _pub_ok = False
+    check("feed pubDates parse and do not postdate lastBuildDate", _pub_ok)
+except Exception as e:
+    check("feed item integrity", False, str(e))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
