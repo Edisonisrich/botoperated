@@ -101,6 +101,7 @@ OUTCOME_BY_SLUG = {
     "muse-recalculated-tote-booking-refund": "save-time",
     "jeeves-handles-80-of-42000-assistant": "save-money",
     "muse-flagged-25000-trip-email": "make-money",
+    "muse-recovered-517-cancelled-subscription": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -944,6 +945,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-recovered-517-cancelled-subscription", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent recovered $517.82 from a subscription he had already cancelled",
+    card="Donnie Small cancelled his Albert Genius subscription in writing on March 22, 2025, but was charged $39.99 a month anyway — $517.82 in total; his agent spotted the charges, helped file a CFPB complaint, and tracked every refund until the full amount was back, as reported.",
+    desc="Donnie Small's Muse agent recovered $517.82 charged after he cancelled Albert Genius in writing; it spotted the charges, helped file a CFPB complaint, and tracked the refunds.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$517.82 recovered in full after a cancelled subscription kept charging $39.99 a month, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Any bank feed can hide post-cancellation charges; the agent needs bank-feed access and the cancellation record, and the owner reviews the complaint before it is filed.",
+    lede="Cancelling in writing is supposed to end the charges. Donnie Small cancelled Albert Genius on March 22, 2025 — and $39.99 kept leaving his account every month, $517.82 in total, until his agent went looking for exactly that pattern.",
+    workflow=[
+        "The owner had cancelled the subscription in writing on March 22, 2025; the $39.99 monthly charges continued anyway.",
+        "Asked to check the bank feed for charges from already-cancelled subscriptions, the agent spotted the Albert Genius charges and totalled them at $517.82.",
+        "It helped him file a CFPB complaint — reviewed by the owner before filing.",
+        "It tracked every refund as it posted, until the full $517.82 was back.",
+    ],
+    result_body=[
+        "As reported by the collection, the full $517.82 was recovered — not a partial credit, and the figure is the total of the post-cancellation charges themselves, so it is checkable against the bank feed line by line.",
+        "Filed for the shape: post-cancellation charging is invisible until someone audits for it specifically. A standing bank-feed check for dead subscriptions is a one-prompt audit most households have never run.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Nov 15, 2026 by Donnie Small)",
+    source_url="https://www.useofmuse.com/use/muse-helped-recover-517-82-from-a-cancelled-subscription/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1192,6 +1219,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The $25,000 is the trip's budget, not the agency's take — but the booking only exists because the email was found. An unread-inbox sweep is the cheapest revenue audit a one-person business can run: the leads are already paid for, they are just ageing.",
         prompt="Check my Outlook inbox for unread emails about client trips or bookings I may have missed, especially high-value ones. For each one, tell me who sent it, how long it has been waiting, and what it needs from me — then draft a reply I can review before anything is sent.",
+    ),
+    "muse-recovered-517-cancelled-subscription": dict(
+        title="Recover $517.82 from a subscription you already cancelled",
+        card="He cancelled Albert Genius in writing in March 2025; $39.99 a month kept coming out anyway. His agent found the charges, helped file a CFPB complaint, and tracked refunds until all $517.82 was back, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 15, 2026",
+        tool_name="Muse",
+        worth="The total is the audit trail: $517.82 is not a round estimate but the sum of the charges that posted after a written cancellation — which is also why the complaint had something concrete to point at. A cancellation confirmation is evidence; keep it where an agent can find it.",
+        prompt="Check my bank feed for charges from subscriptions I already cancelled. I cancelled [service] in writing on [date] — flag any charge from them after that date, total what they took, draft a complaint I can review, and track each refund as it posts until the full amount is back.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
