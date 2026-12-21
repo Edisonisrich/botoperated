@@ -847,5 +847,20 @@ try:
 except Exception as e:
     check("feed item integrity", False, str(e))
 
+# use-cases index search: the DIRECTORY-PLAN P1 structure requires a
+# client-side search on /use-cases/ alongside the Tool/Job/Outcome filter
+# rows (added 2026-12-21 15:35 round). Guard the input, its wiring in the
+# filter script, and the CSS so a generator rebuild can't drop it silently.
+_uc_index = pages.get("/use-cases/index.html", "")
+check("use-cases index has a labelled search input (P1)",
+      '<label class="filter-label" for="case-search">Search</label>' in _uc_index
+      and '<input type="search" id="case-search" class="case-search"' in _uc_index)
+check("use-cases search filters rows by text in the filter script (P1)",
+      'document.getElementById("case-search")' in _uc_index
+      and "row.textContent.toLowerCase().indexOf(state.query)" in _uc_index
+      and 'search.addEventListener("input"' in _uc_index)
+check("style.css case-search rules (P1)",
+      ".case-search{" in (ROOT / "assets/style.css").read_text(encoding="utf-8"))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)

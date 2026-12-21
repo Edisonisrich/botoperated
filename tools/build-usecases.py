@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "use-cases"
-CSS_V = "20261220a"
+CSS_V = "20261221a"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
 OUTBOUND_V = "20261220a"
@@ -1521,6 +1521,10 @@ def index_page():
     <nav class="cat-nav">
       {' '.join(nav)}
     </nav>
+    <div class="search-bar">
+      <label class="filter-label" for="case-search">Search</label>
+      <input type="search" id="case-search" class="case-search" placeholder="Search titles, summaries and sources — e.g. Tesla, $2,400, sponsorship" autocomplete="off">
+    </div>
     <div class="filter-bar" role="group" aria-label="Filter cases by tool">
       <span class="filter-label">Tool</span> {tool_chips_html}
     </div>
@@ -1551,15 +1555,17 @@ def index_page():
 {FOOTER}
 <script>
 (function () {{
-  var state = {{ tool: "all", ttype: "all", outcome: "all" }};
+  var state = {{ tool: "all", ttype: "all", outcome: "all", query: "" }};
   var rows = Array.prototype.slice.call(document.querySelectorAll(".case-row"));
   var count = document.querySelector(".filter-count");
+  var search = document.getElementById("case-search");
   function apply() {{
     var shown = 0;
     rows.forEach(function (row) {{
       var ok = (state.tool === "all" || row.getAttribute("data-tool") === state.tool) &&
                (state.ttype === "all" || row.getAttribute("data-ttype") === state.ttype) &&
-               (state.outcome === "all" || row.getAttribute("data-outcome") === state.outcome);
+               (state.outcome === "all" || row.getAttribute("data-outcome") === state.outcome) &&
+               (state.query === "" || row.textContent.toLowerCase().indexOf(state.query) !== -1);
       row.style.display = ok ? "" : "none";
       if (ok) {{ shown += 1; }}
     }});
@@ -1568,10 +1574,18 @@ def index_page():
       topic.style.display = any ? "" : "none";
     }});
     if (count) {{
-      count.textContent = (state.tool === "all" && state.ttype === "all" && state.outcome === "all")
+      count.textContent = (state.tool === "all" && state.ttype === "all" && state.outcome === "all" && state.query === "")
         ? "Showing all " + rows.length + " cases."
-        : "Showing " + shown + " of " + rows.length + " cases.";
+        : (shown === 0
+          ? "No cases match — clear the search or a filter to see more."
+          : "Showing " + shown + " of " + rows.length + " cases.");
     }}
+  }}
+  if (search) {{
+    search.addEventListener("input", function () {{
+      state.query = search.value.trim().toLowerCase();
+      apply();
+    }});
   }}
   document.querySelectorAll(".chip").forEach(function (chip) {{
     chip.addEventListener("click", function () {{
