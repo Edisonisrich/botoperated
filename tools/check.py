@@ -561,8 +561,31 @@ try:
           f"numberOfItems={_il.get('numberOfItems')} elements={len(_il.get('itemListElement', []))}")
     check("directory ItemList includes CRS Estimator",
           any(e.get("name") == "CRS Estimator" for e in _il.get("itemListElement", [])))
+    # structured data must describe visible content (Google guideline):
+    # every ItemList URL must be unique and must appear as a real link on
+    # the page — same scheme/host/path; the visible fleet hrefs may add
+    # UTM query parameters the ItemList omits (added 2026-12-21 14:05
+    # round, after a live audit found all 32 listing URLs alive)
+    from urllib.parse import urlsplit as _us
+    _il_urls = [e.get("url", "") for e in _il.get("itemListElement", [])]
+    _vis_keys = {(_us(u).scheme, _us(u).netloc, _us(u).path)
+                 for u in re.findall(r'href="([^"]+)"', _dir)}
+    check("directory ItemList URLs unique + visible on page",
+          len(_il_urls) == len(set(_il_urls))
+          and all((_us(u).scheme, _us(u).netloc, _us(u).path) in _vis_keys
+                  for u in _il_urls),
+          f"urls={len(_il_urls)} unique={len(set(_il_urls))}")
 except Exception as e:
     check("directory ItemList count matches elements", False, str(e))
+
+# external links: every off-site href on every page must be https:// —
+# no insecure http:// destinations anywhere (verified clean site-wide by
+# hand 2026-12-21; the sitemap-namespace http:// in check.py itself is
+# not a page href)
+check("all external hrefs are https", all(
+    not u.startswith("http://")
+    for h in pages.values()
+    for u in re.findall(r'href="([^"]+)"', h)))
 
 
 # conversion queue item (vi): newsletter subscribe form on home + journal,
