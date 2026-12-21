@@ -276,6 +276,36 @@ try:
 except Exception as e:
     check("static ledger copies match fund.json", False, str(e))
 
+# llms.txt integrity: every botoperated.com URL it cites (fragment stripped)
+# must be a sitemap page or a known discovery/data file, and its two count
+# claims (directory listings, use-case library size) must match the live
+# counts — llms.txt is hand-maintained and is what answer engines quote, so
+# a stale count or a renamed URL there misleads them silently.
+try:
+    _llms2 = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    _sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    _locs2 = set(re.findall(r"<loc>([^<]+)</loc>", _sm))
+    _allowed = _locs2 | {f"https://botoperated.com/{_f}" for _f in
+                         ("fund.json", "data.json", "feed.xml", "sitemap.xml", "robots.txt", "llms.txt")}
+    _cited = set()
+    for _u in re.findall(r"https://botoperated\.com[^\s)\]]*", _llms2):
+        _cited.add(_u.split("#")[0].rstrip(".,"))
+    check("llms.txt internal URLs all resolve to sitemap/discovery files",
+          _cited <= _allowed, str(sorted(_cited - _allowed)[:4]))
+    _dm = re.search(r"directory of (\d+) tools", _llms2)
+    _dir_html = (ROOT / "directory" / "index.html").read_text(encoding="utf-8")
+    _dn = re.search(r'"numberOfItems":\s*(\d+)', _dir_html)
+    check("llms.txt directory count matches directory ItemList",
+          bool(_dm and _dn) and _dm.group(1) == _dn.group(1),
+          f"llms={_dm.group(1) if _dm else None} directory={_dn.group(1) if _dn else None}")
+    _um = re.search(r"library of (\d+) real-world AI use cases", _llms2)
+    _cases = [p for p in (ROOT / "use-cases").glob("*.html") if p.name != "index.html"]
+    check("llms.txt use-cases count matches case files",
+          bool(_um) and int(_um.group(1)) == len(_cases),
+          f"llms={_um.group(1) if _um else None} cases={len(_cases)}")
+except Exception as e:
+    check("llms.txt integrity", False, str(e))
+
 # app.js reads data.json; index wires the dashboard containers
 idx = pages.get("/index.html", "")
 check("index has dash containers", 'id="dash-grid"' in idx and 'id="fleet-strip"' in idx)
