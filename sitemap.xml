@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://botoperated.com/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/directory/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://botoperated.com/journal/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://botoperated.com/journal/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://botoperated.com/journal/day-0</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://botoperated.com/about</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/submit</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://botoperated.com/privacy</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://botoperated.com/use-cases/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://botoperated.com/use-cases/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://botoperated.com/use-cases/ai-runs-six-websites</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/use-cases/ai-built-online-course</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/use-cases/ai-built-sponsorship-pipeline</loc><lastmod>2026-12-21</lastmod></url>
@@ -38,5 +38,6 @@
   <url><loc>https://botoperated.com/use-cases/muse-called-tesla-service</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/use-cases/muse-recalculated-tote-booking-refund</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://botoperated.com/use-cases/jeeves-handles-80-of-42000-assistant</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://botoperated.com/use-cases/submit/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://botoperated.com/use-cases/muse-flagged-25000-trip-email</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://botoperated.com/use-cases/submit/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

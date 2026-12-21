@@ -100,6 +100,7 @@ OUTCOME_BY_SLUG = {
     "muse-called-tesla-service": "save-time",
     "muse-recalculated-tote-booking-refund": "save-time",
     "jeeves-handles-80-of-42000-assistant": "save-money",
+    "muse-flagged-25000-trip-email": "make-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -917,6 +918,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-flagged-25000-trip-email", own=False, cat="business", tier="reported",
+    tool="claude", ttype="work",
+    title="Her agent found the $25,000 booking email that sat unread for a month",
+    card="Tyesha, a travel agency owner, missed an Outlook email about a 15-person family trip to Nickelodeon Punta Cana with a $25,000 budget for almost a month; her agent surfaced it, helped her reply, and the family booked, as reported.",
+    desc="Tyesha Renee's Muse agent surfaced an Outlook email about a 15-person family trip with a $25,000 budget, unread for almost a month; it helped her reply and the family booked.",
+    tools="Muse (Meta's personal AI agent)",
+    result="A $25,000-budget, 15-person family-trip booking rescued from an email unread for almost a month, as reported by the collection",
+    difficulty="One prompt", replicability="Medium",
+    repl_why="Any inbox where client enquiries can age unanswered has the same shape; the agent needs read access to the inbox, and the owner reviews the draft reply before anything is sent.",
+    lede="The most expensive email in a small agency is not the angry one — it is the booking enquiry nobody opened. This one sat unread in Outlook for almost a month: 15 people, one family trip, a $25,000 budget.",
+    workflow=[
+        "The enquiry email about the 15-person family trip to Nickelodeon Punta Cana sat unread in Outlook for almost a month.",
+        "Asked to sweep the inbox, the agent surfaced that email and brought it to the owner's attention.",
+        "It helped her work out how to respond to a client who had waited nearly a month.",
+        "She reviewed and sent the reply — and the family booked.",
+    ],
+    result_body=[
+        "As reported by the collection, the trip carried a $25,000 budget and the family booked after the reply went out — revenue that was one ignored inbox away from going to another agency.",
+        "Filed for the shape: the agent did not sell anything. It found the money that was already in the building, in the one place a busy owner stops looking — last month's unread mail. The $25,000 is the trip's budget, not the agency's commission; the checkable point is that the booking happened at all.",
+    ],
+    source_label="Case in the Use of Muse directory (Business, shared Nov 20, 2026 by Tyesha Renee; original post on Facebook)",
+    source_url="https://www.useofmuse.com/use/muse-flagged-a-25-000-family-trip-email-that-sat-unread-for-a-month/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1157,6 +1184,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The $42,000 is the old salary, not a measured saving: the owner still reviews drafts and calendar changes before anything goes out, and the collection entry itself warns agents in similar setups make mistakes. The honest claim is workload moved, not money banked.",
         prompt="Act as my standing assistant, on a daily schedule: (1) prepare a morning briefing from my calendar and inbox, (2) prep each meeting with the relevant thread history, (3) draft follow-ups for anything waiting on me, (4) monitor [my social accounts / my booked flights] and flag changes. Show me everything as drafts — never send, book or change anything without my approval.",
+    ),
+    "muse-flagged-25000-trip-email": dict(
+        title="Find the $25,000 booking email buried in the inbox",
+        card="An enquiry for a 15-person family trip — $25,000 budget — sat unread in a travel agent's Outlook for almost a month. Her agent surfaced it, helped her reply, and the family booked, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 20, 2026",
+        tool_name="Muse",
+        worth="The $25,000 is the trip's budget, not the agency's take — but the booking only exists because the email was found. An unread-inbox sweep is the cheapest revenue audit a one-person business can run: the leads are already paid for, they are just ageing.",
+        prompt="Check my Outlook inbox for unread emails about client trips or bookings I may have missed, especially high-value ones. For each one, tell me who sent it, how long it has been waiting, and what it needs from me — then draft a reply I can review before anything is sent.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
