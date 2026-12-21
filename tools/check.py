@@ -126,6 +126,19 @@ for path, h in pages.items():
         skip_pages.append(path)
 check("no heading level skips", not skip_pages, str(skip_pages[:6]))
 
+# duplicate ids: ids_by_page above is a set, so it cannot see repeats —
+# a duplicated id silently breaks fragment anchors, the skip link and
+# every getElementById the site's JS relies on (dash containers,
+# rev-total, main-content). Verified clean site-wide by hand on
+# 2026-12-21; guard it so a template copy-paste cannot reintroduce one.
+dup_id_pages = []
+for path, h in pages.items():
+    _ids = re.findall(r'id="([^"]+)"', h)
+    _dups = sorted({i for i in _ids if _ids.count(i) > 1})
+    if _dups:
+        dup_id_pages.append((path, _dups))
+check("no duplicate ids on any page", not dup_id_pages, str(dup_id_pages[:6]))
+
 # structured data: every JSON-LD block must parse — a single stray
 # comma silently voids the whole block for search engines, and the
 # ItemList counts are hand-synced in two places (directory listings,
