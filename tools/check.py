@@ -561,6 +561,33 @@ check("sitemap entries all resolve", all(
     resolve(u[len("https://botoperated.com"):]).exists() for u in _locs),
     "")
 
+# feed completeness + freshness: /feed.xml must carry one item per
+# use-case page plus the journal entries, and its lastBuildDate must not
+# be older than the newest sitemap lastmod (the feed is hand-maintained;
+# its lastBuildDate silently stayed at 2026-12-20 through the 2026-12-21
+# rebuild rounds until the 2026-12-21 09:05 round added this guard)
+try:
+    _feed_root = _ET.parse(ROOT / "feed.xml").getroot()
+    _feed_links = [e.text for e in _feed_root.findall(".//item/link")]
+    check("feed.xml parses", True)
+except Exception as e:
+    _feed_links = []
+    check("feed.xml parses", False, str(e))
+_feed_want = {u for u in _want
+              if "/use-cases/" in u and not u.endswith("/use-cases/")
+              and not u.endswith("/submit/")
+              or u.endswith("/journal/day-0")}
+check("feed lists every use case + journal entries",
+      _feed_want <= set(_feed_links),
+      f"missing {sorted(_feed_want - set(_feed_links))[:4]}")
+import email.utils as _eu
+_feed_build = _eu.parsedate_to_datetime(
+    _feed_root.findtext("./channel/lastBuildDate"))
+_sm_lastmods = [e.text for e in _sm_root.findall(".//sm:lastmod", _ns) if e.text]
+check("feed lastBuildDate not older than newest sitemap lastmod",
+      _feed_build.date().isoformat() >= max(_sm_lastmods),
+      f"feed {_feed_build.date()} vs sitemap {max(_sm_lastmods)}")
+
 # main landmark: every content page wraps its body content in exactly one
 # <main> between </header> and the site footer (added 2026-12-20 19:05 round;
 # before that no page had a main landmark at all)
