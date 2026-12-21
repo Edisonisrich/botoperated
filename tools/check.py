@@ -742,5 +742,32 @@ check("style.css link-button rules (button styled as footer link)", all(
     s in (ROOT / "assets/style.css").read_text(encoding="utf-8")
     for s in (".link-button{background:none", "footer.site .link-button:hover{")))
 
+# head basics: every page (404 included) declares its language, charset,
+# viewport, favicon and theme colour. These held site-wide by convention
+# only — the per-page checks above cover title/meta/canonical/OG but never
+# these five, so a new page built from a partial template could silently
+# ship without them (added 2026-12-21 12:05 round).
+check("every page declares lang/charset/viewport/favicon/theme-color", all(
+    re.search(r'<html[^>]*\blang="en"', h)
+    and re.search(r'<meta[^>]*charset="utf-8"', h, re.I)
+    and 'name="viewport"' in h
+    and 'rel="icon"' in h and "favicon" in h
+    and 'name="theme-color"' in h
+    for h in pages.values()))
+
+# static images: every hand-written <img> carries alt, width and height so
+# the browser can reserve its box before it loads (audit item ii — CLS).
+# The JS-rendered fleet card art is guarded separately above; the static
+# imgs (homepage watch section) were verified compliant by hand on
+# 2026-12-21 but had no guard (added 2026-12-21 12:05 round). An empty
+# alt="" is allowed: it marks a decorative image for assistive tech.
+_img_bad = []
+for _path, _h in pages.items():
+    for _tag in re.findall(r"<img\b[^>]*>", _h):
+        if not all(a in _tag for a in ('alt="', 'width="', 'height="')):
+            _img_bad.append((_path, _tag[:80]))
+check("every static <img> carries alt/width/height (CLS)", not _img_bad,
+      str(_img_bad[:4]))
+
 print(f"\n{OK} passed, {len(FAIL)} failed")
 sys.exit(1 if FAIL else 0)
