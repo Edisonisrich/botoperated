@@ -114,6 +114,60 @@ for path, h in pages.items():
                 broken.append((path, href, "missing target fragment"))
 check("no broken internal links", not broken, str(broken[:6]))
 
+# heading hierarchy: levels may repeat or drop freely but never skip
+# upward (h1 -> h3 leaves screen readers and outline tools guessing);
+# the per-page "one h1" check above does not catch skips (added
+# 2026-12-21 after a manual site-wide audit found the rule held only
+# by convention, with no guard)
+skip_pages = []
+for path, h in pages.items():
+    levels = [int(x) for x in re.findall(r"<h([1-6])[ >]", h)]
+    if any(b > a + 1 for a, b in zip(levels, levels[1:])):
+        skip_pages.append(path)
+check("no heading level skips", not skip_pages, str(skip_pages[:6]))
+
+# structured data: every JSON-LD block must parse — a single stray
+# comma silently voids the whole block for search engines, and the
+# ItemList counts are hand-synced in two places (directory listings,
+# use-case cases), so verify declared counts against the elements
+import json as _json_ld
+ld_bad, ld_count_bad = [], []
+for path, h in pages.items():
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        try:
+            parsed = _json_ld.loads(block)
+        except Exception as e:
+            ld_bad.append((path, str(e)[:60]))
+            continue
+        for item in (parsed if isinstance(parsed, list) else [parsed]):
+            if isinstance(item, dict) and item.get("@type") == "ItemList":
+                if item.get("numberOfItems") != len(item.get("itemListElement") or []):
+                    ld_count_bad.append(path)
+check("all JSON-LD blocks parse", not ld_bad, str(ld_bad[:4]))
+check("ItemList counts match elements", not ld_count_bad, str(ld_count_bad[:4]))
+
+# sitemap completeness: every deployable page except the 404 page must
+# be listed, and every listed URL must map back to a real page (a page
+# missing from the sitemap is a page search engines may never find;
+# a phantom entry wastes crawl budget and signals sloppiness)
+try:
+    _sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    _locs = set(re.findall(r"<loc>(https://botoperated\.com[^<]*)</loc>", _sm))
+    _want = set()
+    for path in pages:
+        if path == "/404.html":
+            continue
+        if path.endswith("/index.html"):
+            _want.add("https://botoperated.com" + path[: -len("index.html")])
+        else:
+            _want.add("https://botoperated.com" + path[: -len(".html")])
+    check("sitemap lists every page", _want <= _locs,
+          f"missing: {sorted(_want - _locs)[:4]}")
+    check("sitemap has no phantom entries", _locs <= _want,
+          f"phantom: {sorted(_locs - _want)[:4]}")
+except Exception as e:
+    check("sitemap completeness", False, str(e))
+
 # data.json contract
 try:
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
