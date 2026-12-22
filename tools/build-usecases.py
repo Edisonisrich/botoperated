@@ -102,6 +102,7 @@ OUTCOME_BY_SLUG = {
     "jeeves-handles-80-of-42000-assistant": "save-money",
     "muse-flagged-25000-trip-email": "make-money",
     "muse-recovered-517-cancelled-subscription": "save-money",
+    "muse-compared-car-insurance-saved-1530": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -971,6 +972,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-compared-car-insurance-saved-1530", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent compared car insurance at five insurers and saved $1,530 a year",
+    card="The MBI Deep Dives author gave his agent his car insurance details; it filled in the forms at five insurers and showed the quotes, saving $1,530 a year by switching carriers with the same coverage, as reported.",
+    desc="An agent filled in car insurance forms at five insurers and found the same coverage for $1,530 less a year; it now repeats the search every five months, ahead of each renewal.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$1,530 a year saved by switching carriers with the same coverage, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with a current policy can hand over its details; the agent needs the policy and vehicle details, and the owner reviews the quotes and coverage before any switch.",
+    lede="Car insurance renews on autopilot, and the price creeps with it. The MBI Deep Dives author handed his policy details to his agent instead — and got five competing quotes for the same coverage, the cheapest $1,530 a year less.",
+    workflow=[
+        "The owner gave the agent his current car insurance details.",
+        "The agent filled in the forms at five insurers and collected quotes for the same coverage.",
+        "It showed the quotes side by side; switching carriers saved $1,530 a year with the coverage unchanged.",
+        "The agent now repeats the search every five months, ahead of each renewal.",
+    ],
+    result_body=[
+        "As reported by the collection, the saving is $1,530 a year — an annual figure on a recurring bill, not a one-off refund, and it rests on the coverage staying the same, which the owner reviewed before switching.",
+        "Filed for the shape: the five-month repeat is the point. A one-time comparison decays at the next renewal; a scheduled re-check turns the saving into a standing habit the owner never has to remember.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Nov 13, 2026 by MBI Deep Dives)",
+    source_url="https://www.useofmuse.com/use/car-insurance-compared-at-five-insurers-saving-1-530-a-year/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1227,6 +1254,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The total is the audit trail: $517.82 is not a round estimate but the sum of the charges that posted after a written cancellation — which is also why the complaint had something concrete to point at. A cancellation confirmation is evidence; keep it where an agent can find it.",
         prompt="Check my bank feed for charges from subscriptions I already cancelled. I cancelled [service] in writing on [date] — flag any charge from them after that date, total what they took, draft a complaint I can review, and track each refund as it posts until the full amount is back.",
+    ),
+    "muse-compared-car-insurance-saved-1530": dict(
+        title="Compare five insurers, save $1,530 a year",
+        card="He gave his agent his car insurance details; it filled in the forms at five insurers, showed the quotes, and switching carriers with the same coverage saved $1,530 a year, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 13, 2026",
+        tool_name="Muse",
+        worth="The saving only counts because the coverage stayed the same — a cheaper quote for thinner cover is not a saving, it is a downgrade. The checkable part of this case is the like-for-like comparison, and the five-month repeat keeps it honest at every renewal.",
+        prompt="Compare my car insurance with other insurers using my current policy details, and show me quotes for the same coverage at a lower price. Do not switch anything yet — show me each quote next to my current coverage so I can confirm it matches before I approve a switch. Then repeat this search every five months, ahead of each renewal.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
