@@ -103,6 +103,7 @@ OUTCOME_BY_SLUG = {
     "muse-flagged-25000-trip-email": "make-money",
     "muse-recovered-517-cancelled-subscription": "save-money",
     "muse-compared-car-insurance-saved-1530": "save-money",
+    "muse-switched-auto-insurance-saved-3500": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -998,6 +999,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-switched-auto-insurance-saved-3500", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent switched his auto insurance and saved $3,500 a year",
+    card="Joseph Devoy uploaded his car insurance policy; his agent found identical coverage about $3,500 a year cheaper, bought the new policy and cancelled the old one in about five minutes, as reported.",
+    desc="An agent reviewed an uploaded car insurance policy, found identical coverage about $3,500 a year cheaper, and completed the switch — new policy bought, old one cancelled — in about five minutes.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$3,500 a year saved on identical coverage, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can upload a current policy; the agent needs that document, and the owner should review and approve the new policy before anything is bought or cancelled.",
+    lede="Most insurance switches die in the comparison tabs. Joseph Devoy uploaded his policy instead — his agent found the same coverage about $3,500 a year cheaper and finished the switch, new policy bought and old one cancelled, in about five minutes.",
+    workflow=[
+        "The owner uploaded his current car insurance policy.",
+        "The agent found identical coverage about $3,500 a year cheaper; neither insurer is named in the source entry.",
+        "The owner reviewed and approved the new policy before purchase — the checkpoint the source page itself names.",
+        "The agent bought the new policy and cancelled the old one, completing the switch in about five minutes.",
+    ],
+    result_body=[
+        "As reported by the collection, the saving is about $3,500 a year on identical coverage — the largest single insurance figure in this directory so far, and an annual saving on a recurring bill rather than a one-off refund.",
+        "Filed for the shape: this switch went all the way through — bought and cancelled, not just quoted. That is also why the approval checkpoint matters: an agent that can complete a purchase needs the owner's sign-off before it does.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 10, 2026 by Joseph Devoy)",
+    source_url="https://www.useofmuse.com/use/switched-auto-insurance-saving-3-500-a-year/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1254,6 +1281,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The total is the audit trail: $517.82 is not a round estimate but the sum of the charges that posted after a written cancellation — which is also why the complaint had something concrete to point at. A cancellation confirmation is evidence; keep it where an agent can find it.",
         prompt="Check my bank feed for charges from subscriptions I already cancelled. I cancelled [service] in writing on [date] — flag any charge from them after that date, total what they took, draft a complaint I can review, and track each refund as it posts until the full amount is back.",
+    ),
+    "muse-switched-auto-insurance-saved-3500": dict(
+        title="Switch auto insurance, save $3,500 a year",
+        card="He uploaded his car insurance policy; his agent found identical coverage about $3,500 a year cheaper, bought the new policy and cancelled the old one in about five minutes, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 10, 2026",
+        tool_name="Muse",
+        worth="The figure is 'about $3,500' and neither insurer is named in the source entry — this file keeps both hedges. What is checkable is the shape: identical coverage, a completed switch, and an approval checkpoint before the purchase, which the source page states outright.",
+        prompt="Review my uploaded car insurance policy, find identical coverage cheaper, and show me the comparison first. Buy the new policy and cancel the old one only after I approve the new policy and its price.",
     ),
     "muse-compared-car-insurance-saved-1530": dict(
         title="Compare five insurers, save $1,530 a year",
