@@ -105,6 +105,7 @@ OUTCOME_BY_SLUG = {
     "muse-compared-car-insurance-saved-1530": "save-money",
     "muse-switched-auto-insurance-saved-3500": "save-money",
     "muse-found-forgotten-subscriptions-100-month": "save-money",
+    "muse-claimed-800-unclaimed-property": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1053,6 +1054,33 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+
+CASES.append(dict(
+    slug="muse-claimed-800-unclaimed-property", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent found over $800 in unclaimed property across the states he had lived in",
+    card="His agent searched every state he had lived in for unclaimed property in his name and filled out the claim forms in about ten minutes, finding over $800 — the source does not say whether the claims were paid out, as reported.",
+    desc="An agent searched the unclaimed-property records of every state the owner had lived in, found over $800 in his name, and filled out the claim forms in about ten minutes; payout is not confirmed in the source.",
+    tools="Muse (Meta's personal AI agent)",
+    result="Over $800 in unclaimed property found and claim forms filled out, as reported by the collection (payout not confirmed)",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can list the states they have lived in; the agent needs that list and the owner's personal details for the claims, and the owner reviews each form before it is submitted.",
+    lede="Unclaimed property sits in state databases under names nobody checks. His agent searched every state he had lived in, found over $800 in his name, and filled out the claim forms in about ten minutes.",
+    workflow=[
+        "The owner gave the agent the list of states he had lived in and the personal details the claims need.",
+        "The agent searched each state's unclaimed-property records for his name.",
+        "The owner reviewed the property found and the claim forms the agent prepared — the checkpoint the source page itself names.",
+        "The agent filled out the claim forms, covering over $800 in found property, in about ten minutes.",
+    ],
+    result_body=[
+        "As reported by the collection, the figure is over $800 found, with the claim forms filled out. The source entry does not say whether the claims were paid out, so this file counts the outcome as claims filed, not money received — finding property is not a guarantee of payout.",
+        "Filed for the shape: the search only works because it is exhaustive. Checking one current state misses every earlier address; an agent that works through the full list of states lived in turns a chore nobody finishes into a ten-minute sweep.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 10, 2026 by @WaitWhat)",
+    source_url="https://www.useofmuse.com/use/claimed-800-in-unclaimed-property-across-states/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1333,6 +1361,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The hiding places are the lesson: some of the charges were sign-ups his kids made on their iPads. A subscription audit that only looks at what the account holder remembers signing up for will miss exactly this class — the audit has to cover the family's devices, and the owner confirms each cancellation before it happens.",
         prompt="Find subscriptions I have forgotten about, including ones my family may have signed up for on their devices, and show me the full list with what each one costs per month and per year. Do not cancel anything yet — I will confirm each one, and then you can help me cancel the ones I approve.",
+    ),
+    "muse-claimed-800-unclaimed-property": dict(
+        title="Claim $800+ in unclaimed property across states",
+        card="His agent searched every state he had lived in for unclaimed property and filled out the claim forms in about ten minutes, finding over $800 — claims filed, payout not confirmed in the source, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 10, 2026",
+        tool_name="Muse",
+        worth="The honest line in this case is the one about payout: the source says the forms were filled out and over $800 was found, and does not say the money arrived. A claim filed is paperwork done, not cash in hand — this file keeps that distinction on the record, and the review-each-form checkpoint is what keeps personal details from going out unchecked.",
+        prompt="Search every state I have lived in for unclaimed property in my name: [list of states]. Show me everything you find, with the amount and the holding state, and prepare the claim forms — but show me each form before you submit anything, and do not treat a filed claim as money received.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
