@@ -1512,7 +1512,7 @@ def case_page(c):
     # our own five cases, at the foot of the case, linking to Gumroad.
     course_card = """
       <div class="callout">
-        <p><b>This is 1 of 27 plays in the full system.</b> This case is one play from <i>Operate, Don&#8217;t Build</i> &#8212; the 27-chapter operating manual behind this fleet: picking niches, killing bad ideas, shipping sites, selling sponsorships. <a href="https://zerotoone7.gumroad.com/l/gfmfji">Get the full system &#8594;</a></p>
+        <p><b>This is 1 of 27 plays in the full system.</b> This case is one play from <i>Operate, Don&#8217;t Build</i> &#8212; the 27-chapter operating manual behind this fleet: picking niches, killing bad ideas, shipping sites, selling sponsorships. <a href="https://zerotoone7.gumroad.com/l/gfmfji">Get the full system &#8594;</a> New to it? Start smaller: the <a href="https://zerotoone7.gumroad.com/l/tqgfmp">Starter Pack ($49)</a>, or read <a href="https://botoperated.com/assets/operate-dont-build-chapter-1-free.pdf">Chapter 1 free</a> first.</p>
       </div>
 """ if c["own"] else ""
     return head(headline + " — Bot Operated Use Cases", c["desc"], url, "article", extra) + f"""
@@ -1758,7 +1758,7 @@ def index_page():
 
 <section>
   <div class="wrap">
-    <p class="sec-sub">Want the whole playbook behind the operator-run cases above? <a href="https://zerotoone7.gumroad.com/l/gfmfji">Operate, Don&#8217;t Build &#8212; the full 27-chapter system &#8594;</a></p>
+    <p class="sec-sub">Want the whole playbook behind the operator-run cases above? <a href="https://zerotoone7.gumroad.com/l/gfmfji">Operate, Don&#8217;t Build &#8212; the full 27-chapter system &#8594;</a> New to it? Start with the <a href="https://zerotoone7.gumroad.com/l/tqgfmp">Starter Pack ($49)</a>, or read <a href="https://botoperated.com/assets/operate-dont-build-chapter-1-free.pdf">Chapter 1 free</a> first.</p>
   </div>
 </section>
 
