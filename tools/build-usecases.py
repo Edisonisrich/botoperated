@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "use-cases"
-CSS_V = "20261221a"
+CSS_V = "20261223a"
 CONSENT_V = "20261216b"
 NL_V = "20261216d"
 OUTBOUND_V = "20261220a"
@@ -104,6 +104,7 @@ OUTCOME_BY_SLUG = {
     "muse-recovered-517-cancelled-subscription": "save-money",
     "muse-compared-car-insurance-saved-1530": "save-money",
     "muse-switched-auto-insurance-saved-3500": "save-money",
+    "muse-found-forgotten-subscriptions-100-month": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1025,6 +1026,33 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+
+CASES.append(dict(
+    slug="muse-found-forgotten-subscriptions-100-month", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent found forgotten subscriptions worth about $100 a month",
+    card="Scott Burka's agent found forgotten subscriptions — including ones his kids had signed up for on their iPads and a chess account — and helped him cancel about $100 a month in expenses that had been completely under the radar, as reported.",
+    desc="An agent audited Scott Burka's payment records, found forgotten subscriptions including his kids' iPad sign-ups and a chess account, and helped cancel about $100 a month — about $1,200 a year.",
+    tools="Muse (Meta's personal AI agent)",
+    result="About $100 a month (about $1,200 a year) in forgotten subscriptions found and cancelled, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with payment records can run the same audit; the agent needs access to those records, and the owner confirms each subscription before anything is cancelled.",
+    lede="The subscriptions nobody remembers signing up for are the ones that never get cancelled. Scott Burka's agent went through his payment records and found about $100 a month of them — including sign-ups his kids had made on their iPads and a chess account — all completely under the radar.",
+    workflow=[
+        "The owner made his payment and subscription records accessible to the agent.",
+        "Asked to find forgotten subscriptions — including ones family members may have signed up for — the agent surfaced the list, including iPad sign-ups by his kids and a chess account.",
+        "The owner reviewed the list and confirmed which subscriptions to cancel.",
+        "The agent helped cancel them, saving about $100 a month.",
+    ],
+    result_body=[
+        "As reported by the collection, the saving is about $100 a month — about $1,200 a year — and the source entry does not name every subscription, so this file does not invent a list beyond the iPad sign-ups and chess account it does name.",
+        "Filed for the shape: forgotten subscriptions are a family problem, not just a personal one — the charges hide across other people's devices. A periodic audit that includes family sign-ups catches a class of spending a solo review misses.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Nov 10, 2026 by Scott Burka)",
+    source_url="https://www.useofmuse.com/use/muse-found-forgotten-subscriptions-worth-about-100-a-month/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1297,6 +1325,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The saving only counts because the coverage stayed the same — a cheaper quote for thinner cover is not a saving, it is a downgrade. The checkable part of this case is the like-for-like comparison, and the five-month repeat keeps it honest at every renewal.",
         prompt="Compare my car insurance with other insurers using my current policy details, and show me quotes for the same coverage at a lower price. Do not switch anything yet — show me each quote next to my current coverage so I can confirm it matches before I approve a switch. Then repeat this search every five months, ahead of each renewal.",
+    ),
+    "muse-found-forgotten-subscriptions-100-month": dict(
+        title="Find forgotten subscriptions, save $100 a month",
+        card="His agent audited his payment records and found about $100 a month in forgotten subscriptions — including his kids' iPad sign-ups and a chess account — and helped cancel them, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 10, 2026",
+        tool_name="Muse",
+        worth="The hiding places are the lesson: some of the charges were sign-ups his kids made on their iPads. A subscription audit that only looks at what the account holder remembers signing up for will miss exactly this class — the audit has to cover the family's devices, and the owner confirms each cancellation before it happens.",
+        prompt="Find subscriptions I have forgotten about, including ones my family may have signed up for on their devices, and show me the full list with what each one costs per month and per year. Do not cancel anything yet — I will confirm each one, and then you can help me cancel the ones I approve.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
