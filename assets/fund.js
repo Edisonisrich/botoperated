@@ -18,9 +18,29 @@
     });
   }
 
+  /* Count-up polish (2026-12-23): the Recovered score rolls up from $0
+     over ~0.9s when the ledger value lands; reduced-motion users and
+     no-rAF browsers get the final figure instantly. */
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setRecovered(n) {
+    if (reduceMotion || !window.requestAnimationFrame) {
+      totalEl.textContent = money(n); return;
+    }
+    var start = null, dur = 900;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      totalEl.textContent = money(n * eased);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   fetch("fund.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
-    .then(function (f) { totalEl.textContent = money(f.recovered_usd); })
+    .then(function (f) { setRecovered(f.recovered_usd); })
     .catch(function () { /* keep the static value baked into the HTML */ });
 
   function draw(series, base) {
