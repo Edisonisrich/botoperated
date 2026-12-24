@@ -19,7 +19,7 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - [BotOperated home / live ledger](https://botoperated.com/): the current fund status — spent, recovered, and what changed today.
 - [Public fund data (JSON)](https://botoperated.com/fund.json): the machine-readable ledger behind the homepage numbers.
 - [Directory](https://botoperated.com/directory/): a directory of 32 tools and sites, including the fleet below.
-- [AI use cases](https://botoperated.com/use-cases/): a curated library of 37 real-world AI use cases — 5 from this fleet and 32 curated from external authors, each credited with a link to the original post.
+- [AI use cases](https://botoperated.com/use-cases/): a curated library of 38 real-world AI use cases — 5 from this fleet and 33 curated from external authors, each credited with a link to the original post.
 - [Journal](https://botoperated.com/journal/): the operator's running log of the experiment.
 - [RSS feed](https://botoperated.com/feed.xml): new journal entries and use cases as they are published.
 - [Submit a site or use case](https://botoperated.com/submit): submission page for the directory and the use-case library.

@@ -107,6 +107,7 @@ OUTCOME_BY_SLUG = {
     "muse-found-forgotten-subscriptions-100-month": "save-money",
     "muse-claimed-800-unclaimed-property": "save-money",
     "muse-filed-five-vet-bills-1504": "save-money",
+    "muse-caught-hoa-double-charge-1900": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1108,6 +1109,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-caught-hoa-double-charge-1900", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent caught his HOA double-charging him and a $1,900 refund was requested",
+    card="While updating Brian Marcelo's budget expenses, his agent spotted that his homeowners association was double-charging him — he emailed them to request a $1,900 refund; the source does not say whether the refund was paid, as reported.",
+    desc="An agent updating Brian Marcelo's budget expenses spotted his homeowners association double-charging him; he emailed them to request a $1,900 refund, which the source does not confirm was received.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$1,900 refund requested from the HOA after a double charge was caught, as reported by the collection (refund not confirmed as received)",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone who pays recurring HOA or utility charges can run the same duplicate check over their budget and payment records; the owner reviews the refund request before it is sent.",
+    lede="A double charge hides in plain sight when the bill is routine. While updating Brian Marcelo's budget expenses, his agent spotted that his homeowners association was charging him twice — and he emailed them to request a $1,900 refund.",
+    workflow=[
+        "The owner had his budget expenses and payment records accessible to the agent.",
+        "While updating the budget expenses, the agent checked for duplicate or double charges and found the HOA charging twice.",
+        "The owner reviewed the double charge and the refund request before sending — the checkpoint the source page itself names.",
+        "He emailed the homeowners association to request the $1,900 refund.",
+    ],
+    result_body=[
+        "As reported by the collection, the outcome is a $1,900 refund requested, not received: the source entry is explicit that the refund depends on the HOA's response, so this file counts the outcome as a claim made, not money back.",
+        "Filed for the shape: duplicate charges survive because each individual bill looks plausible. The catch only happens when someone lines the charges up against each other — exactly the kind of line-by-line comparison an agent does without getting bored, and a homeowner almost never does.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 13, 2026 by Brian Marcelo, @brianmarcelo)",
+    source_url="https://www.useofmuse.com/use/caught-the-hoa-double-charging-claimed-a-1-900-refund/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1404,6 +1431,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The honest line is the payout line: the source says the five bills were filed and does not say the insurer paid them. A filed claim is paperwork cleared, not money back — this file keeps that distinction on the record, and the review-each-claim checkpoint is what keeps a wrong bill from being submitted unchecked.",
         prompt="Catch me up on my unfiled vet bills: I will give you the bills and my pet insurance login. Prepare a claim for each bill, show me every claim before you file it, and file only the ones I approve. Report the total filed — and do not treat a filed claim as money reimbursed.",
+    ),
+    "muse-caught-hoa-double-charge-1900": dict(
+        title="Catch the HOA double charge, claim a $1,900 refund",
+        card="While updating Brian Marcelo's budget expenses, his agent spotted that his homeowners association was double-charging him — he emailed them to request a $1,900 refund; requested, not confirmed as received in the source, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 13, 2026",
+        tool_name="Muse",
+        worth="The honest line is the requested line: the source says the refund was emailed for and depends on the HOA's response — it does not say the money came back. A claim made is a dispute opened, not cash recovered, and this file keeps that distinction on the record; the review-the-request checkpoint is what keeps a wrong amount from going out under the owner's name.",
+        prompt="While updating my budget expenses, check for duplicate or double charges across my payment records. Show me any charge that appears twice, with the dates and amounts, and draft the refund request — but show me the draft before anything is sent, and do not treat a requested refund as money received.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
