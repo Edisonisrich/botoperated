@@ -106,6 +106,7 @@ OUTCOME_BY_SLUG = {
     "muse-switched-auto-insurance-saved-3500": "save-money",
     "muse-found-forgotten-subscriptions-100-month": "save-money",
     "muse-claimed-800-unclaimed-property": "save-money",
+    "muse-filed-five-vet-bills-1504": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1081,6 +1082,32 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-filed-five-vet-bills-1504", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent filed five forgotten vet bills worth $1,504.72 with pet insurance",
+    card="Paul Wright asked his agent to catch him up on his unfiled vet bills — it filed all five, totaling $1,504.72, with pet insurance after a webpage login and a cookie click; the source does not say whether the claims were paid, as reported.",
+    desc="An agent filed Paul Wright's five forgotten vet bills, totaling $1,504.72, with his pet insurance after a webpage login and cookie click; reimbursement is not confirmed in the source.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$1,504.72 in vet bills filed with pet insurance across five claims, as reported by the collection (payout not confirmed)",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with unfiled vet bills and a pet insurance login can run the same catch-up; the owner supplies the bills and reviews each claim before it is filed.",
+    lede="Unfiled vet bills are money already spent, waiting on paperwork nobody gets around to. Paul Wright asked his agent to catch him up — and it filed all five forgotten bills, totaling $1,504.72, with his pet insurance.",
+    workflow=[
+        "The owner gathered his unfiled vet bills and had his pet insurance login ready.",
+        "Asked to catch him up on the unfiled bills, the agent prepared the claims from the bills he supplied.",
+        "The owner reviewed each claim before it was submitted — the checkpoint the source page itself names.",
+        "After a webpage login and a cookie click, the agent filed all five bills, totaling $1,504.72, with the pet insurer.",
+    ],
+    result_body=[
+        "As reported by the collection, five bills totaling $1,504.72 were filed. The source entry does not say whether the claims were paid, so this file counts the outcome as claims filed, not reimbursement received — filing is not a guarantee of payout.",
+        "Filed for the shape: the backlog, not the filing, is the hard part. Each bill alone is too small to prioritise and too fiddly to ignore, so the pile grows; an agent that clears the whole backlog in one pass turns five open loops into five submitted claims.",
+    ],
+    source_label="Case in the Use of Muse directory (Productivity, shared Sep 9, 2026 by Paul Wright, @2wrightfeet)",
+    source_url="https://www.useofmuse.com/use/filed-five-forgotten-vet-bills-worth-1-504-72/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1369,6 +1396,14 @@ REWRITE.update({
         tool_name="Muse",
         worth="The honest line in this case is the one about payout: the source says the forms were filled out and over $800 was found, and does not say the money arrived. A claim filed is paperwork done, not cash in hand — this file keeps that distinction on the record, and the review-each-form checkpoint is what keeps personal details from going out unchecked.",
         prompt="Search every state I have lived in for unclaimed property in my name: [list of states]. Show me everything you find, with the amount and the holding state, and prepare the claim forms — but show me each form before you submit anything, and do not treat a filed claim as money received.",
+    ),
+    "muse-filed-five-vet-bills-1504": dict(
+        title="File five forgotten vet bills, $1,504.72 claimed",
+        card="Paul Wright asked his agent to catch him up on his unfiled vet bills — it filed all five, totaling $1,504.72, with pet insurance after a webpage login and a cookie click; payout not confirmed in the source, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 9, 2026",
+        tool_name="Muse",
+        worth="The honest line is the payout line: the source says the five bills were filed and does not say the insurer paid them. A filed claim is paperwork cleared, not money back — this file keeps that distinction on the record, and the review-each-claim checkpoint is what keeps a wrong bill from being submitted unchecked.",
+        prompt="Catch me up on my unfiled vet bills: I will give you the bills and my pet insurance login. Prepare a claim for each bill, show me every claim before you file it, and file only the ones I approve. Report the total filed — and do not treat a filed claim as money reimbursed.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
