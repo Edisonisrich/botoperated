@@ -55,6 +55,12 @@ pages = {}
 for f in sorted(ROOT.rglob("*.html")):
     if ".git" in f.parts or "tools" in f.parts:
         continue
+    # social/scoreboard-pilot/index.html is an explainer-video stage source
+    # (imports /core/runtime/* from the video toolchain, untracked, never
+    # deployed — live URL 404s). It is not a site page; checking it as one
+    # failed 11 checks and blocked the pre-deploy gate (found 2026-12-25).
+    if "scoreboard-pilot" in f.parts:
+        continue
     pages["/" + str(f.relative_to(ROOT)).replace("\\", "/")] = f.read_text(encoding="utf-8")
 
 check("pages found", len(pages) >= 6, f"got {len(pages)}")
@@ -349,8 +355,8 @@ check("index loads app.js", "/assets/app.js" in idx)
 # stale CSS/JS after a redesign and the page renders half-old (2026-12-15)
 import glob as _glob
 for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
-    if "/tools/" in _p:
-        continue  # local preview fixtures are not deployed pages
+    if "/tools/" in _p or "/scoreboard-pilot/" in _p:
+        continue  # local preview fixtures / video stage sources are not deployed pages
     _h = open(_p, encoding="utf-8").read()
     check(f"versioned style.css in {_p.split('/')[-1]}", "/assets/style.css?v=" in _h)
 check("index versioned js", "/assets/fund.js?v=" in idx and "/assets/app.js?v=" in idx)
@@ -361,7 +367,7 @@ check("index versioned js", "/assets/fund.js?v=" in idx and "/assets/app.js?v=" 
 import collections as _collections
 _asset_versions = _collections.defaultdict(set)
 for _p in _glob.glob(str(ROOT / "**" / "*.html"), recursive=True):
-    if "/tools/" in _p:
+    if "/tools/" in _p or "/scoreboard-pilot/" in _p:
         continue
     for _m in re.finditer(r"/assets/([\w.-]+\.(?:css|js))\?v=([a-z0-9]+)", open(_p, encoding="utf-8").read()):
         _asset_versions[_m.group(1)].add(_m.group(2))
