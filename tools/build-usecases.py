@@ -108,6 +108,8 @@ OUTCOME_BY_SLUG = {
     "muse-claimed-800-unclaimed-property": "save-money",
     "muse-filed-five-vet-bills-1504": "save-money",
     "muse-caught-hoa-double-charge-1900": "save-money",
+    "muse-saved-20-xfinity-apple-watch": "save-money",
+    "muse-chased-114-google-cloud-refund": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1135,6 +1137,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-saved-20-xfinity-apple-watch", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent cut his Xfinity bill by $20 a month and a free Apple Watch followed",
+    card="Nam Nguyen asked his agent to check his Xfinity account — it saved him $20 a month on its own; with one extra hint he supplied by phone, Xfinity threw in a free Apple Watch, as reported.",
+    desc="An agent checked Nam Nguyen's Xfinity account and found a plan change saving $20 a month ($240 a year); a hint he supplied by phone also brought a free Apple Watch from Xfinity.",
+    tools="Muse (Meta's personal AI agent), Xfinity account access",
+    result="$20 a month ($240 a year) saved on his Xfinity plan, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with an ISP account can ask for the same check; the agent needs account access, and the owner approves any plan change before it is accepted.",
+    lede="Cable bills creep because nobody re-checks the plan they already have. Nam Nguyen asked his agent to check his Xfinity account — and it saved him $20 a month on its own, before he added one hint of his own by phone that brought a free Apple Watch with it.",
+    workflow=[
+        "The owner had his Xfinity account access ready and asked the agent to check the account for savings.",
+        "The agent reviewed the plan and found a change worth $20 a month.",
+        "The owner reviewed the recommended change and the monthly saving before approving it — the checkpoint the source page itself names.",
+        "The agent completed the approved change; the Apple Watch came from an extra hint the owner supplied by phone, not from the agent alone, and this file keeps that attribution.",
+    ],
+    result_body=[
+        "As reported by the collection, the saving is $20 a month — $240 a year — on a recurring bill, which makes it worth more than a one-off refund of the same headline size.",
+        "Filed for the shape: the saving was sitting inside an account the owner already had. No switching, no new provider — just an agent doing the plan re-check that subscribers almost never do themselves.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 19, 2026 by Nam Nguyen, @nam.n.nguyen)",
+    source_url="https://www.useofmuse.com/use/saved-20-mo-on-xfinity-got-a-free-apple-watch/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-chased-114-google-cloud-refund", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent chased a $114.14 Google Cloud refund for an idle database to done",
+    card="Sid Saladi spotted an idle Google Cloud database billing $9.54 a month in Gmail receipts — his agent drafted the refund request, argued the follow-up, and Google waived $114.14 thirty-nine minutes later, as reported.",
+    desc="An agent found an idle Google Cloud database billing $9.54 a month in Sid Saladi's Gmail receipts, drafted the refund request and argued the follow-up; Google waived $114.14 thirty-nine minutes later.",
+    tools="Muse (Meta's personal AI agent), Gmail",
+    result="$114.14 waived by Google after a refund request for idle database billing, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with cloud billing receipts in email can run the same sweep; the agent needs Gmail access, and the owner reviews the refund draft before it is sent.",
+    lede="An idle database billing $9.54 a month is too small to fight about and too steady to ignore — it had quietly added up to $114.14. Sid Saladi spotted it in his Gmail receipts; his agent drafted the refund request, argued the follow-up, and Google waived the full $114.14 thirty-nine minutes later.",
+    workflow=[
+        "The owner spotted the idle Google Cloud database billing $9.54 a month in his Gmail receipts.",
+        "Asked to chase it, the agent drafted the refund request for the unused database billing.",
+        "The owner reviewed the drafted request before it was sent — the checkpoint the source page itself names.",
+        "The agent argued the follow-up, and Google waived $114.14 thirty-nine minutes later.",
+    ],
+    result_body=[
+        "As reported by the collection, the $114.14 was waived — a completed outcome, not just a request filed. The source page is equally clear that refund approval depends on Google, not on the agent, so the same request is not guaranteed the same answer.",
+        "Filed for the shape: small recurring cloud charges survive because each month's amount is below the annoyance threshold. The receipts already contain the evidence; an agent that reads them turns a year of quiet billing into one refund conversation.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 20, 2026 by Sid Saladi)",
+    source_url="https://www.useofmuse.com/use/chased-a-114-14-google-cloud-refund-to-done/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1439,6 +1493,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The honest line is the requested line: the source says the refund was emailed for and depends on the HOA's response — it does not say the money came back. A claim made is a dispute opened, not cash recovered, and this file keeps that distinction on the record; the review-the-request checkpoint is what keeps a wrong amount from going out under the owner's name.",
         prompt="While updating my budget expenses, check for duplicate or double charges across my payment records. Show me any charge that appears twice, with the dates and amounts, and draft the refund request — but show me the draft before anything is sent, and do not treat a requested refund as money received.",
+    ),
+    "muse-saved-20-xfinity-apple-watch": dict(
+        title="Cut the Xfinity bill by $20 a month",
+        card="Nam Nguyen asked his agent to check his Xfinity account — it saved him $20 a month on its own; with one extra hint he supplied by phone, Xfinity threw in a free Apple Watch, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 19, 2026",
+        tool_name="Muse",
+        worth="The honest line is the watch line: the source says the free Apple Watch came from a hint the owner supplied by phone, not from the agent alone. The $20 a month was the agent's find; crediting it with the watch too would be exactly the kind of inflation this file exists to avoid.",
+        prompt="Check my [internet provider] account and find savings on my plan. Tell me the change you recommend and the exact monthly saving before you accept anything — do not change my plan without my approval.",
+    ),
+    "muse-chased-114-google-cloud-refund": dict(
+        title="Chase a $114.14 Google Cloud refund to done",
+        card="Sid Saladi spotted an idle Google Cloud database billing $9.54 a month in Gmail receipts — his agent drafted the refund request, argued the follow-up, and Google waived $114.14 thirty-nine minutes later, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 20, 2026",
+        tool_name="Muse",
+        worth="Thirty-nine minutes is the detail that matters: the refund was not just requested, it was argued through the follow-up and waived in the same sitting. The source page keeps the limit on the record too — approval depends on Google, not on the agent.",
+        prompt="Search my Gmail receipts for idle or unused cloud billing — services charging me monthly that I no longer use. Show me each one with its monthly amount and how long it has been billing, draft a refund request for the clearest case, and show me the draft before you send anything.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
