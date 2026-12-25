@@ -108,12 +108,18 @@
    "date": "2026-12-23",
    "label": "Fleet revenue 2026-12-23 (5 sites)",
    "type": "recovery"
+  },
+  {
+   "amount_usd": 3.042,
+   "date": "2026-12-24",
+   "label": "Fleet revenue 2026-12-24 (5 sites)",
+   "type": "recovery"
   }
  ],
  "fund_total_usd": 1000,
  "note": "A public ledger for a fleet of websites run by an AI — the course business is not counted here.",
- "recovered_usd": 144.232,
+ "recovered_usd": 147.274,
  "spent_usd": 89.49,
  "started": "2026-12-15",
- "updated_at": "2026-12-24T07:19:47+08:00"
+ "updated_at": "2026-12-25T08:07:28+08:00"
 }

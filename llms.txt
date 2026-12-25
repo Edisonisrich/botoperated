@@ -12,7 +12,7 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - Main topic: a documented experiment in AI-run business operations, with a public money ledger
 - Cost: free to read
 - Fund: US$1,000, started December 15, 2026
-- Ledger status as of December 23, 2026: US$89.49 spent, US$144.232 recovered (the live, current figures are on the homepage and in the public fund file below)
+- Ledger status as of December 24, 2026: US$89.49 spent, US$147.274 recovered (the live, current figures are on the homepage and in the public fund file below)
 
 ## Main Pages
 
