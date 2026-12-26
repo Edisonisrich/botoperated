@@ -110,6 +110,8 @@ OUTCOME_BY_SLUG = {
     "muse-caught-hoa-double-charge-1900": "save-money",
     "muse-saved-20-xfinity-apple-watch": "save-money",
     "muse-chased-114-google-cloud-refund": "save-money",
+    "muse-found-325-flight-after-sold-out": "save-time",
+    "muse-belkin-warranty-replacement-6-days": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1189,6 +1191,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-found-325-flight-after-sold-out", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent found a $325.40 flight home after two cheaper seats sold out",
+    card="An FAA ground stop stranded Rachel Gainsbrugh in Florida on her son's homecoming night — her agent Pip found a $419 seat that sold out, then a $425 seat that sold out, then a $325.40 seat and booked it, as reported.",
+    desc="After an FAA ground stop stranded Rachel Gainsbrugh in Florida, her agent searched through two seats that sold out ($419 and $425) and booked a $325.40 seat home the same night.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$325.40 flight booked home after two earlier seats ($419 and $425) sold out during the search, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone disrupted mid-trip can run the same search; the agent needs the route and date, and the owner approves the fare before it books.",
+    lede="A ground stop, a stranded traveller, and a homecoming the same night. Rachel Gainsbrugh's agent Pip worked through the disruption: a $419 seat sold out, a $425 seat sold out, and then a $325.40 seat — cheaper than both — was found and booked.",
+    workflow=[
+        "The owner was stranded in Florida by an FAA ground stop, with her son's homecoming that night.",
+        "Her agent searched for a flight home and found a $419 seat, which sold out before booking.",
+        "A second seat at $425 also sold out; the agent kept searching instead of stopping at the first failure.",
+        "The owner reviewed the fare before booking — the checkpoint the source page itself names — and the agent booked the $325.40 seat.",
+    ],
+    result_body=[
+        "As reported by the collection, the $325.40 seat was booked — a completed booking, and notably cheaper than the two seats that sold out first ($419 and $425). The source does not name the airline or route, so this file does not either.",
+        "Filed for the shape: disruption searches are a race against other stranded passengers buying the same seats. An agent that keeps searching after two sell-outs, instead of reporting failure, is the difference between getting home and not.",
+    ],
+    source_label="Case in the Use of Muse directory (Travel, shared Nov 14, 2026 by Rachel Gainsbrugh, @short.term.gems)",
+    source_url="https://www.useofmuse.com/use/muse-found-a-325-40-flight-home-after-two-seats-sold-out/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-belkin-warranty-replacement-6-days", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent filed his Belkin warranty claim in English; the replacement arrived in 6 days",
+    card="Akiyan delegated a Belkin warranty claim in English to his agent — filed Nov 8, replacement arrived Nov 14, six days later against a 16-day estimate; his only step was sending a photo of the envelope to confirm, as reported.",
+    desc="An agent filed Akiyan's Belkin warranty claim in English on Nov 8; the replacement arrived Nov 14, six days later, against a 16-day estimate, with the owner only sending a confirmation photo.",
+    tools="Muse (Meta's personal AI agent)",
+    result="Replacement arrived 6 days after filing (filed Nov 8, arrived Nov 14), against a 16-day estimate, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with a product under warranty can delegate the same claim; the agent needs the product and purchase details, and the owner reviews the claim before it is filed.",
+    lede="Warranty claims stall on language and paperwork. Akiyan handed his Belkin claim to his agent to file in English: filed on November 8, and the replacement arrived on November 14 — six days later, against a 16-day estimate. His only step in the whole process was sending a photo of the envelope to confirm.",
+    workflow=[
+        "The owner had the Belkin product and purchase details ready and delegated the claim.",
+        "The agent prepared the warranty claim in English from those details.",
+        "The owner reviewed the claim details before it was filed — the checkpoint the source page itself names.",
+        "The agent filed the claim; the owner sent a photo of the envelope to confirm, and the replacement arrived six days after filing.",
+    ],
+    result_body=[
+        "As reported by the collection, the replacement arrived on November 14, six days after the November 8 filing, against a 16-day estimate the source page records. Replacement timing still depends on the warranty provider, not the agent — the source is explicit about that limit too.",
+        "Filed for the shape: a warranty claim is a bounded, document-driven errand with a clear done state. Delegating it removes the language and form-filling friction that makes owners postpone claims until the warranty lapses.",
+    ],
+    source_label="Case in the Use of Muse directory (Productivity, shared Nov 15, 2026 by Akiyan, @akiyan7star)",
+    source_url="https://www.useofmuse.com/use/delegated-a-belkin-warranty-claim-to-muse-replacement-arrived-in-6-days/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1509,6 +1563,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="Thirty-nine minutes is the detail that matters: the refund was not just requested, it was argued through the follow-up and waived in the same sitting. The source page keeps the limit on the record too — approval depends on Google, not on the agent.",
         prompt="Search my Gmail receipts for idle or unused cloud billing — services charging me monthly that I no longer use. Show me each one with its monthly amount and how long it has been billing, draft a refund request for the clearest case, and show me the draft before you send anything.",
+    ),
+    "muse-found-325-flight-after-sold-out": dict(
+        title="Find a $325.40 flight home after two seats sell out",
+        card="An FAA ground stop stranded Rachel Gainsbrugh in Florida on her son's homecoming night — her agent found a $419 seat that sold out, then a $425 seat that sold out, then a $325.40 seat and booked it, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 14, 2026",
+        tool_name="Muse",
+        worth="The third seat was the cheapest: $325.40 against the $419 and $425 seats that sold out first. Persistence, not luck, is the filed lesson — an agent that stops at the first sold-out result reports failure; this one kept searching and came back with a lower fare.",
+        prompt="Find me a flight home from [city] tonight after my flight was disrupted, and book the first available seat at a fair price. If a seat sells out while you are booking, keep searching and show me the next option — do not book anything above [price cap] without my approval.",
+    ),
+    "muse-belkin-warranty-replacement-6-days": dict(
+        title="File the warranty claim, get the replacement in 6 days",
+        card="Akiyan delegated a Belkin warranty claim in English to his agent — filed Nov 8, replacement arrived Nov 14, six days later against a 16-day estimate; his only step was sending a photo of the envelope to confirm, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 15, 2026",
+        tool_name="Muse",
+        worth="Six days against a 16-day estimate is the headline, but the transferable detail is the division of labour: the agent did the English claim paperwork end to end, and the owner's entire contribution was one confirmation photo. That is what a delegable errand looks like.",
+        prompt="File a warranty claim for my [product] in English, using my purchase details: [product, purchase date, seller, fault]. Show me the completed claim before you submit it, keep me posted on the replacement, and tell me exactly what you need from me at each step.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
