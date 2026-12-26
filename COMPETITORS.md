@@ -114,6 +114,47 @@ refreshed at use: Day 7, $134.57 recovered. Item closed.
 
 ---
 
+---
+
+## Round 2 — 2026-12-27 (weekly teardown, live checks this round)
+
+Counts re-read live on 2026-12-27: Agent Stories 283 stories (was 253 on
+2026-12-20, +30 in a week); ShipWithMuse 1,265 builds (was 1,249);
+Use of Muse 347 cases with an aggregate impact hero. Only items where a
+rival is better than us are listed.
+
+### G. Curated entry points — ShipWithMuse "Star picks" and Use of Muse "Popular starting points" both route first-time visitors to a few strongest entries; our index dropped visitors straight into 42 cases with only filters
+Verdict: **改編** — executed in this same round (2026-12-27 00:35): a
+"Start here — four reader favourites" block now sits at the top of
+/use-cases/, linking the two insurance savings cases ($3,500/yr and
+$1,530/yr, as reported), the forgotten-subscriptions case (~$100/mo) and
+our own operator-run fleet case. Their principle (curate the first click),
+our picks and wording. No new .case-row elements, so the filter counts
+stay exact.
+
+### H. Aggregate impact totals — Use of Muse's hero sums its cases ("$20,043.16 saved or found · ~489 hours saved")
+Verdict: **不學** (as a money sum) — most of our 42 cases mix filed vs
+received claims, monthly vs yearly figures and non-money outcomes; a
+single summed dollar number would overstate what the sources actually
+prove, against this site's "figures as reported, never inflated" rule.
+Our honest equivalent already exists: the outcome filter counts
+(Make money 8 / Save money 13 / Save time 21). Revisit only if a
+per-case structured, verified amount field is ever added.
+
+### I. Copyable skills per story — Agent Stories now attaches a copyable skill to 203 of its 283 stories, plus "Stacks" and a Southeast Asia section
+Verdict: **不學** (skills directory) — our case pages already end with a
+copyable prompt per case, which is the same reader job at our scale; a
+separate skills catalogue is a second product. The geographic vertical
+is their home turf, not ours. Their growth rate (+30 stories/week vs our
+capped +2/day curation) is noted: the gap is sourcing throughput, and
+the user's 2026-12-25 ruling already fixed our batch model — not
+re-litigated here.
+
+### J. Public sponsor click leaderboard — ShipWithMuse shows sponsor click counts and an "Outbid #1 for $25/week" slot
+Verdict: **不學** — same reasoning as item D: sponsor outreach stays
+shelved until the scoreboard has results; a public auction slot prices
+inventory our traffic cannot yet support honestly.
+
 ## Execution log
 
 - 2026-12-20 14:05 — (A) RSS feed shipped: /feed.xml + autodiscovery on
@@ -141,3 +182,7 @@ refreshed at use: Day 7, $134.57 recovered. Item closed.
   experiment, in one paragraph" (#experiment-brief) with Day 7 /
   $134.57 refreshed numbers. Competitor queue (A)–(F) is now fully
   executed; next weekly teardown is due in the week of 2026-12-27.
+- 2026-12-27 00:35 — Round 2 teardown done (see above): (G) executed
+  same round — "Start here" picks block live on /use-cases/;
+  (H), (I), (J) verdicted 不學 with reasons. Competitor queue again
+  empty of actionable items; next weekly teardown due week of 2027-01-03.
