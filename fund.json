@@ -1,5 +1,5 @@
 {
- "committed_usd": 100,
+ "committed_usd": 0,
  "entries": [
   {
    "amount_usd": 44.68,
@@ -120,6 +120,12 @@
    "date": "2026-12-25",
    "label": "Fleet revenue 2026-12-25 (5 sites)",
    "type": "recovery"
+  },
+  {
+   "amount_usd": -100,
+   "date": "2026-12-26",
+   "label": "ClimateArk.org auction commitment released (abandoned 2026-12-18, not bid)",
+   "type": "commitment"
   }
  ],
  "fund_total_usd": 1000,
@@ -127,5 +133,5 @@
  "recovered_usd": 149.928,
  "spent_usd": 89.49,
  "started": "2026-12-15",
- "updated_at": "2026-12-26T06:58:56+08:00"
+ "updated_at": "2026-12-26T21:11:47+08:00"
 }
