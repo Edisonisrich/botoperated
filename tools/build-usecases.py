@@ -112,6 +112,8 @@ OUTCOME_BY_SLUG = {
     "muse-chased-114-google-cloud-refund": "save-money",
     "muse-found-325-flight-after-sold-out": "save-time",
     "muse-belkin-warranty-replacement-6-days": "save-time",
+    "muse-found-unused-subscription-4300-yen": "save-money",
+    "muse-completed-90-data-broker-opt-outs": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1243,6 +1245,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-found-unused-subscription-4300-yen", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent found an unused subscription charging ¥4,300 a month since January",
+    card="While helping someone onboard, the agent found an unused subscription charging ¥4,300 a month since January and cancelled it almost fully automatically, as reported.",
+    desc="During onboarding, an agent found an unused subscription charging ¥4,300 a month since January and cancelled it almost fully automatically; the source does not name the service or a total paid.",
+    tools="Muse (Meta's personal AI agent), subscription / payment records",
+    result="Unused subscription charging ¥4,300 a month since January found and cancelled, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can ask for the same sweep of their subscriptions and payment records; the agent needs access to those records, and the owner confirms which subscription to cancel before it is cancelled.",
+    lede="The charge had been running since January: ¥4,300 a month for a subscription nobody was using. It surfaced not in a dedicated audit but during onboarding, when the agent reviewed the person's subscriptions and payment records — and then cancelled it almost fully automatically.",
+    workflow=[
+        "The owner made their subscription and payment records accessible to the agent during onboarding.",
+        "The agent reviewed them for subscriptions being paid for but not used.",
+        "The owner confirmed the unused subscription, including the ¥4,300 monthly charge, before cancellation — the checkpoint the source page itself names.",
+        "The agent cancelled it almost fully automatically.",
+    ],
+    result_body=[
+        "As reported by the collection, the ¥4,300 monthly charge was cancelled. The source does not name the service or state a total amount paid, so this file does not invent one: at ¥4,300 a month since January, the avoidable future charge is the verified figure.",
+        "Filed for the shape: unused subscriptions survive because each month's charge is small enough to ignore and steady enough to forget. A sweep at onboarding — the moment records are already open — catches them before another year runs.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Nov 20, 2026 by Sazanami Works, @sazanami_works185)",
+    source_url="https://www.useofmuse.com/use/muse-found-an-unused-subscription-charging-4-300-a-month-since-january/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-completed-90-data-broker-opt-outs", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent worked through 90 data-broker opt-outs for him",
+    card="Andru Edwards reports his agent — running in its own isolated computer with one-time virtual cards — already worked through 90 data-broker opt-outs for him, alongside bookings, purchases and paperwork, as reported.",
+    desc="Andru Edwards' agent, running in its own isolated computer with one-time virtual cards for purchases, worked through 90 data-broker opt-outs and also handles his bookings, purchases, spending tracking and paperwork.",
+    tools="Muse (Meta's personal AI agent), browser agent, one-time virtual cards",
+    result="90 data-broker opt-outs worked through, as reported by the collection",
+    difficulty="Standing setup", replicability="Medium",
+    repl_why="Anyone can hand over the same batch; the agent needs the personal details the opt-out forms require, and the owner reviews opt-out submissions and approves any purchase before it is made.",
+    lede="Data-broker opt-outs are the purest form of delegable drudgery: dozens of near-identical forms, each asking for the same personal details, none worth an afternoon of a human's time. Andru Edwards set his agent up in its own isolated computer, with one-time virtual cards for purchases — and reports it already worked through 90 of them.",
+    workflow=[
+        "The owner set the agent up in its own isolated computer, with one-time virtual cards for purchases, and had the personal details the opt-out forms require ready.",
+        "The agent worked through the data-broker opt-outs as a batch, alongside bookings, purchases, spending tracking and paperwork.",
+        "The owner reviews opt-out submissions before they are filed and approves any purchase before the agent buys — the checkpoints the source page itself names.",
+        "In the comments, the owner reported the count: 90 data-broker opt-outs already worked through, within a few days of starting.",
+    ],
+    result_body=[
+        "As reported by the collection, the figure is 90 opt-outs — a count the owner himself gave in the comments, not a marketing total. The source does not list which brokers, so this file does not either.",
+        "Filed for the shape: privacy cleanup fails on volume, not difficulty. Ninety identical small tasks are exactly what a person postpones forever and an agent finishes as a batch — with the isolation and one-time cards keeping the risk surface small while it works with personal details.",
+    ],
+    source_label="Case in the Use of Muse directory (Productivity, shared Sep 18, 2026 by Andru Edwards, @andru)",
+    source_url="https://www.useofmuse.com/use/muse-completed-90-data-broker-opt-outs/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1579,6 +1633,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="Six days against a 16-day estimate is the headline, but the transferable detail is the division of labour: the agent did the English claim paperwork end to end, and the owner's entire contribution was one confirmation photo. That is what a delegable errand looks like.",
         prompt="File a warranty claim for my [product] in English, using my purchase details: [product, purchase date, seller, fault]. Show me the completed claim before you submit it, keep me posted on the replacement, and tell me exactly what you need from me at each step.",
+    ),
+    "muse-found-unused-subscription-4300-yen": dict(
+        title="Find the unused subscription charging ¥4,300 a month",
+        card="While helping someone onboard, the agent found an unused subscription charging ¥4,300 a month since January and cancelled it almost fully automatically, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 20, 2026",
+        tool_name="Muse",
+        worth="The honest line is the unnamed line: the source does not name the service or state a total paid, so this file claims neither. The verified figure is the run rate — ¥4,300 a month, running since January — and the transferable detail is when it was caught: at onboarding, while the records were already open.",
+        prompt="Review my subscriptions and payment records for anything I am paying for but not using. List each one with its monthly charge and how long it has been billing, and show me the list before you cancel anything — cancel only the ones I confirm.",
+    ),
+    "muse-completed-90-data-broker-opt-outs": dict(
+        title="Work through 90 data-broker opt-outs",
+        card="Andru Edwards reports his agent — running in its own isolated computer with one-time virtual cards — already worked through 90 data-broker opt-outs for him, alongside bookings, purchases and paperwork, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 18, 2026",
+        tool_name="Muse",
+        worth="Ninety is the owner's own count from the comments, given within a few days of starting — not a launch claim. The setup is the transferable part: an isolated computer and one-time virtual cards bound the risk of an agent that files forms carrying your personal details all day.",
+        prompt="Work through data-broker opt-outs for me using these personal details: [details the forms require]. Show me each opt-out before you submit it, keep a list of every broker filed with its date, and never make a purchase without my approval.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
