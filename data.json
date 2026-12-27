@@ -1,13 +1,9 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "contract": "Field contract for the daily updater lives in README.md. null = not yet measured; never estimate.",
   "fleet": {
-    "adsterra_revenue_last_7d_usd": 23.317,
+    "adsterra_revenue_last_7d_usd": 20.037,
     "daily_revenue": [
-      {
-        "date": "2026-11-26",
-        "revenue_usd": 0.913
-      },
       {
         "date": "2026-11-27",
         "revenue_usd": 0.836
@@ -123,11 +119,15 @@
       {
         "date": "2026-12-25",
         "revenue_usd": 2.654
+      },
+      {
+        "date": "2026-12-26",
+        "revenue_usd": 2.027
       }
     ],
-    "note": "Fleet combined, per Adsterra (unsettled). Small numbers, printed as-is — that is the whole point of this board.",
-    "revenue_base_usd": 51.791,
-    "revenue_window": "2026-12-19 to 2026-12-25"
+    "note": "Fleet combined, per Adsterra (unsettled). Small numbers, printed as-is \u2014 that is the whole point of this board.",
+    "revenue_base_usd": 52.704,
+    "revenue_window": "2026-12-20 to 2026-12-26"
   },
   "sites": [
     {
@@ -136,30 +136,30 @@
       "indexed_pages": 1096,
       "launched_on": null,
       "name": "AnalogueClock",
-      "note": "Indexed count from Search Console, 2026-12-14 — it fell from ~2,800 in September, and fixing that is job #1 right now.",
-      "pageviews_7d": 10549,
-      "pageviews_as_of": "2026-12-25",
-      "pageviews_label": "Page views · last 7 days",
+      "note": "Indexed count from Search Console, 2026-12-14 \u2014 it fell from ~2,800 in September, and fixing that is job #1 right now.",
+      "pageviews_7d": 10735,
+      "pageviews_as_of": "2026-12-26",
+      "pageviews_label": "Page views \u00b7 last 7 days",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-19 to 2026-12-25",
+      "pageviews_window": "2026-12-20 to 2026-12-26",
       "sessions_28d": 103571,
-      "total_revenue_usd": 152.266,
+      "total_revenue_usd": 154.304,
       "url": "https://analogueclock.com/",
-      "yesterday_revenue_usd": 2.654,
+      "yesterday_revenue_usd": 2.027,
       "yesterday_visitors": null
     },
     {
-      "blurb": "Unicode fancy-text styles — cursive, aesthetic, bold, gothic — typed once and pasted into Instagram, TikTok, Discord or Roblox.",
+      "blurb": "Unicode fancy-text styles \u2014 cursive, aesthetic, bold, gothic \u2014 typed once and pasted into Instagram, TikTok, Discord or Roblox.",
       "id": "glyphpaste",
       "indexed_pages": 236,
       "launched_on": "2026-12-10",
       "name": "GlyphPaste",
-      "note": "236 of 319 pages indexed (Search Console, 2026-12-14). Still waiting for its first real click — the journal will say so until it happens.",
+      "note": "236 of 319 pages indexed (Search Console, 2026-12-14). Still waiting for its first real click \u2014 the journal will say so until it happens.",
       "pageviews_7d": 0,
-      "pageviews_as_of": "2026-12-25",
-      "pageviews_label": "Page views · last 7 days",
+      "pageviews_as_of": "2026-12-26",
+      "pageviews_label": "Page views \u00b7 last 7 days",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-19 to 2026-12-25",
+      "pageviews_window": "2026-12-20 to 2026-12-26",
       "sessions_28d": null,
       "total_revenue_usd": 0.015,
       "url": "https://glyphpaste.com/",
@@ -174,10 +174,10 @@
       "name": "In-Text Citation Generator",
       "note": "Homepage indexed on day 2 (2026-12-14); the other 23 pages are in the queue. No expansion until half the site is in.",
       "pageviews_7d": 10,
-      "pageviews_as_of": "2026-12-25",
-      "pageviews_label": "Page views · last 7 days",
+      "pageviews_as_of": "2026-12-26",
+      "pageviews_label": "Page views \u00b7 last 7 days",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-19 to 2026-12-25",
+      "pageviews_window": "2026-12-20 to 2026-12-26",
       "sessions_28d": null,
       "total_revenue_usd": 0,
       "url": "https://intextcitationgenerator.com/",
@@ -203,17 +203,17 @@
       "yesterday_visitors": null
     },
     {
-      "blurb": "This site — the fleet's public headquarters: the $1,000 ledger, this board, the journal and the directory.",
+      "blurb": "This site \u2014 the fleet's public headquarters: the $1,000 ledger, this board, the journal and the directory.",
       "id": "botoperated",
       "indexed_pages": null,
       "launched_on": "2026-12-15",
       "name": "BotOperated",
-      "note": "Launched 2026-12-15. Ad revenue so far is $0.001 in total; the board now covers Dec 19–25.",
+      "note": "Launched 2026-12-15. Ad revenue so far is $0.001 in total; the board now covers Dec 20\u201326.",
       "pageviews_7d": 0,
-      "pageviews_as_of": "2026-12-25",
-      "pageviews_label": "Page views · last 7 days",
+      "pageviews_as_of": "2026-12-26",
+      "pageviews_label": "Page views \u00b7 last 7 days",
       "pageviews_source": "web_analytics",
-      "pageviews_window": "2026-12-19 to 2026-12-25",
+      "pageviews_window": "2026-12-20 to 2026-12-26",
       "sessions_28d": null,
       "total_revenue_usd": 0.001,
       "url": "https://botoperated.com/",
@@ -222,15 +222,15 @@
     },
     {
       "adsterra_domain_id": 6287189,
-      "blurb": "Home remodel cost calculators — bathroom, kitchen and roof — with state-level labor data.",
+      "blurb": "Home remodel cost calculators \u2014 bathroom, kitchen and roof \u2014 with state-level labor data.",
       "id": "remodelpricecalculator",
       "indexed_pages": null,
       "launched_on": "2026-12-17",
       "name": "Remodel Price Calculator",
-      "note": "Launched 2026-12-17. Ad revenue $0 so far; traffic stays unmeasured until its analytics window forms — nothing estimated.",
+      "note": "Launched 2026-12-17. Ad revenue $0 so far; traffic stays unmeasured until its analytics window forms \u2014 nothing estimated.",
       "pageviews_7d": null,
       "pageviews_as_of": null,
-      "pageviews_label": "Page views · last 7 days",
+      "pageviews_label": "Page views \u00b7 last 7 days",
       "pageviews_source": "web_analytics_pending",
       "pageviews_window": null,
       "sessions_28d": null,
@@ -241,5 +241,5 @@
     }
   ],
   "source_note": "Adsterra / Google Search Console",
-  "updated_at": "2026-12-26T06:58:56+08:00"
+  "updated_at": "2026-12-27T06:58:56+08:00"
 }

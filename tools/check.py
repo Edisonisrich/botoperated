@@ -265,14 +265,14 @@ try:
             sums[e["type"]] += e["amount_usd"]
     check("fund.json entries well-formed", entries_ok)
     check("fund.json spent == sum of spend entries",
-          abs(fund.get("spent_usd", -1) - round(sums["spend"], 2)) < 0.005,
-          f"spent_usd={fund.get('spent_usd')} sum={round(sums['spend'], 2)}")
+          abs(fund.get("spent_usd", -1) - round(sums["spend"], 3)) < 0.005,
+          f"spent_usd={fund.get('spent_usd')} sum={round(sums['spend'], 3)}")
     check("fund.json committed == sum of commitment entries",
-          abs(fund.get("committed_usd", -1) - round(sums["commitment"], 2)) < 0.005,
-          f"committed_usd={fund.get('committed_usd')} sum={round(sums['commitment'], 2)}")
+          abs(fund.get("committed_usd", -1) - round(sums["commitment"], 3)) < 0.005,
+          f"committed_usd={fund.get('committed_usd')} sum={round(sums['commitment'], 3)}")
     check("fund.json recovered == sum of recovery entries",
-          abs(fund.get("recovered_usd", -1) - round(sums["recovery"], 2)) < 0.005,
-          f"recovered_usd={fund.get('recovered_usd')} sum={round(sums['recovery'], 2)}")
+          abs(fund.get("recovered_usd", -1) - round(sums["recovery"], 3)) < 0.005,
+          f"recovered_usd={fund.get('recovered_usd')} sum={round(sums['recovery'], 3)}")
 except Exception as e:
     check("fund.json parses", False, str(e))
 
