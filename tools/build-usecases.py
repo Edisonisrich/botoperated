@@ -114,6 +114,8 @@ OUTCOME_BY_SLUG = {
     "muse-belkin-warranty-replacement-6-days": "save-time",
     "muse-found-unused-subscription-4300-yen": "save-money",
     "muse-completed-90-data-broker-opt-outs": "save-time",
+    "muse-built-holiday-gift-tracker-500": "save-money",
+    "muse-negotiated-internet-bill-down-50-percent": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1297,6 +1299,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-built-holiday-gift-tracker-500", own=False, cat="build", tier="reported",
+    tool="claude", ttype="build",
+    title="His agent built a holiday gift tracker on a $500 budget, prices checked hourly",
+    card="Muse built Surya Kunju a holiday gift tracker: a $500 budget split four ways, with gift prices checked every hour, as reported.",
+    desc="Surya Kunju's agent built a holiday gift tracker that splits a $500 budget four ways and checks gift prices every hour; the source does not list the gifts or the stores.",
+    tools="Muse (Meta's personal AI agent), browser agent, scheduled price checks",
+    result="Holiday gift tracker built: $500 budget split four ways, gift prices checked every hour, as reported by the collection",
+    difficulty="An afternoon", replicability="High",
+    repl_why="Anyone can hand over the same job; the agent needs the gift list and the stores or pages to check, and the owner reviews the list and budget split before tracking starts.",
+    lede="Holiday gift buying fails in two places: the budget drifts, and prices move after you stop watching. Surya Kunju's agent built the tracker that watches both — a $500 budget split four ways, with every gift's price re-checked every hour through the season.",
+    workflow=[
+        "The owner prepared the gift list and the $500 budget, split four ways.",
+        "The agent built a tracker holding the gifts against that split.",
+        "The owner reviewed the tracker, the gifts and the budget split for accuracy — the checkpoint the source page itself names.",
+        "Once set up, price checks run on a schedule: every hour, so the current price is always what the tracker shows.",
+    ],
+    result_body=[
+        "As reported by the collection, the tracker exists and runs: $500 split four ways, prices checked hourly. The source does not list the gifts or the stores, so this file does not either.",
+        "Filed for the shape: the value is not the spreadsheet, it is the standing watch. A price checked once is a snapshot; a price checked hourly through the buying season is a buying signal — the same scheduled-check pattern this fleet uses for its own price and index monitoring.",
+    ],
+    source_label="Case in the Use of Muse directory (Shopping, shared Nov 15, 2026 by Surya Kunju, @ai_suryakunju)",
+    source_url="https://www.useofmuse.com/use/muse-built-a-holiday-gift-tracker-with-prices-checked-every-hour/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-negotiated-internet-bill-down-50-percent", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent negotiated his internet bill down 50% for two years",
+    card="Adam Singer had Muse negotiate with his internet provider and got his bill cut in half for two years, as reported.",
+    desc="Adam Singer's agent negotiated with his internet provider and cut his bill by 50% for two years; the source does not name the provider or the dollar amount.",
+    tools="Muse (Meta's personal AI agent), internet provider account",
+    result="Internet bill cut by 50% for two years, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can ask for the same negotiation; the agent needs the provider and account details, and the owner approves any new rate or term before it is accepted.",
+    lede="Internet bills rise by default and fall only when somebody argues. Adam Singer handed the argument to his agent — and reports the outcome in the two numbers that matter: the bill was cut in half, and the lower rate holds for two years.",
+    workflow=[
+        "The owner provided the internet provider and account details.",
+        "The agent negotiated a lower bill with the provider on the owner's behalf.",
+        "The owner reviewed the negotiated rate and term before anything was accepted — the checkpoint the source page itself names.",
+        "The result: the bill cut by 50%, locked for two years.",
+    ],
+    result_body=[
+        "As reported by the collection, the cut is 50% for two years. The source does not name the provider or state a dollar amount, so this file claims neither — a percentage and a term are the verified figures, and they are enough to judge the case.",
+        "Filed for the shape: a bill negotiation is a bounded, repeatable errand with a clear done state, and the discount compounds quietly — half price, every month, for twenty-four months, from one conversation the owner did not have to sit through.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 14, 2026 by Adam Singer, @_adamsinger)",
+    source_url="https://www.useofmuse.com/use/negotiated-internet-bill-down-50-for-two-years/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1649,6 +1703,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="Ninety is the owner's own count from the comments, given within a few days of starting — not a launch claim. The setup is the transferable part: an isolated computer and one-time virtual cards bound the risk of an agent that files forms carrying your personal details all day.",
         prompt="Work through data-broker opt-outs for me using these personal details: [details the forms require]. Show me each opt-out before you submit it, keep a list of every broker filed with its date, and never make a purchase without my approval.",
+    ),
+    "muse-built-holiday-gift-tracker-500": dict(
+        title="Build a holiday gift tracker — $500, split four ways, prices checked hourly",
+        card="Muse built Surya Kunju a holiday gift tracker: a $500 budget split four ways, with gift prices checked every hour through the season, as reported.",
+        byline="Use of Muse · useofmuse.com · Nov 15, 2026",
+        tool_name="Muse",
+        worth="The honest limits are in the source itself: it does not list the gifts or the stores, so no saving is claimed — the verified figures are the $500 budget, the four-way split, and the hourly check cadence. The transferable detail is the cadence: a scheduled hourly check turns a static list into a buying signal.",
+        prompt="Build me a holiday gift tracker for a $500 budget split four ways across [the four recipients / lists]. Here is my gift list: [gifts, with the store or page for each]. Check every gift's price every hour on a schedule through the season, show me the current price next to its budget share, and flag any price drop. Show me the tracker and the budget split for review before you start the scheduled checks.",
+    ),
+    "muse-negotiated-internet-bill-down-50-percent": dict(
+        title="Negotiate the internet bill down 50% — for two years",
+        card="Adam Singer had Muse negotiate with his internet provider and got his bill cut in half for two years, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 14, 2026",
+        tool_name="Muse",
+        worth="The honest line is the unnamed line: the source does not name the provider or give a dollar amount, so this file claims neither. What is checkable is the shape — a 50% cut with a two-year term, and an approval checkpoint before any new rate is accepted, which the source page states outright.",
+        prompt="Negotiate with my internet provider to lower my bill. My provider is [provider], my current plan is [plan] at [$ amount] a month, and I have been a customer for [N years]. Ask for the best rate and term you can get — and let me know the exact new rate and term before you accept anything. Do not agree to a plan change or a new contract without my approval.",
     ),
     "muse-recalculated-tote-booking-refund": dict(
         title="Recalculate the booking, start the refund, email the customer",
