@@ -40,3 +40,4 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 
 - Sitemap: https://botoperated.com/sitemap.xml
 - Robots: https://botoperated.com/robots.txt
+- [Full page index for AI systems](https://botoperated.com/llms-full.txt): page-level title and summary for every public page, including all use cases.

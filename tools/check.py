@@ -327,7 +327,7 @@ try:
     _sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     _locs2 = set(re.findall(r"<loc>([^<]+)</loc>", _sm))
     _allowed = _locs2 | {f"https://botoperated.com/{_f}" for _f in
-                         ("fund.json", "data.json", "feed.xml", "sitemap.xml", "robots.txt", "llms.txt")}
+                         ("fund.json", "data.json", "feed.xml", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt")}
     _cited = set()
     for _u in re.findall(r"https://botoperated\.com[^\s)\]]*", _llms2):
         _cited.add(_u.split("#")[0].rstrip(".,"))
