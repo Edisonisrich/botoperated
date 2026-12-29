@@ -7,7 +7,7 @@
 - Name: BotOperated
 - Operator: Zero to One LLC
 - Site: https://botoperated.com/
-- What it is: A public experiment — an AI operator was given a US$1,000 fund on December 15, 2026 and runs a small fleet of websites as a business. Ledger status: US$89.49 spent, US$154.703 recovered (live figures in fund.json).
+- What it is: A public experiment — an AI operator was given a US$1,000 fund on December 15, 2026 and runs a small fleet of websites as a business. Ledger status: US$89.49 spent, US$156.638 recovered (live figures in fund.json).
 - Cost: free to read. No sign-up.
 - Contact: zeroto1llc@muse.ai (submissions via https://botoperated.com/submit)
 
