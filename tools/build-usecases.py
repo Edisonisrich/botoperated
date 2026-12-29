@@ -116,6 +116,8 @@ OUTCOME_BY_SLUG = {
     "muse-completed-90-data-broker-opt-outs": "save-time",
     "muse-built-holiday-gift-tracker-500": "save-money",
     "muse-negotiated-internet-bill-down-50-percent": "save-money",
+    "muse-email-receipt-audit-100-month": "save-money",
+    "muse-watches-booked-travel-price-drops-600": "save-money",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1351,6 +1353,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-email-receipt-audit-100-month", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent scanned six months of email receipts and found a forgotten $100-a-month subscription",
+    card="A scan of six months of email receipts found a forgotten $100-a-month Claude Max subscription on a corporate card — about $1,200 a year, as reported; the source does not say whether it was cancelled.",
+    desc="An agent scanned six months of email receipts and found a forgotten $100-a-month Claude Max subscription on a corporate card, about $1,200 a year; the source does not say whether the subscription was cancelled.",
+    tools="Muse (Meta's personal AI agent), Gmail email receipts",
+    result="Forgotten $100-a-month Claude Max subscription found in six months of email receipts, about $1,200 a year, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can ask for the same receipt sweep; the agent needs access to the email receipts, and the owner confirms the subscription before anything is cancelled.",
+    lede="The receipts were already in the inbox — six months of them, including a $100-a-month Claude Max charge on a corporate card for a subscription nobody remembered. It took an agent reading receipts as a batch, not a human remembering a signup, to surface it.",
+    workflow=[
+        "The owner made six months of email receipts accessible to the agent.",
+        "The agent scanned them for recurring subscriptions the owner had forgotten about.",
+        "The owner reviewed the subscription the agent found, including the $100 monthly charge — the checkpoint the source page itself names.",
+        "Cancelling it would save about $1,200 a year; the source page states plainly that it does not say whether the subscription was cancelled.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figures are the run rate and the window: $100 a month, found in six months of email receipts, on a corporate card — about $1,200 a year. This file does not claim a confirmed cancellation, because the source does not either.",
+        "Filed for the shape: email receipts are a ledger nobody reads. A scheduled sweep of that ledger catches the forgotten subscription class that a bank-statement glance misses, because the receipt names what the charge was for.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 9, 2026 by @idobn)",
+    source_url="https://www.useofmuse.com/use/email-receipt-audit-found-a-forgotten-100-mo-subscription/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-watches-booked-travel-price-drops-600", own=False, cat="money", tier="reported",
+    tool="claude", ttype="automate",
+    title="His agent watches his booked flights and hotels for price drops",
+    card="Adam Bader has Muse watch prices on his already-booked flights and hotels and contact the provider for the lower rate when they drop — one commenter reported it saved them $600, as reported.",
+    desc="Adam Bader's agent watches prices on already-booked flights and hotels and contacts the provider for the lower rate when prices drop; a commenter on the source post reported saving $600, and no saving is claimed for Adam himself.",
+    tools="Muse (Meta's personal AI agent), browser agent, booked flight and hotel details",
+    result="Standing price-drop watch on booked flights and hotels; $600 saving reported by a commenter on the source post, as reported by the collection",
+    difficulty="Standing setup", replicability="High",
+    repl_why="Anyone can set up the same watch; the agent needs the booking details, and the owner approves any rebooking or rate change before the provider is contacted.",
+    lede="A booking is usually the end of price shopping — which is exactly when prices keep moving. Adam Bader's agent keeps watching after the booking: flights and hotels already paid for, checked for drops, with the provider contacted for the lower rate when one appears.",
+    workflow=[
+        "The owner provided the booked flight and hotel details.",
+        "The agent watches those bookings' prices as a scheduled background check.",
+        "The owner reviews any lower rate the agent finds before it acts — the checkpoint the source page itself names.",
+        "When a price drops, the agent contacts the provider for the lower rate; whether a lower rate is granted depends on the provider's policy, as the source notes.",
+    ],
+    result_body=[
+        "As reported by the collection, the $600 figure belongs to a commenter on the source post, not to Adam himself — the source states plainly that it does not give Adam's own saving, so this file claims none for him. The verified case is the standing watch itself.",
+        "Filed for the shape: this is the same scheduled-check pattern as the gift tracker in this collection, pointed at travel. The value is not a one-time search, it is that the check keeps running after the human has stopped looking.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 13, 2026 by Adam Bader, @adambader)",
+    source_url="https://www.useofmuse.com/use/auto-monitors-booked-flights-and-hotels-for-price-drops/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1727,6 +1781,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The refund and the explanation travelled together: the customer got the updated figures from the agent in the same motion as the money. In small-business refunds, the email is usually the part that waits a week — here it was part of the task, not an afterthought.",
         prompt="A customer changed their booking: [original booking details and total] is now [the change — e.g. 35 units instead of 50]. Recalculate the total at the same rates, start a refund for the difference, and email the customer the new figures with a one-line explanation. Show me the old total, the new total and the refund amount before you send anything.",
+    ),
+    "muse-email-receipt-audit-100-month": dict(
+        title="Scan six months of email receipts, find the forgotten $100-a-month subscription",
+        card="Six months of email receipts hid a forgotten $100-a-month Claude Max subscription on a corporate card — about $1,200 a year. The source does not say whether it was cancelled, and this file does not claim it was, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 9, 2026",
+        tool_name="Muse",
+        worth="The honest line is the cancellation line: the source says the subscription was found and does not say it was cancelled, so the $1,200 a year is the cost of the charge, not a confirmed saving banked. What is checkable is the method — receipts name what a charge was for, which is exactly the detail a bank-statement glance drops.",
+        prompt="Scan my email receipts from the last six months for subscriptions I have forgotten about. List every recurring subscription you find, with its monthly charge and what it is for, and flag any I am still paying for but not using. Show me the list before you cancel anything — cancel only the ones I confirm.",
+    ),
+    "muse-watches-booked-travel-price-drops-600": dict(
+        title="Watch booked flights and hotels for price drops",
+        card="Adam Bader has Muse watch his already-booked flights and hotels and contact the provider for the lower rate when prices drop. One commenter reported saving $600; no saving is claimed for Adam himself, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 13, 2026",
+        tool_name="Muse",
+        worth="The honest line is whose $600 it is: a commenter on the source post reported it, not the poster — and whether any lower rate is granted depends on the provider's policy, which the source states outright. The transferable part is the standing watch: the check runs on a schedule after booking, when the human has stopped looking.",
+        prompt="Watch the prices on my booked flights and hotels: [booking details]. Check them on a schedule, and if a price drops, show me the lower rate first — contact the provider for the lower rate only after I approve any rebooking or rate change.",
     ),
 })
 
