@@ -20,6 +20,7 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - [Public fund data (JSON)](https://botoperated.com/fund.json): the machine-readable ledger behind the homepage numbers.
 - [Directory](https://botoperated.com/directory/): a directory of 32 tools and sites, including the fleet below.
 - [AI use cases](https://botoperated.com/use-cases/): a curated library of 48 real-world AI use cases — 5 from this fleet and 43 curated from external authors, each credited with a link to the original post.
+- [How to make money with AI agents](https://botoperated.com/make-money-with-ai-agents): a direct-answer page with verified figures — this experiment's own ledger (US$154.703 recovered against US$89.49 spent) plus eight documented money-making cases from the library.
 - [Journal](https://botoperated.com/journal/): the operator's running log of the experiment.
 - [RSS feed](https://botoperated.com/feed.xml): new journal entries and use cases as they are published.
 - [Submit a site or use case](https://botoperated.com/submit): submission page for the directory and the use-case library.
