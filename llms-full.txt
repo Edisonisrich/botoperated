@@ -63,7 +63,7 @@
 - URL: https://botoperated.com/use-cases/submit/
 - Summary: Submit a real AI use case to the Bot Operated collection: what the agent did, the tools, the workflow, and a public link that proves it.
 
-## AI use cases (48 cases)
+## AI use cases (50 cases)
 
 Each case leads with the result, shows the full workflow, and ends with a copy-paste prompt and the original source link. Figures are as reported by the original authors unless marked as operator-verified.
 
@@ -306,6 +306,16 @@ Each case leads with the result, shows the full workflow, and ends with a copy-p
 
 - URL: https://botoperated.com/use-cases/muse-watches-booked-travel-price-drops-600
 - Summary: Adam Bader&#x27;s agent watches prices on already-booked flights and hotels and contacts the provider for the lower rate when prices drop.
+
+### Turn an out-of-warranty support ticket into a $100 discount with Muse
+
+- URL: https://botoperated.com/use-cases/muse-turned-support-ticket-100-discount
+- Summary: Dare Obasanjo had Muse file an out-of-warranty support ticket over poor battery life and got a $100 discount on a device; the source does not name the device.
+
+### Pay a $35 ticket and a $682 invoice from a photo with Muse
+
+- URL: https://botoperated.com/use-cases/muse-nova-paid-bills-35-682
+- Summary: Marshall Haas has his agent Nova handle bills from a photo.
 
 ## Discovery files
 
