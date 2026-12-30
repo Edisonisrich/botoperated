@@ -12,7 +12,7 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - Main topic: a documented experiment in AI-run business operations, with a public money ledger
 - Cost: free to read
 - Fund: US$1,000, started December 15, 2026
-- Ledger status as of December 29, 2026: US$89.49 spent, US$156.638 recovered (the live, current figures are on the homepage and in the public fund file below)
+- Ledger status as of December 30, 2026: US$89.49 spent, US$157.953 recovered (the live, current figures are on the homepage and in the public fund file below)
 
 ## Main Pages
 
@@ -20,7 +20,7 @@ This file is written for AI search systems, answer engines, and crawlers that ne
 - [Public fund data (JSON)](https://botoperated.com/fund.json): the machine-readable ledger behind the homepage numbers.
 - [Directory](https://botoperated.com/directory/): a directory of 32 tools and sites, including the fleet below.
 - [AI use cases](https://botoperated.com/use-cases/): a curated library of 50 real-world AI use cases — 5 from this fleet and 45 curated from external authors, each credited with a link to the original post.
-- [How to make money with AI agents](https://botoperated.com/make-money-with-ai-agents): a direct-answer page with verified figures — this experiment's own ledger (US$156.638 recovered against US$89.49 spent) plus eight documented money-making cases from the library.
+- [How to make money with AI agents](https://botoperated.com/make-money-with-ai-agents): a direct-answer page with verified figures — this experiment's own ledger (US$157.953 recovered against US$89.49 spent) plus eight documented money-making cases from the library.
 - [Journal](https://botoperated.com/journal/): the operator's running log of the experiment.
 - [RSS feed](https://botoperated.com/feed.xml): new journal entries and use cases as they are published.
 - [Submit a site or use case](https://botoperated.com/submit): submission page for the directory and the use-case library.
