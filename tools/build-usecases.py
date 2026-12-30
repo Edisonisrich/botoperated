@@ -118,6 +118,8 @@ OUTCOME_BY_SLUG = {
     "muse-negotiated-internet-bill-down-50-percent": "save-money",
     "muse-email-receipt-audit-100-month": "save-money",
     "muse-watches-booked-travel-price-drops-600": "save-money",
+    "muse-turned-support-ticket-100-discount": "save-money",
+    "muse-nova-paid-bills-35-682": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1405,6 +1407,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-turned-support-ticket-100-discount", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent filed a support ticket and turned it into a $100 device discount",
+    card="Dare Obasanjo had Muse file an out-of-warranty support ticket over poor battery life and got a $100 discount on a device, as reported; the source does not name the device.",
+    desc="Dare Obasanjo had Muse file an out-of-warranty support ticket over poor battery life and got a $100 discount on a device; the source does not name the device, and his stated plan is to make the $20-a-month subscription pay for itself in found savings.",
+    tools="Muse (Meta's personal AI agent), browser agent, device support",
+    result="$100 device discount from an out-of-warranty support ticket over poor battery life, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can ask for the same ticket; the agent needs the device and issue details, and the owner reviews the ticket before it is filed — any discount depends on the manufacturer's response.",
+    lede="An out-of-warranty device with poor battery life usually ends in a shrug or a full-price replacement. Dare Obasanjo handed the support ticket to his agent instead — and reports a $100 discount as the outcome, against a $20-a-month subscription he wants the agent to pay for in found savings.",
+    workflow=[
+        "The owner provided the device details and the battery issue.",
+        "The agent prepared an out-of-warranty support ticket about the poor battery life.",
+        "The owner reviewed the ticket before the agent filed it — the checkpoint the source page itself names.",
+        "The result: a $100 discount on a device; the source does not name the device.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figure is the $100 discount. The source does not name the device or the manufacturer, so this file claims neither — a ticket filed and a discount granted are the checkable facts.",
+        "Filed for the shape: a support ticket is a bounded errand with a clear done state, and an out-of-warranty ask costs nothing to make. The discount depended on the manufacturer's response, which the source states outright — the workflow creates the chance, it does not guarantee it.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 14, 2026 by Dare Obasanjo, @carnage4life)",
+    source_url="https://www.useofmuse.com/use/turned-the-muse-subscription-into-a-100-device-discount/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-nova-paid-bills-35-682", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent Nova pays his bills from a photo — a $35 ticket and a $682 invoice",
+    card="Marshall Haas has his agent Nova pay bills from a photo: a $35 overdue parking ticket and a $682 lawyer invoice, each approved by him before payment, as reported.",
+    desc="Marshall Haas has his agent Nova handle bills from a photo: a $35 overdue parking ticket paid from a snapped photo and a $682 lawyer invoice approved for payment, after ten years of texting bill photos to a human assistant.",
+    tools="Muse (Meta's personal AI agent), bill photos, payment method on file",
+    result="Two bills paid from photos: a $35 overdue parking ticket and a $682 lawyer invoice, $717 in total, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone can hand over the same errand; the agent needs a photo of the bill and a payment method on file, and the owner approves each payment before it is made.",
+    lede="For ten years Marshall Haas texted photos of bills to a human assistant. Now the photos go to his agent Nova: a $35 overdue parking ticket paid from a snap, and a $682 lawyer invoice approved and paid the same way — the workflow did not change, the assistant did.",
+    workflow=[
+        "The owner snapped a photo of the bill and sent it to the agent, with a payment method on file.",
+        "The agent read the amount and payee from the photo.",
+        "The owner checked the amount and payee and approved each payment before the agent paid — the checkpoint the source page itself names.",
+        "The result: the $35 parking ticket and the $682 invoice paid, $717 in total across the two bills.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figures are the two amounts: $35 and $682. This file claims payment of those two bills, nothing more — no saving is claimed, because paying a bill on time is time and hassle saved, not money found.",
+        "Filed for the shape: ten years of the same photo-to-assistant habit is the evidence the workflow is real. The transferable part is the approval gate — the agent prepares, the human approves, then money moves.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 8, 2026 by Marshall Haas, @marshallhaas)",
+    source_url="https://www.useofmuse.com/use/nova-paid-bills-from-a-photo-35-parking-ticket-682-invoice/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1797,6 +1851,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The honest line is whose $600 it is: a commenter on the source post reported it, not the poster — and whether any lower rate is granted depends on the provider's policy, which the source states outright. The transferable part is the standing watch: the check runs on a schedule after booking, when the human has stopped looking.",
         prompt="Watch the prices on my booked flights and hotels: [booking details]. Check them on a schedule, and if a price drops, show me the lower rate first — contact the provider for the lower rate only after I approve any rebooking or rate change.",
+    ),
+    "muse-turned-support-ticket-100-discount": dict(
+        title="Turn an out-of-warranty support ticket into a $100 discount",
+        card="Dare Obasanjo had Muse file an out-of-warranty support ticket over poor battery life and got a $100 discount on a device — his stated plan is to make the $20-a-month subscription pay for itself in found savings, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 14, 2026",
+        tool_name="Muse",
+        worth="The honest line is the unnamed device: the source does not name it or the manufacturer, so this file claims neither. What is checkable is the shape — a ticket the owner reviewed before filing, and a discount that depended on the manufacturer's response, which the source states outright.",
+        prompt="File an out-of-warranty support ticket for my [device] about its poor battery life, and ask what discount or remedy is available. Show me the ticket before you file it — I review it first. Report exactly what the manufacturer offers, and do not accept any paid repair or replacement without my approval.",
+    ),
+    "muse-nova-paid-bills-35-682": dict(
+        title="Pay a $35 ticket and a $682 invoice from a photo",
+        card="Marshall Haas's agent Nova pays bills from a photo: a $35 overdue parking ticket and a $682 lawyer invoice, $717 in total — the same photo workflow he used with a human assistant for ten years, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 8, 2026",
+        tool_name="Muse",
+        worth="The ten years are the evidence: Haas texted bill photos to a human assistant for a decade before the agent took the job, so the workflow was proven before it was automated. The approval gate is the part not to automate away — he approves each payment before Nova pays.",
+        prompt="Pay this bill from the photo: [attach photo]. The amount is [amount] and the payee is [payee]. Confirm the amount and payee with me before you pay anything, and send me the payment confirmation afterwards. One bill at a time — never pay a second bill on the same instruction.",
     ),
 })
 
