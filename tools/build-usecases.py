@@ -120,6 +120,8 @@ OUTCOME_BY_SLUG = {
     "muse-watches-booked-travel-price-drops-600": "save-money",
     "muse-turned-support-ticket-100-discount": "save-money",
     "muse-nova-paid-bills-35-682": "save-time",
+    "muse-sold-studio-gear-1680-one-day": "make-money",
+    "muse-mambo-booked-3-marathon-flights-704": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1459,6 +1461,59 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+
+CASES.append(dict(
+    slug="muse-sold-studio-gear-1680-one-day", own=False, cat="business", tier="reported",
+    tool="claude", ttype="work",
+    title="His agent helped sell his unused studio gear for $1,680 in one day",
+    card="Carlos, a photographer in Houston, had studio gear he never used — Muse helped him price it, compare it and sell it, bringing in $1,680 in one day, as reported.",
+    desc="Carlos, a photographer in Houston, had Muse help price, compare and sell studio gear he never used, bringing in $1,680 in one day, as reported by the collection.",
+    tools="Muse (Meta's personal AI agent)",
+    result="$1,680 brought in selling unused studio gear in one day, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with unused gear can run the same pricing-and-listing pass; the owner supplies the gear and its condition, and should review listings and offers before anything is sold.",
+    lede="Unused studio gear is money sitting on a shelf. Carlos, a photographer in Houston, had Muse help him price it, compare it and sell it — and reports $1,680 brought in in one day.",
+    workflow=[
+        "The owner identified the studio gear he no longer used.",
+        "Muse helped price the gear and compare it against the market.",
+        "The gear was listed and sold, bringing in $1,680 in one day.",
+        "The source page describes no approval step for this case, so this file claims none — the prompt below adds the review step a seller should keep.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figure is $1,680 brought in in one day. The source does not name the items sold or the marketplace used, so this file claims neither.",
+        "Filed for the shape: the gear was already owned and already unused — the work was pricing and selling, the two steps owners postpone. An agent that does the comparison legwork turns a shelf of idle equipment into a one-day sale.",
+    ],
+    source_label="Case in the Use of Muse directory (Business, shared Dec 23, 2026 by Carlos, @heyochoa.studio)",
+    source_url="https://www.useofmuse.com/use/muse-helped-sell-unused-studio-gear-for-1-680-in-one-day/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-mambo-booked-3-marathon-flights-704", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent Mambo booked three NYC Marathon flights for $704",
+    card="Andrés Felipe Sierra's agent Mambo booked three flights for his family to attend the NYC Marathon for $704, and also manages the family calendar and a weekly events digest, as reported.",
+    desc="Andrés Felipe Sierra's agent Mambo booked three family flights to the NYC Marathon for $704, took over the family calendar, and sends a weekly digest of AI and tech events tailored to where the calendar says he will be.",
+    tools="Muse (Meta's personal AI agent), Google Calendar, browser agent",
+    result="Three flights booked for $704 in total, as reported by the collection (5 out of 5 rating from the owner)",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone booking family travel can run the same search; the agent needs the dates and travellers, and the owner approves the flights before booking.",
+    lede="Three family flights for a marathon weekend, booked for $704 in total. Andrés Felipe Sierra rates his agent Mambo 5 out of 5: within a few days it booked the flights, took over managing the family calendar, and started a weekly digest of AI and tech events tailored to wherever his calendar says he will be.",
+    workflow=[
+        "The owner gave the agent the family travel dates and the NYC Marathon details.",
+        "The agent searched for three flights for the family.",
+        "The owner checked the flights and the $704 total and approved before booking — the checkpoint the source page itself names.",
+        "The agent booked the three flights for $704, and also manages the family calendar and the weekly events digest.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figure is $704 for three booked flights — a completed booking, not a quote. The source does not name the airline or route, so this file does not either.",
+        "Filed for the shape: the booking is the headline, but the standing jobs are the pattern — calendar management and a location-aware weekly digest keep running after the trip is booked, which is why the owner rates the setup, not just the fare.",
+    ],
+    source_label="Case in the Use of Muse directory (Travel, shared Sep 15, 2026 by Andrés Felipe Sierra, @afelipesierra)",
+    source_url="https://www.useofmuse.com/use/mambo-booked-3-nyc-marathon-flights-704/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1867,6 +1922,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The ten years are the evidence: Haas texted bill photos to a human assistant for a decade before the agent took the job, so the workflow was proven before it was automated. The approval gate is the part not to automate away — he approves each payment before Nova pays.",
         prompt="Pay this bill from the photo: [attach photo]. The amount is [amount] and the payee is [payee]. Confirm the amount and payee with me before you pay anything, and send me the payment confirmation afterwards. One bill at a time — never pay a second bill on the same instruction.",
+    ),
+    "muse-sold-studio-gear-1680-one-day": dict(
+        title="Sell unused studio gear for $1,680 in one day",
+        card="Carlos, a photographer in Houston, had studio gear he never used. Muse helped him price it, compare it and sell it — $1,680 brought in in one day, as reported.",
+        byline="Use of Muse · useofmuse.com · Dec 23, 2026",
+        tool_name="Muse",
+        worth="The honest line is what the source does not say: it names neither the items sold nor the marketplace, and describes no approval step — so this file claims none of those. What is checkable is the total, $1,680 in one day, for gear that was already sitting unused.",
+        prompt="Help me sell this unused gear: [items and condition]. Research what each item sells for now, suggest an asking price for each with the comparisons behind it, and draft the listings. Show me the prices and listings before anything is posted — I review offers before you accept any sale.",
+    ),
+    "muse-mambo-booked-3-marathon-flights-704": dict(
+        title="Book three marathon flights for $704",
+        card="Andrés Felipe Sierra's agent Mambo booked three family flights to the NYC Marathon for $704, then kept the family calendar and started a weekly events digest tailored to where it says he will be, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 15, 2026",
+        tool_name="Muse",
+        worth="The 5-out-of-5 rating covers the setup, not just the fare: the same agent manages the family calendar and sends the weekly digest, so the booking sits inside a standing arrangement rather than a one-off search.",
+        prompt="Book [number] flights for [travellers] to [event/city] on [dates], keeping the total near [budget]. Show me the options and the total first — book only after I approve. Then add the trip to [calendar] and send me a weekly digest of [topic] events for wherever my calendar says I will be.",
     ),
 })
 

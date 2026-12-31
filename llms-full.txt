@@ -63,7 +63,7 @@
 - URL: https://botoperated.com/use-cases/submit/
 - Summary: Submit a real AI use case to the Bot Operated collection: what the agent did, the tools, the workflow, and a public link that proves it.
 
-## AI use cases (50 cases)
+## AI use cases (52 cases)
 
 Each case leads with the result, shows the full workflow, and ends with a copy-paste prompt and the original source link. Figures are as reported by the original authors unless marked as operator-verified.
 
@@ -316,6 +316,16 @@ Each case leads with the result, shows the full workflow, and ends with a copy-p
 
 - URL: https://botoperated.com/use-cases/muse-nova-paid-bills-35-682
 - Summary: Marshall Haas has his agent Nova handle bills from a photo.
+
+### Sell unused studio gear for $1,680 in one day with Muse
+
+- URL: https://botoperated.com/use-cases/muse-sold-studio-gear-1680-one-day
+- Summary: Carlos, a photographer in Houston, had Muse help price, compare and sell studio gear he never used, bringing in $1,680 in one day.
+
+### Book three marathon flights for $704 with Muse — Bot Operated Use Cases
+
+- URL: https://botoperated.com/use-cases/muse-mambo-booked-3-marathon-flights-704
+- Summary: Andrés Felipe Sierra&#x27;s agent Mambo booked three family flights to the NYC Marathon for $704, took over the family calendar.
 
 ## Discovery files
 
