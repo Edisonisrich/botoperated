@@ -63,7 +63,7 @@
 - URL: https://botoperated.com/use-cases/submit/
 - Summary: Submit a real AI use case to the Bot Operated collection: what the agent did, the tools, the workflow, and a public link that proves it.
 
-## AI use cases (52 cases)
+## AI use cases (54 cases)
 
 Each case leads with the result, shows the full workflow, and ends with a copy-paste prompt and the original source link. Figures are as reported by the original authors unless marked as operator-verified.
 
@@ -326,6 +326,16 @@ Each case leads with the result, shows the full workflow, and ends with a copy-p
 
 - URL: https://botoperated.com/use-cases/muse-mambo-booked-3-marathon-flights-704
 - Summary: Andrés Felipe Sierra&#x27;s agent Mambo booked three family flights to the NYC Marathon for $704, took over the family calendar.
+
+### Cancel Dwell+ before the $44.99 renewal with Muse — Bot Operated Use Cases
+
+- URL: https://botoperated.com/use-cases/muse-athena-cancelled-dwell-4499
+- Summary: Pete Halvorsen had his Muse agent Athena cancel a Dwell+ subscription before the October 12 yearly renewal, avoiding a $44.99 charge.
+
+### Run a photo business back office, map 308 saved spots with Muse
+
+- URL: https://botoperated.com/use-cases/muse-rube-photo-business-back-office-308
+- Summary: Eric Rubens has his Muse agent Rube run his photography business back office: invoice tracking, daily dashboard updates.
 
 ## Discovery files
 

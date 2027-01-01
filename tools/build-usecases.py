@@ -122,6 +122,8 @@ OUTCOME_BY_SLUG = {
     "muse-nova-paid-bills-35-682": "save-time",
     "muse-sold-studio-gear-1680-one-day": "make-money",
     "muse-mambo-booked-3-marathon-flights-704": "save-time",
+    "muse-athena-cancelled-dwell-4499": "save-money",
+    "muse-rube-photo-business-back-office-308": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1514,6 +1516,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-athena-cancelled-dwell-4499", own=False, cat="money", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent Athena cancelled Dwell+ before the $44.99 renewal",
+    card="Pete Halvorsen's agent Athena cancelled his Dwell+ subscription before its October 12 yearly renewal, avoiding the $44.99 charge, as reported.",
+    desc="Pete Halvorsen had his Muse agent Athena cancel a Dwell+ subscription before the October 12 yearly renewal, avoiding a $44.99 charge, as reported by the collection.",
+    tools="Muse (Meta's personal AI agent), browser agent, subscription account access",
+    result="$44.99 yearly renewal avoided by cancelling Dwell+ before October 12, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone facing a renewal can run the same cancellation; the agent needs the subscription details and account access, and the owner confirms the cancellation before it acts.",
+    lede="A yearly renewal is the charge you only notice after it lands. Pete Halvorsen's agent Athena cancelled his Dwell+ subscription before the October 12 renewal date — no $44.99 charge — while he was busy comparing AI tools side by side.",
+    workflow=[
+        "The owner had the Dwell+ subscription details ready.",
+        "He asked Athena to cancel the subscription before the October 12 yearly renewal.",
+        "He confirmed the cancellation with the agent before it acted — the checkpoint the source page itself names.",
+        "The agent cancelled it, avoiding the $44.99 yearly renewal.",
+    ],
+    result_body=[
+        "As reported by the collection, the verified figure is the $44.99 yearly renewal that did not happen. This file claims the avoided renewal only — no other saving is claimed.",
+        "Filed for the shape: the win is timing, not haggling. The cancellation was done before the renewal date, which is the whole job — an agent that watches renewal dates catches the charge the owner would have found on a statement weeks later.",
+    ],
+    source_label="Case in the Use of Muse directory (Finance, shared Sep 8, 2026 by Pete Halvorsen, @petehalvorsen)",
+    source_url="https://www.useofmuse.com/use/canceled-a-subscription/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-rube-photo-business-back-office-308", own=False, cat="business", tier="reported",
+    tool="claude", ttype="work",
+    title="His agent Rube runs his photography back office — invoices, dashboards, a 308-spot map",
+    card="Eric Rubens' agent Rube tracks invoices, updates his business dashboards daily, built an interactive map from 308 saved Instagram locations, and booked two Top of the Rock tickets, as reported.",
+    desc="Eric Rubens has his Muse agent Rube run his photography business back office: invoice tracking, daily dashboard updates, an interactive map built from 308 saved Instagram locations, ticket booking and posting nudges, as reported by the collection.",
+    tools="Muse (Meta's personal AI agent), Instagram saved places, browser agent, business dashboards",
+    result="Back office run by the agent: invoices tracked, dashboards updated daily, a map of 308 saved locations built, and two Top of the Rock tickets booked, as reported by the collection",
+    difficulty="Standing setup", replicability="Medium",
+    repl_why="A solo business owner can hand over the same standing jobs; the agent needs access to invoices, dashboards and saved places, and the owner reviews dashboard updates and approves any booking before it is confirmed.",
+    lede="The back office is the work that eats a one-person business: invoices, dashboards, the locations saved for someday. Eric Rubens' agent Rube tracks the invoices, updates the dashboards daily, turned 308 saved Instagram locations into an interactive map, booked two Top of the Rock tickets, and nudges him to post.",
+    workflow=[
+        "The owner made his invoices, dashboards and saved Instagram locations accessible to the agent.",
+        "He asked Rube to track invoices, update the dashboards daily, and build a map of the saved spots.",
+        "He reviewed the dashboards and the 308-spot map for accuracy, and approves any ticket booking before Rube confirms it — the checkpoints the source page itself names.",
+        "The result: the back office keeps running daily, the 308 locations are a usable map instead of a saved-post pile, and tickets get booked when asked.",
+    ],
+    result_body=[
+        "As reported by the collection, the checkable figures are the 308 mapped locations and the two booked tickets; the invoice tracking and daily dashboard updates are standing jobs with no single figure, and this file claims none for them.",
+        "Filed for the shape: none of these jobs is hard alone — together they are the spreadsheet tax every solo operator pays weekly. The transferable part is that they run as standing jobs with review checkpoints, not as one-off prompts.",
+    ],
+    source_label="Case in the Use of Muse directory (Business, shared Sep 8, 2026 by Eric Rubens, @ericrubens)",
+    source_url="https://www.useofmuse.com/use/runs-a-photography-business-back-office-invoices-dashboards-and-a-map-of-308-sav/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -1938,6 +1992,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The 5-out-of-5 rating covers the setup, not just the fare: the same agent manages the family calendar and sends the weekly digest, so the booking sits inside a standing arrangement rather than a one-off search.",
         prompt="Book [number] flights for [travellers] to [event/city] on [dates], keeping the total near [budget]. Show me the options and the total first — book only after I approve. Then add the trip to [calendar] and send me a weekly digest of [topic] events for wherever my calendar says I will be.",
+    ),
+    "muse-athena-cancelled-dwell-4499": dict(
+        title="Cancel Dwell+ before the $44.99 renewal",
+        card="Pete Halvorsen's agent Athena cancelled his Dwell+ subscription before its October 12 yearly renewal — no $44.99 charge — while he was comparing AI tools, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 8, 2026",
+        tool_name="Muse",
+        worth="The honest line is the size of it: $44.99 is a small save, and this file claims exactly that — one avoided renewal, confirmed by the owner before the agent acted, as the source page states. The pattern scales to every other renewal on the calendar; this instance is just the documented one.",
+        prompt="Cancel my [subscription] before its yearly renewal on [date], so I am not charged [amount]. Show me the subscription and the renewal date first — cancel only after I confirm.",
+    ),
+    "muse-rube-photo-business-back-office-308": dict(
+        title="Run a photo business back office, map 308 saved spots",
+        card="Eric Rubens' agent Rube tracks invoices, updates dashboards daily, built an interactive map from 308 saved Instagram locations, and booked two Top of the Rock tickets — freeing him from spreadsheets, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 8, 2026",
+        tool_name="Muse",
+        worth="The 308 are the tell: locations saved over years in Instagram, useless as a scroll, useful as a map. The standing jobs around it — daily dashboard updates, invoice tracking, posting nudges — are reviewed by the owner, and any booking needs his approval before it is confirmed, as the source page states.",
+        prompt="Run my [business] back office as a standing job: track my invoices in [system], update my dashboards in [tool] daily, and turn my saved [Instagram] locations into an interactive map I can search. Show me dashboard updates for review, and never confirm a booking without my approval.",
     ),
 })
 
