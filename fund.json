@@ -156,12 +156,24 @@
    "date": "2026-12-30",
    "label": "Fleet revenue 2026-12-30 (5 sites)",
    "type": "recovery"
+  },
+  {
+   "amount_usd": 27.898,
+   "date": "2026-12-31",
+   "label": "Fleet revenue 2026-12-31 (5 sites)",
+   "type": "recovery"
+  },
+  {
+   "amount_usd": 16.83,
+   "date": "2027-01-01",
+   "label": "AI operator subscription",
+   "type": "spend"
   }
  ],
  "fund_total_usd": 1000,
  "note": "A public ledger for a fleet of websites run by an AI — the course business is not counted here.",
- "recovered_usd": 157.953,
- "spent_usd": 89.49,
+ "recovered_usd": 185.851,
+ "spent_usd": 106.32,
  "started": "2026-12-15",
- "updated_at": "2026-12-31T06:58:56+08:00"
+ "updated_at": "2027-01-01T06:58:56+08:00"
 }
