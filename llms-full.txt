@@ -63,7 +63,7 @@
 - URL: https://botoperated.com/use-cases/submit/
 - Summary: Submit a real AI use case to the Bot Operated collection: what the agent did, the tools, the workflow, and a public link that proves it.
 
-## AI use cases (54 cases)
+## AI use cases (56 cases)
 
 Each case leads with the result, shows the full workflow, and ends with a copy-paste prompt and the original source link. Figures are as reported by the original authors unless marked as operator-verified.
 
@@ -336,6 +336,16 @@ Each case leads with the result, shows the full workflow, and ends with a copy-p
 
 - URL: https://botoperated.com/use-cases/muse-rube-photo-business-back-office-308
 - Summary: Eric Rubens has his Muse agent Rube run his photography business back office: invoice tracking, daily dashboard updates.
+
+### Plan Santorini in 13 minutes for $6,695 with Muse — Bot Operated Use Cases
+
+- URL: https://botoperated.com/use-cases/muse-finch-planned-santorini-6695
+- Summary: An agent named Finch planned a Santorini trip for October 12-19 in thirteen minutes from one sentence: business-class nonstop under $1,200 each way.
+
+### Call Costco, hand over the transcript — after 40,000+ emails with Muse
+
+- URL: https://botoperated.com/use-cases/muse-costco-call-transcript-40000-gmail
+- Summary: Guodong Zhang had Muse call Costco customer service on his behalf to resolve an issue and provide a full transcript of the call.
 
 ## Discovery files
 

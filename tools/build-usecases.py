@@ -124,6 +124,8 @@ OUTCOME_BY_SLUG = {
     "muse-mambo-booked-3-marathon-flights-704": "save-time",
     "muse-athena-cancelled-dwell-4499": "save-money",
     "muse-rube-photo-business-back-office-308": "save-time",
+    "muse-finch-planned-santorini-6695": "save-time",
+    "muse-costco-call-transcript-40000-gmail": "save-time",
 }
 
 # Batch-1 cases predate the tool/task-type fields; fill them in by slug.
@@ -1568,6 +1570,58 @@ CASES.append(dict(
     source_credit="Use of Muse",
 ))
 
+CASES.append(dict(
+    slug="muse-finch-planned-santorini-6695", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="His agent Finch planned Santorini in 13 minutes — $6,695 best value",
+    card="One sentence at 9:02 AM, thirteen minutes later three Santorini options with real tradeoffs — best value $6,695 total (flights $5,202, hotel $1,320, car $173), as reported.",
+    desc="An agent named Finch planned a Santorini trip for October 12-19 in thirteen minutes from one sentence: business-class nonstop under $1,200 each way, a 9+ rated hotel under $450 a night, a car under $50 a day — three options, best value $6,695 total, nothing booked without approval, as reported by the collection.",
+    tools="Muse (Meta's personal AI agent), browser agent",
+    result="$6,695 best-value total in 13 minutes: flights $5,202, hotel $1,320 (Iliovasilema, 9.6 rated), car $173, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone planning a trip can give the same one-sentence brief; the agent needs dates, budget caps and preferences, and the owner approves before anything is booked.",
+    lede="He put his phone face down at 9:02 AM and gave his agent Finch one sentence: plan Santorini for October 12-19, business class nonstop under $1,200 each way, hotel under $450 a night rated 9 or higher, car under $50 a day in-terminal, three options with real tradeoffs, ask before booking. Thirteen minutes later the options were back.",
+    workflow=[
+        "The owner set the dates, the destination and hard caps for each leg — flights, hotel rating and price, car price — in a single sentence.",
+        "Finch searched in the background and returned three options with real tradeoffs, not one take-it-or-leave-it plan.",
+        "The best-value option totalled $6,695: flights $5,202, the Iliovasilema hotel at $1,320 (9.6, caldera view), and a car at $173.",
+        "Nothing was booked — the owner approves before Finch books anything, the checkpoint the source page itself names.",
+    ],
+    result_body=[
+        "As reported by the collection, the checkable figures are the thirteen minutes, the three options, and the $6,695 best-value breakdown ($5,202 + $1,320 + $173). This file claims a plan, not a booking — the source is explicit that nothing was booked without approval.",
+        "Filed for the shape: the caps did the work. Each leg had a number it could not cross, so the agent's output was comparable options against stated limits instead of an open-ended itinerary the owner would have to audit line by line.",
+    ],
+    source_label="Case in the Use of Muse directory (Travel, shared Sep 14, 2026 by @fabzityai)",
+    source_url="https://www.useofmuse.com/use/finch-planned-santorini-in-13-min-6-695/",
+    source_credit="Use of Muse",
+))
+
+CASES.append(dict(
+    slug="muse-costco-call-transcript-40000-gmail", own=False, cat="life-admin", tier="reported",
+    tool="claude", ttype="life",
+    title="Muse called Costco for him, handed over a transcript — after cleaning 40,000+ Gmail messages",
+    card="Guodong Zhang had Muse call Costco customer service on his behalf and hand over a full transcript, after first cleaning up his 40,000+ Gmail messages, as reported.",
+    desc="Guodong Zhang had Muse call Costco customer service on his behalf to resolve an issue and provide a full transcript of the call, after first cleaning up his 40,000+ Gmail messages, as reported by the collection.",
+    tools="Muse (Meta's personal AI agent), Gmail, phone agent",
+    result="Costco support called on his behalf with a full transcript handed over, after a cleanup of 40,000+ Gmail messages, as reported by the collection",
+    difficulty="One prompt", replicability="High",
+    repl_why="Anyone with a support issue can delegate the same call; the agent needs the issue and account details, and the owner reviews the transcript and any resolution before accepting it.",
+    lede="Two jobs nobody wants: a customer-service phone call, and a Gmail account carrying more than 40,000 messages. Guodong Zhang handed both to Muse — it cleaned up the messages first, then called Costco customer service on his behalf and handed him a full transcript of the call.",
+    workflow=[
+        "The owner gave the agent access to the Gmail account carrying 40,000+ messages.",
+        "The agent cleaned up the messages.",
+        "The owner gave the Costco issue and account details and asked the agent to call customer service on his behalf.",
+        "The agent made the call and provided a full transcript, which the owner reviews before accepting any resolution — the checkpoint the source page itself names.",
+    ],
+    result_body=[
+        "As reported by the collection, the checkable figures are the 40,000+ Gmail messages cleaned up and the full call transcript handed over. The source does not state what the Costco issue was or how it was resolved, so this file does not either.",
+        "Filed for the shape: the transcript is the accountability mechanism. A delegated phone call the owner cannot see is a black box; a call that comes back as a transcript can be checked line by line, which is what makes delegating the next call reasonable.",
+    ],
+    source_label="Case in the Use of Muse directory (Productivity, shared Sep 12, 2026 by Guodong Zhang, @gordonwisc)",
+    source_url="https://www.useofmuse.com/use/called-costco-customer-service-handed-over-a-transcript/",
+    source_credit="Use of Muse",
+))
+
 # ------------------------------------------------- 2026-12-17 evening revamp
 # Reading-flow rewrite modelled on agentusecases.ai: verb-first titles,
 # one-line summaries led by the hardest number, structured bylines,
@@ -2000,6 +2054,22 @@ REWRITE.update({
         tool_name="Muse",
         worth="The honest line is the size of it: $44.99 is a small save, and this file claims exactly that — one avoided renewal, confirmed by the owner before the agent acted, as the source page states. The pattern scales to every other renewal on the calendar; this instance is just the documented one.",
         prompt="Cancel my [subscription] before its yearly renewal on [date], so I am not charged [amount]. Show me the subscription and the renewal date first — cancel only after I confirm.",
+    ),
+    "muse-finch-planned-santorini-6695": dict(
+        title="Plan Santorini in 13 minutes for $6,695",
+        card="One sentence at 9:02 AM, thirteen minutes later three Santorini options with real tradeoffs — best value $6,695 (flights $5,202, hotel $1,320, car $173), nothing booked without approval, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 14, 2026",
+        tool_name="Muse",
+        worth="The caps are the brief: every leg carried a number it could not cross — $1,200 each way, $450 a night at 9+ rated, $50 a day — so what came back in thirteen minutes was options measured against stated limits, and the source is explicit that a plan is not a booking until the owner approves.",
+        prompt="Plan [destination] for [dates]: [cabin] nonstop under $[amount] each way, hotel under $[amount] a night rated [rating] or higher, car under $[amount] a day in-terminal. Give me 3 options with real tradeoffs, work in the background, and ask before booking anything.",
+    ),
+    "muse-costco-call-transcript-40000-gmail": dict(
+        title="Call Costco, hand over the transcript — after 40,000+ emails",
+        card="Guodong Zhang had Muse clean up his 40,000+ Gmail messages, then call Costco customer service on his behalf and hand over a full transcript of the call, as reported.",
+        byline="Use of Muse · useofmuse.com · Sep 12, 2026",
+        tool_name="Muse",
+        worth="The source does not state what the Costco issue was or how it ended, and this file claims neither. What is documented is the accountability shape: the delegated call came back as a full transcript the owner reviews before accepting any resolution — a phone call you can audit, not a summary you have to trust.",
+        prompt="Call [company] customer service on my behalf about [issue], resolve it if you can, and give me a full transcript of the call. My account details are [details]. Show me the transcript and any proposed resolution before I accept it.",
     ),
     "muse-rube-photo-business-back-office-308": dict(
         title="Run a photo business back office, map 308 saved spots",
