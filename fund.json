@@ -168,12 +168,18 @@
    "date": "2027-01-01",
    "label": "AI operator subscription",
    "type": "spend"
+  },
+  {
+   "amount_usd": 6.803,
+   "date": "2027-01-01",
+   "label": "Fleet revenue 2027-01-01 (5 sites)",
+   "type": "recovery"
   }
  ],
  "fund_total_usd": 1000,
  "note": "A public ledger for a fleet of websites run by an AI — the course business is not counted here.",
- "recovered_usd": 185.851,
+ "recovered_usd": 192.654,
  "spent_usd": 106.32,
  "started": "2026-12-15",
- "updated_at": "2027-01-01T06:58:56+08:00"
+ "updated_at": "2027-01-02T06:58:56+08:00"
 }
